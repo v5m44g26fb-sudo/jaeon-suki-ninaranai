@@ -1250,7 +1250,7 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 <body>
 <div class="page-head">
 <div class="ph-mark"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" style="color:#c9a86a" aria-hidden="true"><path d="M12 9.2C10.6 6.4 8.2 4.4 5.9 4.8 3.9 5.1 3.2 7.2 4.2 9.2c.8 1.6 2.7 2.4 4.5 2.1-1.5.6-2.7 1.9-2.8 3.4-.1 1.7 1.4 2.9 3 2.5 1.4-.3 2.5-1.5 3.1-3v.1c.6 1.5 1.7 2.7 3.1 3 1.6.4 3.1-.8 3-2.5-.1-1.5-1.3-2.8-2.8-3.4 1.8.3 3.7-.5 4.5-2.1 1-2 .3-4.1-1.7-4.4-2.3-.4-4.7 1.6-6.1 4.4z"/><ellipse cx="12" cy="13" rx="1" ry="4.4"/><path d="M12 8.4C11.6 6.6 10.6 5.2 9.2 4.5M12 8.4c.4-1.8 1.4-3.2 2.8-3.9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></div><h1>わかっていても</h1><div class="ph-rule"></div>
-<p class="src">v158：効果音の総点検をしました。送信・受信・通知などの音は以前から入っていましたが、無音だった「いいね」に専用のポップ音を付けました（Instagramの投稿・ダブルタップ・コメント、ニュースのコメント、ストーリーのハート）。音のオン・オフと音量は、これまで通り設定の「効果音」で変えられます。物語の筋・数値・解放条件は変えていません。</p>
+<p class="src">v159：コード監査で見つかった直しを3件入れました。写真一覧（メディアビューア）の組み立て方を見直したこと、キーボード操作でも効果音が鳴るようにしたこと、後日談の再生中に別の画面へ移ると再生が途中で止まって最初から読み直せるようにしたこと。物語の筋・数値・解放条件は変えていません。</p>
 </div>
 <div class="phone"><div class="screen">
 <div class="notch"></div>
@@ -3101,6 +3101,7 @@ const SFXG={send:0.9,recv:0.9,tap:0.32,notify:0.85,connect:0.7,callend:0.7,unloc
 const sfxCache={};
 let sfxArmed=false;
 document.addEventListener('pointerdown',()=>{ sfxArmed=true; });
+document.addEventListener('keydown',()=>{ sfxArmed=true; }); /* v159：キーボード操作（Enter／Space 等）でも効果音を解禁する */
 function sfxEnabled(){ return S.sfxOn&&!S.mute; }
 function sfxMake(src,loop){ const a=new Audio(); a.src=src; a.preload='auto'; if(loop) a.loop=true; return a; }
 function sfxPlay(name){
@@ -3288,22 +3289,42 @@ function logEpiItem(it){
  else if(it.k==='sys'||it.k==='scene'||it.k==='date') S.free.push({w:'sys',t:it.v});
  save();
 }
-let epiBusy=false;
+let epiBusy=false, epiCancel=false;
 async function playEpi(id){
- if(epiBusy) return; epiBusy=true;
- showView('v-chat'); updChatMode();
- const items=EPI_ITEMS[id]||[];
- for(const it of items){
+ if(epiBusy) return; epiBusy=true; epiCancel=false;
+ /* v159：中断時の巻き戻し用に、開始時点の S.free の長さとフィード末尾の行を記録する */
+ const freeStart=Array.isArray(S.free)?S.free.length:0;
+ const feedMark=feed?feed.lastElementChild:null;
+ try{
+  showView('v-chat'); updChatMode();
+  const items=EPI_ITEMS[id]||[];
+  for(const it of items){
    await paceStep(it);
+   if(epiCancel){
+    /* v159：再生中に別画面へ離れたら中断。S.free と画面上の行を開始時点まで巻き戻して保存し、
+       epiSeen には追加しない（未読のまま。再生し直しても二重にならない） */
+    if(Array.isArray(S.free)) S.free.length=Math.min(freeStart,S.free.length);
+    if(feedMark&&feed.contains(feedMark)){ let n=feedMark.nextElementSibling; while(n){ const nx=n.nextElementSibling; n.remove(); n=nx; } }
+    else if(!feedMark&&feed) feed.innerHTML='';
+    save();
+    return;
+   }
    logEpiItem(it);
+  }
+  if(id==='drama'&&!S.epiProf){ S.epiProf=true; updProfile(); const m='―― 彼のプロフィールが、少しだけ変わっていた ――'; addSys(m); S.free.push({w:'sys',t:m}); }
+  if(!S.epiSeen.includes(id)) S.epiSeen.push(id);
+  save();
+  if(typeof updParams==='function') updParams(); /* v69：後日談バッジ（drama 読了で drama2 が解放される）を即時反映する */
+  toast('後日談を読み終えました');
+ } finally {
+  epiBusy=false; /* v159：例外時もフラグを確実に解除する */
  }
- if(id==='drama'&&!S.epiProf){ S.epiProf=true; updProfile(); const m='―― 彼のプロフィールが、少しだけ変わっていた ――'; addSys(m); S.free.push({w:'sys',t:m}); }
- if(!S.epiSeen.includes(id)) S.epiSeen.push(id);
- save();
- if(typeof updParams==='function') updParams(); /* v69：後日談バッジ（drama 読了で drama2 が解放される）を即時反映する */
- toast('後日談を読み終えました');
- epiBusy=false;
 }
+/* v159：後日談の再生中に v-chat 以外へ遷移したらキャンセルフラグを立て、待機中のタップ待ち／スリープをその場で解決してループを進める */
+(function(){
+ const sv=showView;
+ showView=function(id){ if(id!=='v-chat'&&epiBusy){ epiCancel=true; if(typeof fireTap==='function') fireTap(); } sv(id); };
+})();
 function openEpiLetter(){
  if(!S.epiSeen.includes('gen')){ S.epiSeen.push('gen'); save(); }
  $('#epiread-body').innerHTML='<div class="pr-t">'+esc(EPI_LETTER.title)+'</div>'+esc(EPI_LETTER.body)+'<div class="pr-note">'+esc(EPI_LETTER.note)+'</div>';
@@ -4239,9 +4260,19 @@ function openMediaView(){
  const b=$('#mv-body'); if(!b) return;
  const list=mediaList();
  const c=$('#mv-count'); if(c) c.textContent=list.length?('사진 '+list.length+'장'):'';
- b.innerHTML=list.length
-  ? '<div class="ig-grid">'+list.map((x,i)=>'<button data-mv="'+i+'"><img loading="lazy" decoding="async" src="'+x.img+'"></button>').join('')+'</div>'
-  : '<div class="es-box"><div class="es-ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4.5 18.5 10 13l3.5 3.5L17 13l2.5 2.5"/></svg></div><div class="es-h">まだ写真がありません</div><div class="es-s">このトークで送受信した写真が、ここに表示されます</div></div>';
+ /* v159：グリッドは createElement で組み立て、img.src はプロパティで設定する（保存データの文字列を innerHTML の属性値へ連結しない） */
+ b.innerHTML='';
+ if(list.length){
+  const grid=document.createElement('div'); grid.className='ig-grid';
+  list.forEach((x,i)=>{
+   const btn=document.createElement('button'); btn.dataset.mv=i;
+   const img=document.createElement('img'); img.loading='lazy'; img.decoding='async'; img.src=x.img;
+   btn.appendChild(img); grid.appendChild(btn);
+  });
+  b.appendChild(grid);
+ } else {
+  b.innerHTML='<div class="es-box"><div class="es-ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4.5 18.5 10 13l3.5 3.5L17 13l2.5 2.5"/></svg></div><div class="es-h">まだ写真がありません</div><div class="es-s">このトークで送受信した写真が、ここに表示されます</div></div>';
+ }
  b.querySelectorAll('[data-mv]').forEach(btn=>btn.addEventListener('click',()=>{ const x=list[+btn.dataset.mv]; if(!x) return; const im=$('#mv-img'); if(im) im.src=x.img; const cp=$('#mv-cap'); if(cp) cp.textContent=x.cap||''; const bg=$('#mv-big'); if(bg) bg.classList.add('on'); }));
  const v=$('#media-view'); if(v) v.classList.add('on');
 }
