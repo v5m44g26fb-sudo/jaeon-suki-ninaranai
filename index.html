@@ -1369,6 +1369,7 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 #noise .n-ic .icx{width:21px;height:21px}
 #noise[data-t="chat"] .n-ic{background:var(--kakao);color:#3a1d1d}
 #noise[data-t="cloud"] .n-ic,#noise[data-t="rain"] .n-ic{background:linear-gradient(160deg,#5aa2e8,#2f6fd0);color:#fff}
+#noise[data-t="ig"] .n-ic{background:linear-gradient(45deg,#f9ce34 0%,#ee2a7b 55%,#6228d7 100%);color:#fff} /* v166：IG 解放バナーのタイルは実物 IG のグラデーション */
 #noise .n-tx{flex:1;min-width:0}
 #noise .n-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 #noise .n-app{font-size:11px;font-weight:600;letter-spacing:.06em;color:rgba(255,255,255,.62);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1391,6 +1392,8 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 .nc-row .nc-w{color:rgba(255,255,255,.55);font-size:11px}
 /* --- シート：つまみ（グラバー）を付けて角丸を 16 に（実物のシート作法） --- */
 .pk-panel{border-radius:16px 16px 0 0}
+.pk-sheet.dragging .pk-panel{transition:none!important} /* v166：ドラッグ追従中は遷移を切る（他のシートと同じ） */
+.pk-head{cursor:grab}
 .pk-panel::before{content:'';display:block;width:36px;height:5px;border-radius:3px;background:rgba(0,0,0,.16);margin:8px auto 3px;flex:none}
 #cal-sheet .sh-panel{border-radius:16px 16px 0 0}
 #cal-sheet .sh-panel::before{content:'';display:block;width:36px;height:5px;border-radius:3px;background:rgba(0,0,0,.16);margin:2px auto 8px}
@@ -1404,7 +1407,7 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 <body>
 <div class="page-head">
 <div class="ph-mark"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" style="color:#c9a86a" aria-hidden="true"><path d="M12 9.2C10.6 6.4 8.2 4.4 5.9 4.8 3.9 5.1 3.2 7.2 4.2 9.2c.8 1.6 2.7 2.4 4.5 2.1-1.5.6-2.7 1.9-2.8 3.4-.1 1.7 1.4 2.9 3 2.5 1.4-.3 2.5-1.5 3.1-3v.1c.6 1.5 1.7 2.7 3.1 3 1.6.4 3.1-.8 3-2.5-.1-1.5-1.3-2.8-2.8-3.4 1.8.3 3.7-.5 4.5-2.1 1-2 .3-4.1-1.7-4.4-2.3-.4-4.7 1.6-6.1 4.4z"/><ellipse cx="12" cy="13" rx="1" ry="4.4"/><path d="M12 8.4C11.6 6.6 10.6 5.2 9.2 4.5M12 8.4c.4-1.8 1.4-3.2 2.8-3.9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></div><h1>わかっていても</h1><div class="ph-rule"></div>
-<p class="src">v165：リアル化ラウンド。通知まわりの時刻表記を実物式に統一しました。通知センターとロック画面の通知は、韓国語日付・西暦フル日付・短縮日付が同居していたのを、「作中の今」から導く相対表記（今日／昨日／N日前／M月D日）に一本化。通知センター見出しの日付もロック画面と同じ日本語書式に揃え、通話履歴の右側は「4月」だけだったのを「4月16日」など日付まで出すようにしました。文章・物語・数値・解放条件は変えていません。</p>
+<p class="src">v166：リアル化ラウンド第2弾。解放の知らせを画面下のトーストから、上部に出る本物の通知バナーに変えました（タップで該当アプリが開きます）。過去のストーリーは、開いた章より前のものは「○時間前」ではなく投稿日で表示します。ホームのメモ／彼視点／後日談のバッジは総数ではなく「まだ見ていない数」になり、一覧を開くと消えます。ピッカー系のシートも、ほかのシートと同じく下へ引いて閉じられるようになりました。文章・物語・数値・解放条件は変えていません。</p>
 </div>
 <div class="phone"><div class="screen">
 <div class="notch"></div>
@@ -1859,6 +1862,8 @@ letter:'<svg class="icx" viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 sunrise:'<svg class="icx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9.5v-5M12 4.5 9.9 6.6M12 4.5l2.1 2.1"/><path d="M6.8 16.5a5.2 5.2 0 0 1 10.4 0"/><path d="M3 16.5h18M5.5 20h13"/></svg>',
 leaf:'<svg class="icx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5C5.5 10.5 11.5 5 19.8 4.4c-.5 8-4.8 14.1-13 14.1z"/><path d="M5.5 18.5c1.8-4.8 5.2-8.3 9.7-10.3"/></svg>',
 book:'<svg class="icx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.8C10.2 5.1 7.2 4.7 4 5.3v13.2c3.2-.6 6.2-.2 8 1.5 1.8-1.7 4.8-2.1 8-1.5V5.3c-3.2-.6-6.2-.2-8 1.5z"/><path d="M12 6.8v13.2"/></svg>',
+ig:'<svg class="icx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>',
+memo:'<svg class="icx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16.6 16.6"/></svg>', /* v166：解放バナー／NC 用。memo はロック画面の通知で使っている虫眼鏡に統一（従来 NC のメモ行は IC.note＝音符になっていた） */
 cap:'<svg class="icx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5 2.8 9.5 12 14l9.2-4.5z"/><path d="M6.5 11.6v4.2c0 1.5 2.5 2.7 5.5 2.7s5.5-1.2 5.5-2.7v-4.2M21.2 9.5v5.3"/></svg>',
 box:'<svg class="icx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>',
 sun:'<svg class="icx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.4 5.4l1.8 1.8M16.8 16.8l1.8 1.8M18.6 5.4l-1.8 1.8M7.2 16.8l-1.8 1.8"/></svg>',
@@ -2050,7 +2055,7 @@ const STORY=[
 /* ================= ENGINE ================= */
 const $=s=>document.querySelector(s);
 const LSKEY='jaeon-suki-ninaranai-v1';
-let S={idx:0,kai:0,kyo:62,chap:0,calU:0,memos:[],igs:[],picks:{},done:false,callSeen:false,ver:0,ends:[],endId:null,call1:false,call2:false,pov:[],free:[],freeN:0,freeClosed:false,sndOn:true,sndVol:70,igLikes:[],igSaves:[],reactions:{},igMyCmts:{},igCmLikes:[],storySeen:[],igFolJ:true,igFolB:true,igFolS:true,storyLikes:[],igRecent:[],chatBg:'def',nwLikes:[],kkPin:[],kkMute:[]} /* v74：reactions はメッセージ反応（キー→絵文字）。既定値をリテラルに持つため旧セーブは Object.assign でそのまま移行 */; /* v67：igLikes／igSaves はIGのいいね・保存（投稿IDの配列）。既定値（空配列）をこのリテラルに持つため、旧セーブは Object.assign のマージでそのまま読み込める */
+let S={idx:0,kai:0,kyo:62,chap:0,calU:0,memos:[],seenMemo:[],igs:[],picks:{},done:false,callSeen:false,ver:0,ends:[],endId:null,call1:false,call2:false,pov:[],free:[],freeN:0,freeClosed:false,sndOn:true,sndVol:70,igLikes:[],igSaves:[],reactions:{},igMyCmts:{},igCmLikes:[],storySeen:[],igFolJ:true,igFolB:true,igFolS:true,storyLikes:[],igRecent:[],chatBg:'def',nwLikes:[],kkPin:[],kkMute:[],seenMemo:[],seenPov:[],seenEpi:[]} /* v166：seenMemo／seenPov／seenEpi はホームバッジの既読管理（未見数表示用）。既定値リテラル＋Object.assign マージで旧セーブ互換 */ /* v74：reactions はメッセージ反応（キー→絵文字）。既定値をリテラルに持つため旧セーブは Object.assign でそのまま移行 */; /* v67：igLikes／igSaves はIGのいいね・保存（投稿IDの配列）。既定値（空配列）をこのリテラルに持つため、旧セーブは Object.assign のマージでそのまま読み込める */
 /* v31：壊れたセーブ（JSON破損・非オブジェクト）は LSKEY+'.bak' へ退避し、初期状態で起動する */
 try{const raw=localStorage.getItem(LSKEY); if(raw){ try{const p=JSON.parse(raw); if(p&&typeof p==='object'&&!Array.isArray(p)) S=Object.assign(S,p); else try{localStorage.setItem(LSKEY+'.bak',raw);}catch(e){} }catch(pe){ try{localStorage.setItem(LSKEY+'.bak',raw);}catch(e){} } }}catch(e){}
 /* v1セーブ移行：第1部完(done)は「完結」ではなく第2部開始地点として扱う */
@@ -2105,6 +2110,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let toastTimer=null;
 function toast(msg){const t=$('#toast'); t.textContent=msg; t.classList.add('on'); if(toastTimer) clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('on'),2400);} /* v47：連続表示ではタイマーを張り直し、前のタイマーで途中消えしないようにする */
 function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on')); $('#'+id).classList.add('on'); const dk=['v-kakao','v-chat','v-side','v-ig','v-igsearch','v-igact','v-igedit','v-news','v-newsread','v-cal','v-notes','v-note','v-calllog','v-pov','v-povread','v-epi','v-epiread'].includes(id); /* v84：チャットとサイドトークも明るい背景なので、実物 iOS どおりステータスバーを暗色にする */ const sb=document.querySelector('.statusbar'); if(sb) sb.classList.toggle('dark',dk); sb.classList.toggle('off',id==='v-lock'); /* v156：入口（ロック）では作り物のステータスバーを出さない（実機のバーと二重になるため） */ const hb=document.querySelector('.homebar'); if(hb) hb.classList.toggle('dk',dk); if(id!=='v-ig'){ const cs=document.querySelector('#cm-sheet'); if(cs) cs.classList.remove('on'); const ps=document.querySelector('#ppl-sheet'); if(ps) ps.classList.remove('on'); const as=document.querySelector('#act-sheet'); if(as) as.classList.remove('on'); const fs=document.querySelector('#fol-sheet'); if(fs) fs.classList.remove('on'); } }
+function markSeen(key,ids){ if(!Array.isArray(S[key])) S[key]=[]; let ch=false; (ids||[]).forEach(id=>{ if(!S[key].includes(id)){ S[key].push(id); ch=true; } }); if(ch){ save(); try{ updParams(); }catch(e){} } } /* v166：一覧を開いた分を既読にする（ホームバッジ＝未見数） */
 function updParams(){
  $('#p-kai').textContent=S.kai; $('#p-kai-bar').style.transform='scaleX('+(S.kai/100)+')';
  $('#p-kyori').textContent=S.kyo;
@@ -2115,9 +2121,9 @@ function updParams(){
  const CD=[5,12,26,16,25,7,19,28,18,25,9,16,16], CW=['금요일','금요일','금요일','금요일','일요일','금요일','수요일','금요일','금요일','금요일','금요일','금요일','금요일'];
  const wdEl=$('#wid-day'); if(wdEl){wdEl.textContent=CD[S.calU]||12; $('#wid-wd').textContent=CW[S.calU]||'금요일'; $('#wid-ev').textContent=progs[S.chap]||''; const acd=$('#app-cal-d'); if(acd) acd.textContent=CD[S.calU]||12; const acw=$('#app-cal-wd'); if(acw) acw.textContent=CW[S.calU]||'금요일';}
  if(typeof updKkBadge==='function') updKkBadge(); /* v106：ホーム表示の更新のたびにカカオアイコンバッジも実未読へ同期する */
- const nb=$('#bdg-note'); const nbd=$('#bdg-note-d'); [nb,nbd].forEach(b=>{ if(!b) return; if(S.memos.length){b.style.display='flex'; b.textContent=S.memos.length;} else b.style.display='none'; }); /* v69：ドック側にも同じバッジを出す */
- const pb=$('#bdg-pov'); if(pb){ const pc=POVS.filter(p=>p.unlock()).length; if(pc){pb.style.display='flex'; pb.textContent=pc;} else pb.style.display='none'; }
- const eb=$('#bdg-epi'); if(eb){ try{ const ec=EPIS.filter(x=>x.unlock()).length; if(ec){eb.style.display='flex'; eb.textContent=ec;} else eb.style.display='none'; }catch(e){} } /* v69：後日談の解放数バッジ（導出のみ）。EPIS は第3ブロックで定義されるため初回呼び出しでは try/catch で飛ばし、第3ブロック末尾の再呼び出しで確定させる */
+ const nb=$('#bdg-note'); const nbd=$('#bdg-note-d'); const nUn=S.memos.filter(id=>!(Array.isArray(S.seenMemo)&&S.seenMemo.includes(id))).length; [nb,nbd].forEach(b=>{ if(!b) return; if(nUn){b.style.display='flex'; b.textContent=nUn;} else b.style.display='none'; }); /* v69：ドック側にも同じバッジを出す */ /* v166：総数ではなく未見数（実物の未読バッジの意味。一覧を開くと markSeen で消える） */
+ const pb=$('#bdg-pov'); if(pb){ const pc=POVS.filter(p=>p.unlock()&&!(Array.isArray(S.seenPov)&&S.seenPov.includes(p.id))).length; if(pc){pb.style.display='flex'; pb.textContent=pc;} else pb.style.display='none'; }
+ const eb=$('#bdg-epi'); if(eb){ try{ const ec=EPIS.filter(x=>x.unlock()&&!(Array.isArray(S.seenEpi)&&S.seenEpi.includes(x.id))).length; if(ec){eb.style.display='flex'; eb.textContent=ec;} else eb.style.display='none'; }catch(e){} } /* v69：後日談の解放数バッジ（導出のみ）。EPIS は第3ブロックで定義されるため初回呼び出しでは try/catch で飛ばし、第3ブロック末尾の再呼び出しで確定させる */ /* v166：彼視点／後日談も未見数に統一 */
  syncMusic();
  if(typeof updClock==='function') updClock();
  if(typeof updProfile==='function') updProfile();
@@ -2143,8 +2149,14 @@ function addMe(v){const r=el('<div class="row me"><div class="bmeta"><span class
 let feedStick=true, advForce=false;
 feed.addEventListener('scroll',()=>{ feedStick=(feed.scrollHeight-feed.scrollTop-feed.clientHeight)<160; },{passive:true});
 function scrollFeed(force){ if(force||advForce||feedStick){ feed.scrollTop=feed.scrollHeight; feedStick=true; } advForce=false; }
-function unlockMemo(id,quiet){if(!S.memos.includes(id)){S.memos.push(id); if(!quiet) toast('解剖メモが解放されました（ホームの「解剖メモ」）');}}
-function unlockIG(id,quiet){if(!IG_J.concat(IG_N,IG_B,IG_S).some(p=>p.id===id)) return; /* v111：存在しない投稿（削除済み）は静かに素通り */ if(!S.igs.includes(id)){S.igs.push(id); if(!quiet) toast('Instagramに新しい投稿が解放されました（ホームの「Instagram」）');}}
+function unlockBanner(kind,id){ /* v166：解放の知らせを、画面下のゲーム式トーストから NOISE と同じ上部バナーへ寄せる（実物の通知と同じ出方・アイコン・タップ遷移）。発火条件と解放の記録（S.memos／S.igs）には触れず、表示だけを差し替える。バナー基盤が無い文脈では従来トーストへ落とす */
+ if(typeof pumpNoise!=='function'){ toast(kind==='ig'?'Instagramに新しい投稿が解放されました（ホームの「Instagram」）':'解剖メモが解放されました（ホームの「解剖メモ」）'); return; }
+ if(kind==='ig'){ let un='nao_sculpt',cap=''; if(typeof igOwnerOf==='function'&&typeof igPool==='function'){ const o=igOwnerOf(id); if(typeof IG_UNAME!=='undefined'&&IG_UNAME[o]) un=IG_UNAME[o]; const p=igPool(o).find(x=>x.id===id); if(p&&p.cap) cap=p.cap; } noiseQ.push(['ig','Instagram ― '+un+' ・ 지금',cap||'新しい投稿が追加されました']); }
+ else { const m=MEMOS.find(x=>x.id===id); noiseQ.push(['memo','解剖メモ ― '+(m?m.title:'新しいメモ')+' ・ 지금','新しい解剖メモが解放されました']); }
+ pumpNoise();
+}
+function unlockMemo(id,quiet){if(!S.memos.includes(id)){S.memos.push(id); if(!quiet) unlockBanner('memo',id);}}
+function unlockIG(id,quiet){if(!IG_J.concat(IG_N,IG_B,IG_S).some(p=>p.id===id)) return; /* v111：存在しない投稿（削除済み）は静かに素通り */ if(!S.igs.includes(id)){S.igs.push(id); if(!quiet) unlockBanner('ig',id);}}
 function applyItem(it,quiet){
  switch(it.k){
   case 'date': addDate(it.v,it.cal); if(typeof it.cal==='number') S.calU=Math.max(S.calU,it.cal); if(typeof it.cal==='number'&&typeof setAmb==='function') setAmb(it.cal); if(!quiet&&typeof it.cal==='number'&&typeof showNoise==='function') showNoise(it.cal); break;
@@ -2664,6 +2676,7 @@ function sheetDrag(sh,panel,handles,close){ if(!sh||!panel) return; let sy=0,dy=
 }
 sheetDrag($('#cm-sheet'),$('#cm-sheet .cm-panel'),[$('#cm-sheet .cm-grab'),$('#cm-sheet .cm-head')],closeCmSheet);
 sheetDrag($('#ppl-sheet'),$('#ppl-sheet .ppl-panel'),[$('#ppl-sheet .cm-grab'),$('#ppl-sheet .ppl-head')],closePplSheet);
+['np-sheet','pk-sheet','wx-sheet','mb-sheet'].forEach(id=>{ const sh=document.getElementById(id); if(sh) sheetDrag(sh,sh.querySelector('.pk-panel'),[sh.querySelector('.pk-head')],()=>closePkSheet(id)); }); /* v166：pk 系シート（再生中／選択／天気／メンバー）にも他のシートと同じドラッグ追従を付ける（従来は背景タップでしか閉じられなかった。つまみ自体は v163 で ::before 表示済み） */
 $('#cm-bg').addEventListener('click',closeCmSheet);
 $('#ppl-bg').addEventListener('click',closePplSheet);
 $('#act-bg').addEventListener('click',closeActSheet);
@@ -2806,6 +2819,7 @@ function renderNotes(){
    return '<button class="nt-row" data-note="'+m.id+'"><span class="nt-main"><b>'+esc(m.title)+'</b><span class="nt-sub">'+(MEMO_DATES[m.id]?MEMO_DATES[m.id]+'　':'')+esc(m.body.split('\n')[0]||'')+'</span></span><span class="nt-chev">›</span></button>';
   }).join('')+'</div>'+ /* v96：iOSメモ風に一覧→詳細へ階層化（未解放は行のみ・中身は出さない） */(ntq?('<p class="notes-count">'+MEMOS.filter(ntHit).length+'件ヒット</p>'+(MEMOS.some(ntHit)?'':'<p class="locknote">「'+esc((typeof ntQuery==='string'?ntQuery:'').trim())+'」に一致するメモはありません</p>')):(endsHTML()+musicCreditHTML()+'<p class="locknote">メモは「彼の言葉」ではなく「行動」を元に書かれています</p>'+'<p class="notes-count">'+MEMOS.length+'件のメモ</p>')); /* v70：iOSメモ風の日付行と件数フッタ（未解放分に日付は出さない） */
  if(window.__casc)__casc(b,'notes',b.querySelectorAll('.nt-row'));
+ markSeen('seenMemo',S.memos.slice()); /* v166：メモ一覧を開いたら既読（ホームバッジの未見数が消える） */
 }
 function endsHTML(){
  const defs=[['drama','END「わかっていても」'],['gen','END「一人で進む」'],['nao','特別END「好きにはならない」']];
@@ -2860,7 +2874,7 @@ let iaCb=null;
 function iosAlert(title,msg,okLabel,cb){ $('#ia-title').textContent=title; $('#ia-msg').textContent=msg; $('#ia-ok').textContent=okLabel; iaCb=cb||null; $('#ios-alert').classList.add('on'); }
 $('#ia-cancel').addEventListener('click',()=>{ $('#ios-alert').classList.remove('on'); iaCb=null; });
 $('#ia-ok').addEventListener('click',()=>{ $('#ios-alert').classList.remove('on'); const cb=iaCb; iaCb=null; if(cb) cb(); });
-$('#app-reset').addEventListener('click',()=>{ iosAlert('最初からやり直しますか？','本編の進行状況がリセットされます。エンディングコレクション・後日談・彼視点の既読と、設定は残ります。','最初から',()=>{ const ns=Object.assign({},S,{idx:0,kai:0,kyo:62,chap:0,calU:0,memos:[],igs:[],picks:{},done:false,callSeen:false,endId:null,call1:false,call2:false,free:[],freeN:0,freeClosed:false,noise:[],proN:0,proOps:0,proUnread:0,chatOpened:false}); try{localStorage.setItem(LSKEY,JSON.stringify(ns));}catch(e){} location.reload(); }); });
+$('#app-reset').addEventListener('click',()=>{ iosAlert('最初からやり直しますか？','本編の進行状況がリセットされます。エンディングコレクション・後日談・彼視点の既読と、設定は残ります。','最初から',()=>{ const ns=Object.assign({},S,{idx:0,kai:0,kyo:62,chap:0,calU:0,memos:[],igs:[],picks:{},done:false,callSeen:false,endId:null,call1:false,call2:false,free:[],freeN:0,freeClosed:false,noise:[],seenMemo:[],proN:0,proOps:0,proUnread:0,chatOpened:false} /* v166：メモをリセットするのでバッジ既読（seenMemo）もリセットする（彼視点／後日談の既読は従来どおり残すため seenPov／seenEpi は触らない） */); try{localStorage.setItem(LSKEY,JSON.stringify(ns));}catch(e){} location.reload(); }); });
 /* v6：ステータスバーとロック画面の時計は実時刻ではなく物語内時刻（chatMin）に連動する（updClock は v6 セクションで定義し、updParams から呼ばれる） */
 /* ===== v3 UI extras : lock / kakao tabs / plus panel / profile / friends ===== */
 let lockOpening=false;
@@ -3154,6 +3168,7 @@ function renderPOV(){
    b.appendChild(btn);
  });
  const note=document.createElement('p'); note.className='locknote'; note.textContent='彼の内面も、全部は言葉になっていません。行動と断片から読む記録です'; b.appendChild(note); if(window.__casc)__casc(b,'pov',b.querySelectorAll('.povrow'));
+ markSeen('seenPov',POVS.filter(p=>p.unlock()).map(p=>p.id)); /* v166：彼視点一覧を開いたら既読 */
 }
 $('#povread-back').addEventListener('click',()=>{ renderPOV(); showView('v-pov'); });
 /* ================= v4 : IG STORIES ================= */
@@ -3172,8 +3187,10 @@ const STORY_ORDER=['nao_sculpt','park_jaeon','b1nna_','s0l_a']; /* v88：トレ�
 function storyStartIdx(list){ const seen=Array.isArray(S.storySeen)?S.storySeen:[]; const ix=list.findIndex(x=>!seen.includes(storyKey(x))); return ix<0?0:ix; } /* v88：未見の先頭から再開（すべて見た場合は先頭から再生＝実物の作法） */
 function storyNextUser(){ if(storyState.hl) return false; /* v93：ハイライト再生中は次ユーザーへ進まない */ const cur=STORY_ORDER.indexOf(storyState.user); for(let k=cur+1;k<STORY_ORDER.length;k++){ const u=STORY_ORDER[k]; const list=STORIES.filter(x=>x.user===u&&S.calU>=x.unlock); if(list.length){ storyState.user=u; storyState.list=list; storyState.i=storyStartIdx(list); renderStory(); return true; } } return false; } /* v88：実物どおり、見終わると次のユーザーのストーリーへ自動で進む */
 function openStory(user){ const list=STORIES.filter(s=>s.user===user&&S.calU>=s.unlock); if(!list.length) return; storyState.hl=false; storyFrom=igTab; storyState.user=user; storyState.list=list; storyState.i=storyStartIdx(list); showView('v-story'); renderStory(); }
+function storyHeadAgo(s){ /* v166：解放された章の当日は著者の経過表記（○시간）のまま、それより後の章で開いたストーリーは投稿日（KDATE[unlock] から導出）を出す。実物の「過去のストーリーは投稿日で見る」作法に寄せ、「24時間以上前のストーリーが ○시간 전 のまま残る」矛盾を避ける */
+ if(!s||S.calU<=s.unlock) return s?s.ago:''; const kd=KDATE[s.unlock]; if(!kd) return s.ago; const m=kd.match(/(\d+)월\s*(\d+)일/); return m?((+m[1])+'月'+(+m[2])+'日'):s.ago; }
 function renderStory(){ const st=storyState; const s=st.list[st.i]; if(!s){ closeStory(); return; }
- $('#story-img').src=s.img; $('#story-av').src=s.av; $('#story-user').textContent=s.user; $('#story-ago').textContent=s.ago; $('#story-cap').textContent=s.cap;
+ $('#story-img').src=s.img; $('#story-av').src=s.av; $('#story-user').textContent=s.user; $('#story-ago').textContent=storyHeadAgo(s); $('#story-cap').textContent=s.cap;
  $('#story-progs').innerHTML=st.list.map((x,i)=>'<i class="'+(i<st.i?'done':i===st.i?'cur':'')+'"><b></b></i>').join('');
  const sfh=$('#sf-heart'); if(sfh) sfh.classList.toggle('liked',Array.isArray(S.storyLikes)&&S.storyLikes.includes(storyKey(s))); /* v86：ストーリーのいいね状態を実物どおり復元 */
  const ownStory=(s.user==='nao_sculpt'); const sfoot=document.querySelector('.story-foot'); if(sfoot) sfoot.style.display=ownStory?'none':''; const svb=$('#story-viewers'); if(svb){ if(ownStory){ const vw=storyViewers(s); svb.style.display='flex'; const svc=$('#sv-count'); if(svc) svc.textContent=vw.length+'人が視聴'; const sva=$('#sv-avs'); if(sva) sva.innerHTML=vw.map(v=>'<img src="'+v.av+'" alt="">').join(''); } else svb.style.display='none'; } /* v138：自分のストーリーは閲覧者表示（実物の作法） */
@@ -3315,7 +3332,7 @@ function noiseEntries(cal){ const n=NOISE[cal]; if(!n) return []; return Array.i
 let noiseQ=[], noiseBusy=false;
 function pumpNoise(){
  if(noiseBusy) return; const n=noiseQ.shift(); if(!n) return; noiseBusy=true;
- window.noiseGo=({chat:'kakao',book:'cal',cap:'cal',rain:'news',cloud:'news'})[n[0]]||null; /* v126：天気アイコン cloud もニュースへ */ /* v90：バナーの遷移先 */
+ window.noiseGo=({chat:'kakao',book:'cal',cap:'cal',rain:'news',cloud:'news',ig:'ig',memo:'notes'})[n[0]]||null; /* v126：天気アイコン cloud もニュースへ */ /* v90：バナーの遷移先 */ /* v166：解放バナー（ig／memo）の遷移先を追加 */
  const b=$('#noise'); if(!b){ noiseBusy=false; return; }
  b.dataset.t=n[0]; /* v163：バナーの見出しを アプリ名／タイトル／本文 に分ける（文面そのものは不変。区切りは既存の表記「アプリ ― 相手 ・ 時刻」から導出） */
  const _p=String(n[1]).split('―'); const _app=(_p[0]||'').trim(); let _rest=(_p.slice(1).join('―')||'').trim(); let _when='';
@@ -3328,7 +3345,7 @@ function showNoise(cal){
  const list=noiseEntries(cal); if(!list.length||S.noise.includes(cal)) return; S.noise.push(cal); save();
  list.forEach(n=>noiseQ.push(n)); pumpNoise();
 }
-$('#noise').addEventListener('click',()=>{ $('#noise').classList.remove('on'); if(noiseTimer) clearTimeout(noiseTimer); noiseBusy=false; setTimeout(()=>{ if(typeof pumpNoise==='function') pumpNoise(); },700); const g=window.noiseGo; window.noiseGo=null; if(g==='chat'){ showView('v-chat'); } else if(g==='kakao'){ if(typeof kkTabReset==='function') kkTabReset(); showView('v-kakao'); } else if(g==='cal'){ renderCal(); showView('v-cal'); } else if(g==='news'){ renderNews(); showView('v-news'); } }); /* v90：実物どおり、バナーをタップすると該当アプリが開く */
+$('#noise').addEventListener('click',()=>{ $('#noise').classList.remove('on'); if(noiseTimer) clearTimeout(noiseTimer); noiseBusy=false; setTimeout(()=>{ if(typeof pumpNoise==='function') pumpNoise(); },700); const g=window.noiseGo; window.noiseGo=null; if(g==='chat'){ showView('v-chat'); } else if(g==='kakao'){ if(typeof kkTabReset==='function') kkTabReset(); showView('v-kakao'); } else if(g==='cal'){ renderCal(); showView('v-cal'); } else if(g==='news'){ renderNews(); showView('v-news'); } else if(g==='ig'){ igTab='feed'; renderIGFeed(); showView('v-ig'); } else if(g==='notes'){ if(typeof renderNotes==='function') renderNotes(); showView('v-notes'); } }); /* v90：実物どおり、バナーをタップすると該当アプリが開く */ /* v166：IG 解放バナーはフィードへ、メモ解放バナーはメモ一覧へ */
 /* ================= v160 : 通知センター（履歴シェード） =================
    内容は既存データの導出のみ：発火済み NOISE（S.noise）＋解放済み解剖メモ＋表示可能なカレンダー予定。新規の通知文は作らない */
 const NC_CAL='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>';
@@ -3336,7 +3353,7 @@ function relDayJp(ad){ if(ad==null||!isFinite(ad)) return ''; const nowD=Math.fl
 function ncGo(g){ closeNC(); if(g==='chat'){ showView('v-chat'); } else if(g==='kakao'){ if(typeof kkTabReset==='function') kkTabReset(); showView('v-kakao'); } else if(g==='cal'){ renderCal(); showView('v-cal'); } else if(g==='news'){ renderNews(); showView('v-news'); } else if(g==='notes'){ if(typeof renderNotes==='function') renderNotes(); showView('v-notes'); } }
 function ncEntries(){ const out=[];
  (Array.isArray(S.noise)?S.noise:[]).forEach(c=>{ noiseEntries(c).forEach(n=>{ const _p=String(n[1]).split('―'); const _app=(_p[0]||'').trim(); let _rest=(_p.slice(1).join('―')||'').trim(); const _wi=_rest.lastIndexOf('・'); if(_wi>=0) _rest=_rest.slice(0,_wi).trim(); out.push({ic:n[0],a:_app,t:_rest||_app,b:n[2],cal:kdAbsDay(c),go:({chat:'kakao',book:'cal',cap:'cal',rain:'news',cloud:'news'})[n[0]]||null}); }); }); /* v163：バナーと同じ見出し分解（アプリ名／タイトル） */
- MEMOS.filter(m=>Array.isArray(S.memos)&&S.memos.includes(m.id)).forEach(m=>{ const dm=(MEMO_DATES[m.id]||'').match(/(\d+)年(\d+)月(\d+)日/); const dk=dm?Math.floor(Date.UTC(+dm[1],+dm[2]-1,+dm[3])/86400000):0; out.push({ic:'note',a:'解剖メモ',t:m.title,b:'',cal:dk,go:'notes'}); });
+ MEMOS.filter(m=>Array.isArray(S.memos)&&S.memos.includes(m.id)).forEach(m=>{ const dm=(MEMO_DATES[m.id]||'').match(/(\d+)年(\d+)月(\d+)日/); const dk=dm?Math.floor(Date.UTC(+dm[1],+dm[2]-1,+dm[3])/86400000):0; out.push({ic:'memo',a:'解剖メモ',t:m.title,b:'',cal:dk,go:'notes'}); /* v166：NC のメモ行アイコンを音符（IC.note）から虫眼鏡へ（ロック画面の通知と統一） */ });
  calVisEvents().forEach(x=>{ out.push({ic:'cal',a:'캘린더',t:x.e.t,b:x.e.s||'',cal:kdAbsDay(x.e.u)+((x.e.day||0)/40),go:'cal'}); });
  out.sort((a,b)=>b.cal-a.cal); return out; }
 function openNC(){ const sh=$('#nc-shade'); if(!sh) return; const L=$('#nc-list'); const es=ncEntries();
@@ -3732,6 +3749,7 @@ function renderEpi(){
    b.appendChild(btn);
  });
  const note=document.createElement('p'); note.className='locknote'; note.textContent='後日談は、到達したエンディングごとに開きます。チャット劇はトーク画面で、タップしながら読み進めます'; b.appendChild(note); if(window.__casc)__casc(b,'epi',b.querySelectorAll('.povrow'));
+ markSeen('seenEpi',EPIS.filter(e=>e.unlock()).map(e=>e.id)); /* v166：後日談一覧を開いたら既読 */
 }
 $('#epiread-back').addEventListener('click',()=>{ renderEpi(); showView('v-epi'); });
 
