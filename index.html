@@ -196,9 +196,19 @@ button{font-family:inherit;border:none;background:none;cursor:pointer;color:inhe
 .choices .choice-btn:nth-of-type(2){animation-delay:.05s}
 .choices .choice-btn:nth-of-type(3){animation-delay:.1s}
 .choices .choice-btn:nth-of-type(4){animation-delay:.15s}
-.paramline{position:relative}
-.pdelta{position:absolute;right:10px;top:-13px;background:#22384e;color:#ffd60a;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:9px;box-shadow:0 3px 8px rgba(30,50,80,.28);opacity:1;transition:opacity .4s ease,transform .4s ease;pointer-events:none;white-space:nowrap;z-index:3}
-.pdelta.out{opacity:0;transform:translateY(-5px)}
+.paramline{position:relative;z-index:6}
+.paramline .pm{position:relative}
+.paramline .pm b{display:inline-block}
+.paramline .pm b.bump{animation:pmbump .9s ease}
+@keyframes pmbump{0%{transform:scale(1)}25%{transform:scale(1.5);color:#d97706}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+#pm-kyo b.bump{animation-name:pmbump2}
+@keyframes pmbump2{0%{transform:scale(1)}25%{transform:scale(1.5);color:#2563eb}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+/* v171：差分チップは変化した数値の真下に浮かべる（旧仕様はパラメータ行の上端に小さく出て、数値との結びつきが読めなかった） */
+.pdelta{position:absolute;left:50%;top:calc(100% + 7px);transform:translateX(-50%);background:#1d2f47;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.02em;padding:5px 11px;border-radius:999px;border:1.5px solid rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(20,35,60,.35);pointer-events:none;white-space:nowrap;z-index:7;animation:pdin .28s cubic-bezier(.3,1.3,.5,1)}
+.pdelta b{color:#ffd60a;font-size:13.5px}
+.pdelta.kyo b{color:#7dd3fc}
+.pdelta.out{opacity:0;transform:translate(-50%,6px);transition:opacity .4s ease,transform .4s ease}
+@keyframes pdin{from{opacity:0;transform:translate(-50%,-5px) scale(.85)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
 .chat-input{padding:7px 8px max(22px,var(--sab));background:#fff;display:flex;gap:7px;align-items:center;border-top:1px solid #eee}
 #btn-plus{font-size:21px;color:#9a9a9e;width:40px;height:40px;flex:none;transition:transform .18s}
 /* v66：実物どおり、パネルを開くと＋が×に回転する */
@@ -518,6 +528,7 @@ button.cal-d{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion: reduce){
  .wall-butterflies span{animation:none !important}
  #tap-hint.on{animation:none !important}
+ .pdelta,.paramline .pm b.bump{animation:none !important}
  .typing i{animation:none !important;opacity:.55}
  .view.on,.plus-panel.on,.plus-panel.on.bye{animation:none !important}
  .cal-e.flash{animation:none !important}
@@ -1417,7 +1428,7 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 <body>
 <div class="page-head">
 <div class="ph-mark"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" style="color:#c9a86a" aria-hidden="true"><path d="M12 9.2C10.6 6.4 8.2 4.4 5.9 4.8 3.9 5.1 3.2 7.2 4.2 9.2c.8 1.6 2.7 2.4 4.5 2.1-1.5.6-2.7 1.9-2.8 3.4-.1 1.7 1.4 2.9 3 2.5 1.4-.3 2.5-1.5 3.1-3v.1c.6 1.5 1.7 2.7 3.1 3 1.6.4 3.1-.8 3-2.5-.1-1.5-1.3-2.8-2.8-3.4 1.8.3 3.7-.5 4.5-2.1 1-2 .3-4.1-1.7-4.4-2.3-.4-4.7 1.6-6.1 4.4z"/><ellipse cx="12" cy="13" rx="1" ry="4.4"/><path d="M12 8.4C11.6 6.6 10.6 5.2 9.2 4.5M12 8.4c.4-1.8 1.4-3.2 2.8-3.9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></div><h1>わかっていても</h1><div class="ph-rule"></div>
-<p class="src">v170：各アプリとゲーム本筋のクオリティ底上げ。選択肢の結果が「解明度／心の距離」の差分チップでその場に返るようにし、選んだボタンに一拍の手応えを付けました。エンディングのカードから後日談・彼視点へ直接進める導線を追加。ニュースはコメントプールの反復を解消し、展示開幕・レビュー等の記事に専用コメントと本文の厚みを足しました。フリーチャットは汎用返信の規則的な反復を避け、留学生の日常カテゴリを追加。物語の骨格・数値・解放条件は変えていません。旧 v169：正規留学生の質感、第2弾。言葉が詰まる彼女への周囲の合わせ方――彼は言葉の代わりに手で示し、ビンナは二層感を見抜き、ソルアは「帰る場所」を突き、ドヒョクは「こっちの実家」を差し出す――を、本編・彼視点・後日談・サイドトーク・Instagram・カレンダーに足しました。物語の骨格・数値・解放条件は変えていません。旧 v168：なおの「正規留学生（4年制の学位課程）」の質感を足しました。本編・解剖メモ・カレンダー・サイドトーク・Instagram・ニュースと通知に、在留の手続き、奨学金、言葉の二層感、帰る場所の違いを織り込んでいます。パリへの進路の表記は「交換留学」から「パリ留学」に統一しました。物語の骨格・数値・解放条件は変えていません。</p>
+<p class="src">v171：実機で報告された2件の修正。①「タップしても進まない」対策として、再生ループを例外でも固まらない構造にし、フィードや入力欄のタップからも物語を再開できる経路と、通話の完了待ちだけが残った状態を解く救済を追加しました。②数値の差分チップは、変化した数値の真下に大きく浮かぶ形に変え、数値自体も一瞬光るようにしました（表示のみ。数値・分岐は不変）。旧 v170：各アプリとゲーム本筋のクオリティ底上げ。選択肢の結果が「解明度／心の距離」の差分チップでその場に返るようにし、選んだボタンに一拍の手応えを付けました。エンディングのカードから後日談・彼視点へ直接進める導線を追加。ニュースはコメントプールの反復を解消し、展示開幕・レビュー等の記事に専用コメントと本文の厚みを足しました。フリーチャットは汎用返信の規則的な反復を避け、留学生の日常カテゴリを追加。物語の骨格・数値・解放条件は変えていません。旧 v169：正規留学生の質感、第2弾。言葉が詰まる彼女への周囲の合わせ方――彼は言葉の代わりに手で示し、ビンナは二層感を見抜き、ソルアは「帰る場所」を突き、ドヒョクは「こっちの実家」を差し出す――を、本編・彼視点・後日談・サイドトーク・Instagram・カレンダーに足しました。物語の骨格・数値・解放条件は変えていません。旧 v168：なおの「正規留学生（4年制の学位課程）」の質感を足しました。本編・解剖メモ・カレンダー・サイドトーク・Instagram・ニュースと通知に、在留の手続き、奨学金、言葉の二層感、帰る場所の違いを織り込んでいます。パリへの進路の表記は「交換留学」から「パリ留学」に統一しました。物語の骨格・数値・解放条件は変えていません。</p>
 </div>
 <div class="phone"><div class="screen">
 <div class="notch"></div>
@@ -1499,7 +1510,7 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 <div id="chat-search"><input id="cs-in" type="text" placeholder="대화 내용 검색（トーク内検索）" autocomplete="off"><span id="cs-count"></span><button id="cs-up" aria-label="前の結果"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 14.5 12 8l6.5 6.5"/></svg></button><button id="cs-dn" aria-label="次の結果"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9.5 12 16l6.5-6.5"/></svg></button><button id="cs-close" aria-label="検索を閉じる"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <div id="chat-drawer-bg"></div>
 <div id="chat-drawer"><div class="cd-sec">대화 상대（メンバー）</div><button class="cd-mrow" id="cd-m-j"><img src="assets/av-jaeon-gen.jpg" alt=""><span>パク・ジェオン</span></button><div class="cd-mrow"><img src="assets/nao-avatar-gen.jpg" alt=""><span>なお</span></div><div class="cd-sec">채팅방（このトーク）</div><button class="cd-item" id="cd-photos"><span>사진 보기（写真を見る）</span></button><button class="cd-item" id="cd-search2"><span>대화 내용 검색（トーク内検索）</span></button><div class="cd-item"><span>채팅방 알림（通知）</span><span class="ios-sw on" id="cd-notif-sw"></span></div><button class="cd-item" id="cd-bg"><span>채팅방 배경（背景）</span><span class="cd-bgname" id="cd-bgname">기본</span></button></div>
-<div class="paramline"><span>解明度 <b id="p-kai">0</b></span><span class="mb"><i id="p-kai-bar" style="transform:scaleX(0)"></i></span><span>心の距離 <b id="p-kyori">62</b></span></div>
+<div class="paramline"><span class="pm" id="pm-kai">解明度 <b id="p-kai">0</b></span><span class="mb"><i id="p-kai-bar" style="transform:scaleX(0)"></i></span><span class="pm" id="pm-kyo">心の距離 <b id="p-kyori">62</b></span></div>
 <div id="feed"></div>
 <div id="tap-hint">▼</div>
 <button id="chat-bottom-btn" aria-label="一番下へ戻る"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13M6 11.5l6 6 6-6"/></svg> 一番下へ戻る</button>
@@ -2121,18 +2132,21 @@ let toastTimer=null;
 function toast(msg){const t=$('#toast'); t.textContent=msg; t.classList.add('on'); if(toastTimer) clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('on'),2400);} /* v47：連続表示ではタイマーを張り直し、前のタイマーで途中消えしないようにする */
 function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on')); $('#'+id).classList.add('on'); const dk=['v-kakao','v-chat','v-side','v-ig','v-igsearch','v-igact','v-igedit','v-news','v-newsread','v-cal','v-notes','v-note','v-calllog','v-pov','v-povread','v-epi','v-epiread'].includes(id); /* v84：チャットとサイドトークも明るい背景なので、実物 iOS どおりステータスバーを暗色にする */ const sb=document.querySelector('.statusbar'); if(sb) sb.classList.toggle('dark',dk); sb.classList.toggle('off',id==='v-lock'); /* v156：入口（ロック）では作り物のステータスバーを出さない（実機のバーと二重になるため） */ const hb=document.querySelector('.homebar'); if(hb) hb.classList.toggle('dk',dk); if(id!=='v-ig'){ const cs=document.querySelector('#cm-sheet'); if(cs) cs.classList.remove('on'); const ps=document.querySelector('#ppl-sheet'); if(ps) ps.classList.remove('on'); const as=document.querySelector('#act-sheet'); if(as) as.classList.remove('on'); const fs=document.querySelector('#fol-sheet'); if(fs) fs.classList.remove('on'); } }
 function markSeen(key,ids){ if(!Array.isArray(S[key])) S[key]=[]; let ch=false; (ids||[]).forEach(id=>{ if(!S[key].includes(id)){ S[key].push(id); ch=true; } }); if(ch){ save(); try{ updParams(); }catch(e){} } } /* v166：一覧を開いた分を既読にする（ホームバッジ＝未見数） */
-let __pk=null,__py=null,__pdT=null;
-function paramDelta(dk,dy){ /* v170：選択の結果が数値に返ってきたことを、その場で見える形にする（表示のみ。数値そのものは不変） */
+let __pk=null,__py=null,__pdT={};
+function paramDelta(dk,dy){ /* v171：差分は「変化した数値の真下」に、その数値と結びつけて出す。数値自体も一瞬光らせる（表示のみ。数値そのものは不変）。旧仕様（行の上端に小さく表示）は実機で判読できなかった */
  if(replaying||(!dk&&!dy)) return;
- const pl=document.querySelector('.paramline'); if(!pl) return;
- const parts=[];
- if(dk) parts.push('解明度 '+(dk>0?'+':'')+dk);
- if(dy) parts.push('心の距離 '+(dy>0?'+':'')+dy);
- const old=pl.querySelector('.pdelta'); if(old) old.remove();
- const c=document.createElement('span'); c.className='pdelta'; c.textContent=parts.join('　');
- pl.appendChild(c);
- if(__pdT) clearTimeout(__pdT);
- __pdT=setTimeout(()=>{ c.classList.add('out'); setTimeout(()=>c.remove(),450); },2000);
+ const show=(wrapId,numId,delta,label,cls)=>{
+   const w=document.getElementById(wrapId), n=document.getElementById(numId); if(!w||!n) return;
+   n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump');
+   const old=w.querySelector('.pdelta'); if(old) old.remove();
+   const c=document.createElement('span'); c.className='pdelta '+cls;
+   c.innerHTML=label+' <b>'+(delta>0?'+':'−')+Math.abs(delta)+'</b>';
+   w.appendChild(c);
+   if(__pdT[cls]) clearTimeout(__pdT[cls]);
+   __pdT[cls]=setTimeout(()=>{ c.classList.add('out'); setTimeout(()=>c.remove(),450); },2600);
+ };
+ if(dk) show('pm-kai','p-kai',dk,'解明度','kai');
+ if(dy) show('pm-kyo','p-kyori',dy,'心の距離','kyo');
 }
 function updParams(){
  $('#p-kai').textContent=S.kai; $('#p-kai-bar').style.transform='scaleX('+(S.kai/100)+')';
@@ -2255,15 +2269,29 @@ let callMute=false, callSpk=false, callPad=false, callDigits=''; /* v69：通話
 function doCall(lines){
  return new Promise(res=>{
   callResolve=res; callLines=lines; callIdx=0; callSec=0; callPhase='incoming';
-  window._voiceCall=lines.some(l=>l[1]==='声、聞きたくなって')?'c1':(lines.some(l=>typeof l[1]==='string'&&l[1].indexOf('ブレスレット、サイズ')===0)?'c2':null);
-  const cv=$('#v-call'); if(cv) cv.dataset.phase='incoming';
-  if(typeof vib==='function') vib([260,90,260,90,260]);
-  if(typeof sfxRing==='function') sfxRing(true);
-  duckMusic(true);
-  showView('v-call'); $('#call-timer').textContent='iPhone'; $('#call-sub').textContent='……';
-  clearInterval(callTimerInt);
-  resetCallUi(); /* v69：通話が始まるたびにボタン状態とキーパッド入力を初期化する */
+  try{ /* v171：開始処理のどこかで例外が出ても、通話画面を出せずに run() が永久に待つ事故にしない */
+   window._voiceCall=lines.some(l=>l[1]==='声、聞きたくなって')?'c1':(lines.some(l=>typeof l[1]==='string'&&l[1].indexOf('ブレスレット、サイズ')===0)?'c2':null);
+   const cv=$('#v-call'); if(cv) cv.dataset.phase='incoming';
+   if(typeof vib==='function') vib([260,90,260,90,260]);
+   if(typeof sfxRing==='function') sfxRing(true);
+   if(typeof duckMusic==='function') duckMusic(true);
+   showView('v-call'); $('#call-timer').textContent='iPhone'; $('#call-sub').textContent='……';
+   clearInterval(callTimerInt);
+   resetCallUi(); /* v69：通話が始まるたびにボタン状態とキーパッド入力を初期化する */
+  }catch(e){
+   try{ showView('v-call'); }catch(_){ const r=callResolve; callResolve=null; if(r) r(); }
+  }
  });
+}
+function rescueStuckCall(){ /* v171：通話の完了待ち（callResolve）だけが残り、通話画面が表示されていない状態＝進行が固まった状態を検出して待ちを解く。通常の通話中（v-call 表示中）は何もしない */
+ if(!callResolve) return false;
+ const v=document.querySelector('.view.on'); if(v&&v.id==='v-call') return false;
+ const r=callResolve; callResolve=null;
+ if(typeof sfxRing==='function') sfxRing(false);
+ clearInterval(callTimerInt);
+ if(typeof duckMusic==='function') duckMusic(false);
+ const cv=$('#v-call'); if(cv) cv.dataset.phase='incoming';
+ r(); return true;
 }
 function startIncall(){
  if(typeof sfxRing==='function') sfxRing(false);
@@ -2327,20 +2355,31 @@ if(callGridEl) callGridEl.addEventListener('click',e=>{
 });
 $('#call-digits').addEventListener('click',e=>{ if(e.target.id==='call-del'){ callDigits=callDigits.slice(0,-1); updCallDigits(); if(typeof sfxPlay==='function') sfxPlay('tap'); } });
 async function run(){
- if(playing) return; playing=true; inSeq=true;
- while(S.idx<STORY.length){
+ if(playing){ rescueStuckCall(); return; } /* v171：再生中に見えても、通話待ちだけが残った固まりなら解いてから戻る */
+ playing=true; inSeq=true;
+ try{
+  while(S.idx<STORY.length){
    const it=STORY[S.idx]; curMsgKey='s'+S.idx;
    if(it.k==='choice'){
      if(replaying){ S.idx++; continue; }
-     if(choiceOpen){ playing=false; inSeq=false; return; }
-     renderChoice(it); save(); playing=false; inSeq=false; return;
+     if(choiceOpen) return;
+     renderChoice(it); save(); return;
    }
-   if(it.k==='final'){ if(choiceOpen){ playing=false; inSeq=false; return; } if(it.b&&!ffMode) await interruptibleSleep(Math.round(it.b*(S.pace==='slow'?1.4:1))); renderFinal(it); save(); playing=false; inSeq=false; return; }
-   if(it.k==='call'){ S.idx++; save(); await doCall(it.lines); S.callSeen=true; if(it.id==='c1')S.call1=true; if(it.id==='c2')S.call2=true; save(); continue; }
-   await paceStep(it); S.idx++; save();
+   if(it.k==='final'){ if(choiceOpen) return; if(it.b&&!ffMode) await interruptibleSleep(Math.round(it.b*(S.pace==='slow'?1.4:1))); renderFinal(it); save(); return; }
+   if(it.k==='call'){ S.idx++; save(); try{ await doCall(it.lines); }catch(e){} S.callSeen=true; if(it.id==='c1')S.call1=true; if(it.id==='c2')S.call2=true; save(); continue; }
+   try{ await paceStep(it); }catch(e){ /* v171：表示処理の例外で playing が固まり二度と進めなくなる事故を防ぐ。失敗した項目は消費して次へ進む（数値・分岐は paceStep の外で確定するため影響しない） */ }
+   S.idx++; save();
+  }
+  updParams();
+ }catch(e){
+  /* v171：想定外の例外でも finally で必ず再生状態を戻す */
+ }finally{
+  playing=false; inSeq=false;
  }
- playing=false; inSeq=false; updParams();
 }
+window.addEventListener('unhandledrejection',()=>{ /* v171：保険。再生系の非同期例外がどこで漏れても、playing だけは固まったままにしない（次のタップで run() が再開できる） */
+ if(playing){ playing=false; inSeq=false; setHint(false); }
+});
 function renderChoice(it){
  choiceOpen=true;
  const wrap=document.createElement('div'); wrap.className='choices';
@@ -2354,7 +2393,7 @@ function renderChoice(it){
      curMsgKey='s'+S.idx+'a'; addMe(op.t); if(typeof sfxPlay==='function') sfxPlay('send');
      S.kai=clamp(S.kai+(op.kai||0),0,100); S.kyo=clamp(S.kyo+(op.kyo||0),5,95);
      updParams(); S.idx++; save();
-     playKeyPfx='s'+S.idx+'b'; playKeyN=0; await playItems(op.then||[],false);
+     playKeyPfx='s'+S.idx+'b'; playKeyN=0; try{ await playItems(op.then||[],false); }catch(e){ /* v171：分岐後シーンの例外でも本編の再開（run）までは必ず到達させる */ }
      save(); run();
    });
    wrap.appendChild(b);
@@ -2896,7 +2935,8 @@ btnNext.addEventListener('pointerleave',()=>{ if(nextPressT) clearTimeout(nextPr
 btnNext.addEventListener('pointercancel',()=>{ if(nextPressT) clearTimeout(nextPressT); });
 btnNext.addEventListener('click',()=>{ if(nextFFired){ nextFFired=false; return; } if(S.done) return; if(onTap) fireTap(); else run(); });
 /* v5：チャット画面のタップで次へ（選択肢・ボタンのタップは除外） */
-feed.addEventListener('click',e=>{ if(suppressTap){ suppressTap=false; return; } if(rtrayRow){ closeTray(); return; } if(choiceOpen) return; if(e.target.closest('button')) return; fireTap(); });
+/* v171：タップ待ち（onTap）が無いのに再生も止まっている状態では、フィードのタップからも run() を再開できるようにする（従来は送りボタンだけが再開経路で、フィードタップは無反応だった） */
+feed.addEventListener('click',e=>{ if(suppressTap){ suppressTap=false; return; } if(rtrayRow){ closeTray(); return; } if(choiceOpen) return; if(e.target.closest('button')) return; if(onTap) fireTap(); else if(!S.done) run(); });
 /* v83：リセット確認はブラウザ標準 confirm ではなく、実物 iOS 風アラートで出す */
 let iaCb=null;
 function iosAlert(title,msg,okLabel,cb){ $('#ia-title').textContent=title; $('#ia-msg').textContent=msg; $('#ia-ok').textContent=okLabel; iaCb=cb||null; $('#ios-alert').classList.add('on'); }
@@ -4598,7 +4638,7 @@ function renderLockNotifs(){
    絵文字／# は案内トースト（本作の作法）。本編・台詞・数値・解放条件・LSKEYは不変。 */
 (function(){
  const fi=document.querySelector('.chat-input .fakein');
- if(fi) fi.addEventListener('click',()=>{ if(typeof choiceOpen!=='undefined'&&choiceOpen) return; if(typeof fireTap==='function') fireTap(); });
+ if(fi) fi.addEventListener('click',()=>{ if(typeof choiceOpen!=='undefined'&&choiceOpen) return; if(typeof onTap!=='undefined'&&onTap){ if(typeof fireTap==='function') fireTap(); } else if(typeof run==='function'&&typeof S!=='undefined'&&!S.done) run(); }); /* v171：入力欄タップもフィードと同じ再開経路に揃える */
  const em=document.querySelector('.chat-input .in-emo');
  if(em){ em.style.cursor='pointer'; em.addEventListener('click',()=>toast('（スタンプは、物語クリア後のフリートークで送れます）')); }
  const hs=document.querySelector('.chat-input .in-hash');
