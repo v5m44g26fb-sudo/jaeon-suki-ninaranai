@@ -35,7 +35,7 @@ background:#000;border-radius:52px;padding:11px;flex:none;
 box-shadow:0 0 0 2px #4a4d52,0 0 0 5px #17181c,0 30px 70px rgba(0,0,0,.65);margin-bottom:12px}
 .phone::before{content:'';position:absolute;left:-2.5px;top:190px;width:3px;height:88px;background:#3a3d42;border-radius:2px}
 .phone::after{content:'';position:absolute;right:-2.5px;top:220px;width:3px;height:120px;background:#3a3d42;border-radius:2px}
-@media (max-width:430px){body{height:auto;min-height:100vh;min-height:100dvh}.phone{border-radius:0;padding:0;flex:none;height:var(--ph,min(844px,calc(100dvh - 118px)));min-height:0;margin-bottom:0;box-shadow:none}.phone::before,.phone::after{display:none}.page-head{padding:10px 12px 4px;flex:none}.page-head .src{display:none}.small-note{display:none}} /* v72：モバイルでも見出し＋電話が1画面に収まるよう、v57のデスクトップ是正（残り高さに電話をフィット）をモバイル幅にも展開。従来は電話が calc(100dvh - 96px) 固定で見出し実高119pxと合わず82〜99pxはみ出していた。下部の小注記（.small-note）は .src と同様にモバイルでは隠し、電話の高さを確保する（注記自体は見出し側とREADMEに残る） */
+@media (max-width:430px){body{height:auto;min-height:100vh;min-height:100dvh}.phone{border-radius:0;padding:0;flex:none;height:var(--ph,min(844px,calc(100dvh - 118px)));min-height:0;margin-bottom:0;box-shadow:none}.phone::before,.phone::after{display:none}.page-head{padding:10px 12px 4px;flex:none}.page-head .src{display:none}} /* v72：モバイルでも見出し＋電話が1画面に収まるよう、v57のデスクトップ是正（残り高さに電話をフィット）をモバイル幅にも展開。従来は電話が calc(100dvh - 96px) 固定で見出し実高119pxと合わず82〜99pxはみ出していた。電話の高さを確保する */
 @media (min-width:431px){body{height:100vh;height:100dvh}.page-head{flex:none}.phone{flex:0 1 auto;min-height:0}} /* v57：デスクトップでは見出しの実高（265px）が電話の確保量（118px）を上回り、電話の下端が初見で画面外に出ていた（実測で溢れ190px）。広幅のときだけ body を画面高に固定し、電話を残り高さに縮めて収める。430px以下はこのクエリが効かず従来どおり */
 .screen{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:#000}
 @media (max-width:430px){.screen{border-radius:0}}
@@ -91,7 +91,7 @@ button{font-family:inherit;border:none;background:none;cursor:pointer;color:inhe
 .wid-wide{margin:12px 20px 0;background:rgba(255,255,255,.94);color:#111;border-radius:20px;padding:12px 15px;box-shadow:0 4px 14px rgba(0,0,0,.22);font-size:12.5px;line-height:1.65}
 .wid-wide b{font-size:13px}
 .meterbar{height:6px;background:#e4e4e9;border-radius:3px;margin:4px 0 7px;overflow:hidden}
-.meterbar i{display:block;height:100%;width:100%;background:#f2b705;border-radius:3px;transform:scaleX(0);transform-origin:left center;transition:transform .5s ease}
+.meterbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffd60a,#ff9500,#ff3b30);border-radius:3px;transform:scaleX(0);transform-origin:left center;transition:transform 1.2s ease}
 .apps{margin-top:18px;padding:0 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:19px 10px}
 .app{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:#fff;position:relative;text-shadow:0 1px 3px rgba(0,0,0,.45)}
 .app .ic{width:59px;height:59px;border-radius:13.5px;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 2px 7px rgba(0,0,0,.20);overflow:hidden;position:relative}
@@ -157,7 +157,6 @@ button{font-family:inherit;border:none;background:none;cursor:pointer;color:inhe
 .ch-prof img{width:34px;height:34px;border-radius:12px;object-fit:cover;display:block}
 .chat-head .cn{flex:1;min-width:0}
 .chat-head .cn b{font-size:15.5px}
-.chat-head .ccount{color:#7a8a99;font-size:13px;font-weight:600;margin-left:2px}
 .chat-head .cn .csub{font-size:10.5px;color:#5a6f82}
 .ch-icons{font-size:16.5px;letter-spacing:3px;color:#222;padding-right:4px}
 .paramline{background:rgba(255,255,255,.82);margin:6px 10px 2px;border-radius:11px;padding:6px 12px;font-size:11px;color:#33475c;display:flex;gap:12px;align-items:center;box-shadow:0 1px 2px rgba(30,50,80,.08)}
@@ -279,7 +278,6 @@ button{font-family:inherit;border:none;background:none;cursor:pointer;color:inhe
 .prof-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
 .prof-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.34),rgba(0,0,0,0) 34%,rgba(0,0,0,0) 55%,rgba(0,0,0,.42))}
 .prof-x{position:absolute;top:max(52px,calc(var(--sat) + 8px));left:10px;font-size:19px;color:#fff;z-index:3;text-shadow:0 1px 4px rgba(0,0,0,.5);padding:12px 14px} /* v48：他の✕ボタン（44×47px）に当たり判定を統一 */
-.prof-gear{position:absolute;top:max(50px,calc(var(--sat) + 6px));right:8px;font-size:18px;color:#fff;z-index:3;text-shadow:0 1px 4px rgba(0,0,0,.5);padding:12px} /* v92：タップ領域を44px級へ（padding増分だけ位置を戻し、歯車の見た目の位置は不変） */
 .prof-main{position:absolute;left:0;right:0;bottom:158px;text-align:center;z-index:2}
 .prof-av{width:92px;height:92px;border-radius:34px;object-fit:cover;box-shadow:0 4px 16px rgba(0,0,0,.4)}
 .prof-nm{font-size:19px;font-weight:700;margin-top:11px;text-shadow:0 1px 5px rgba(0,0,0,.55)}
@@ -303,7 +301,6 @@ button{font-family:inherit;border:none;background:none;cursor:pointer;color:inhe
 .ig-prof{display:flex;gap:20px;padding:13px 16px 6px;align-items:center}
 .ig-prof .pring{width:82px;height:82px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#feda75,#fa7e1e,#d62976,#962fbf,#feda75);flex:none}
 .ig-prof .pring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2.5px solid #fff;display:block}
-.ig-prof .avd{width:78px;height:78px;border-radius:50%;background:#e8e8ec;display:flex;align-items:center;justify-content:center;font-size:36px;color:#aeaeb4;flex:none}
 .ig-stats{flex:1;display:flex;justify-content:space-around;text-align:center;font-size:12.5px;color:#262626}
 .ig-stats b{display:block;font-size:16.5px;color:#111;font-weight:700}
 .ig-bio{padding:2px 16px 10px;font-size:13px;line-height:1.55;color:#262626}
@@ -350,7 +347,6 @@ button{font-family:inherit;border:none;background:none;cursor:pointer;color:inhe
 .ig-ptabs{display:flex;border-top:1px solid #efefef;background:#fff}
 .ig-ptabs button{flex:1;padding:9px 0;color:#8e8e8e;border-bottom:1.5px solid transparent;display:flex;justify-content:center}
 .ig-ptabs button.on{color:#262626;border-bottom-color:#262626}
-.ig-saved-empty{padding:36px 30px;text-align:center;color:#8e8e8e;font-size:13px;line-height:1.75;background:#fff}
 /* ===== calendar / notes ===== */
 .cal-m{padding:14px 16px 4px;font-size:16px;font-weight:700}
 .cal-e{display:flex;gap:12px;padding:9px 16px;align-items:flex-start}
@@ -499,7 +495,6 @@ button.cal-d{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .endcard h3{font-size:19px;margin-bottom:6px}
 .endcard .big{font-size:30px;font-weight:800;color:var(--kakao)}
 .endcard button{background:var(--kakao);color:#3a1d1d;font-weight:700;border-radius:20px;padding:10px 20px;font-size:13.5px;margin-top:10px}
-.small-note{font-size:10.5px;color:#8d8578;text-align:center;padding:4px 18px 10px;line-height:1.6}
 
 /* ===== v8 : epilogue / proactive ===== */
 .ic-epi{background:linear-gradient(150deg,#31435f,#101b2c);font-size:26px}
@@ -614,7 +609,6 @@ button.cal-d{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .wid-music input[type=range]::-moz-range-track{background:rgba(255,255,255,.32)}
 .wid-music input[type=range]::-moz-range-thumb,.wid-set input[type=range]::-moz-range-thumb{width:27px;height:27px;border:none;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.28)}
 /* 解剖メモ一覧：iOSメモ風に、解放済みメモへ記録日（解放時点の作中日付）をグレーの小さい文字で添える */
-.memo-date{font-size:11.5px;color:#8e8e93;margin:-3px 0 6px}
 .notes-count{text-align:center;font-size:12px;color:#8e8e93;margin:18px 0 8px}
 /* ===== v72 : real-device fit (viewport / safe-area / touch / scroll) =====
    実機 iPhone（Safari/WebKit）での見え方・挙動に寄せるための横断指定。
@@ -738,7 +732,6 @@ img{-webkit-user-drag:none}
 .ic-pov .icx,.ic-epi .icx{width:30px;height:30px}
 .ic-set .icx{width:28px;height:28px}
 .set-head .icx{width:15px;height:15px;vertical-align:-2px}
-.prof-gear .icx{width:21px;height:21px}
 .in-emo .icx{width:19px;height:19px;vertical-align:-3px}
 /* タイトル画面（ページ見出し＋ロック画面）の刷新 */
 .page-head h1{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP",serif;font-size:24px;font-weight:600;letter-spacing:.15em;color:#f3ecdc}
@@ -985,7 +978,6 @@ img{-webkit-user-drag:none}
 .ig-post{animation:fadeup .4s ease}
 @keyframes pulseHint{0%,100%{opacity:.55}50%{opacity:1}}
 .lock-hint{animation:pulseHint 2.2s ease infinite}
-.meterbar i{background:linear-gradient(90deg,#ffd60a,#ff9500,#ff3b30);transition:transform 1.2s ease}
 #noise{transition:transform .55s cubic-bezier(.2,.9,.25,1),opacity .3s,visibility 0s linear .5s}
 #noise.on{transition:transform .55s cubic-bezier(.2,.9,.25,1),opacity .3s,visibility 0s}
 *{touch-action:manipulation}
@@ -1245,12 +1237,146 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 .wid-music{-webkit-backdrop-filter:blur(16px) saturate(1.45);backdrop-filter:blur(16px) saturate(1.45);box-shadow:0 6px 18px rgba(2,6,16,.20),inset 0 0 0 1px rgba(255,255,255,.13),inset 0 1px 0 rgba(255,255,255,.10)}
 /* 設定カード：角を他のホームカード（20px）に統一し、縁を締める */
 .set-card{border-radius:20px;box-shadow:0 6px 18px rgba(2,6,16,.20),inset 0 0 0 1px rgba(15,20,35,.05)}
+/* ===== v160：Tinder版からの豪華さ移植（スワイプ／カード／通知センター／Now Playing／天気／スタッフロール等） ===== */
+/* トーク一覧スワイプ（Tinder版 v901 の作法を翻案：下敷き222px＝74px×3、指追従、-60pxでスナップ、350msガード） */
+.thr-wrap{position:relative;overflow:hidden;background:#fff}
+.thr-act{position:absolute;top:0;right:0;bottom:0;width:222px;display:flex;z-index:0}
+.thr-act button{flex:1;border:0;cursor:pointer;color:#fff;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:600;padding:0}
+.thr-act .ta-pin{background:#b6bcc4}.thr-act .ta-mute{background:#8e959e}.thr-act .ta-del{background:#ff3b30}
+.thr-wrap>.thread{position:relative;z-index:1;background:#fff;touch-action:pan-y}
+.thr-ic{display:inline-flex;vertical-align:-2px;margin-right:3px;color:#8e8e93}
+/* チャット内カード（位置／連絡先／ファイル／予定） */
+.msgcard{width:216px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.10);text-align:left}
+.msgcard .mc-map{height:86px;background:linear-gradient(150deg,#a8c6e0,#6f9fd8 55%,#4a7fb5);position:relative;display:flex;align-items:center;justify-content:center;color:#fff}
+.msgcard .mc-map::after{content:'';position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(0deg,rgba(255,255,255,.20),transparent)}
+.msgcard .mc-body{padding:9px 12px 10px}
+.msgcard .mc-t{font-size:14px;font-weight:700;color:#191919;line-height:1.35}
+.msgcard .mc-s{font-size:11.5px;color:#8e8e93;margin-top:2px;line-height:1.45}
+.msgcard .mc-f{padding:7px 12px;border-top:1px solid #f0f0f2;font-size:11px;color:#a9a9ae}
+.msgcard .mc-ic{height:86px;background:#f4f5f6;display:flex;align-items:center;justify-content:center;color:#5b6b7c}
+.row.me .msgcard{box-shadow:0 1px 4px rgba(0,0,0,.12)}
+/* 汎用ピッカーシート（+パネルの連絡先／ファイル／位置） */
+.pk-sheet{position:absolute;inset:0;z-index:245;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none}
+.pk-sheet .pk-bg{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .3s ease}
+.pk-sheet .pk-panel{position:relative;background:#fff;border-radius:14px 14px 0 0;max-height:74%;display:flex;flex-direction:column;transform:translateY(103%);transition:transform .38s cubic-bezier(.32,.72,0,1);box-shadow:0 -6px 28px rgba(0,0,0,.18)}
+.pk-sheet.on{pointer-events:auto}
+.pk-sheet.on .pk-bg{opacity:1}
+.pk-sheet.on .pk-panel{transform:translateY(0)}
+.pk-head{display:flex;align-items:center;justify-content:center;padding:11px 12px;border-bottom:1px solid #efefef;font-weight:700;font-size:14.5px;color:#262626;flex:none}
+.pk-list{overflow-y:auto;padding:6px 0 14px}
+.pk-row{display:flex;align-items:center;gap:11px;width:100%;padding:10px 16px;background:none;border:0;font-family:inherit;text-align:left;cursor:pointer}
+.pk-row:active{background:#f5f5f7}
+.pk-row img{width:42px;height:42px;border-radius:14px;object-fit:cover;flex:none}
+.pk-row .pk-tx{min-width:0;flex:1}
+.pk-row .pk-t{display:block;font-size:14px;font-weight:600;color:#191919;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-row .pk-s{display:block;font-size:12px;color:#8e8e93;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-row .pk-ic{width:42px;height:42px;border-radius:14px;background:#f0f2f5;color:#5b6b7c;display:flex;align-items:center;justify-content:center;flex:none}
+/* プロフィール写真ストリップ */
+.prof-strip{display:none;gap:6px;padding:0 18px;margin-top:14px;position:relative;z-index:2}
+.prof-strip.on{display:flex}
+.prof-strip button{flex:1;padding:0;border:0;background:none;cursor:pointer;border-radius:12px;overflow:hidden;aspect-ratio:1;max-width:96px}
+.prof-strip img{width:100%;height:100%;object-fit:cover;display:block}
+/* 友達タブ：更新プロフィールストリップ */
+.fr-upd{display:flex;gap:14px;overflow-x:auto;padding:10px 16px 12px;scrollbar-width:none}
+.fr-upd::-webkit-scrollbar{display:none}
+.fr-upd button{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;font-family:inherit;cursor:pointer;flex:none;width:58px}
+.fr-upd img{width:52px;height:52px;border-radius:19px;object-fit:cover}
+.fr-upd span{font-size:10.5px;color:#666;max-width:58px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 通知センター（上部シェード） */
+#nc-shade{position:absolute;inset:0;z-index:260;background:rgba(18,18,24,.55);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);transform:translateY(-103%);transition:transform .42s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;padding:max(52px,calc(var(--sat) + 10px)) 12px 18px;visibility:hidden}
+#nc-shade.on{transform:translateY(0);visibility:visible}
+.nc-head{display:flex;align-items:baseline;gap:8px;color:#fff;padding:2px 6px 12px}
+.nc-head b{font-size:19px;font-weight:800}
+.nc-head span{font-size:12.5px;color:rgba(255,255,255,.75)}
+.nc-head button{margin-left:auto;background:rgba(255,255,255,.16);border:0;color:#fff;width:30px;height:30px;border-radius:50%;font-size:15px;cursor:pointer;flex:none}
+.nc-list{overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:8px}
+.nc-row{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.92);border:0;border-radius:18px;padding:11px 13px;text-align:left;font-family:inherit;cursor:pointer;width:100%}
+.nc-row .n-ic{flex:none;width:34px;height:34px;border-radius:9px;background:#191919;color:#fff;display:flex;align-items:center;justify-content:center}
+.nc-row .n-ic svg{width:19px;height:19px}
+.nc-row .nc-tx{flex:1;min-width:0}
+.nc-row .nc-t{font-size:13px;font-weight:700;color:#191919}
+.nc-row .nc-b{font-size:12.5px;color:#444;line-height:1.45;margin-top:1px}
+.nc-row .nc-w{font-size:11px;color:#8e8e93;flex:none;padding-top:2px}
+.nc-empty{color:rgba(255,255,255,.8);text-align:center;font-size:13px;padding:34px 0}
+#sb-tap{position:absolute;top:0;left:0;width:118px;height:max(44px,var(--sat));z-index:206;background:none;border:0;padding:0;cursor:pointer}
+/* Now Playing シート */
+.np-row{display:flex;align-items:center;gap:12px;width:100%;padding:11px 16px;background:none;border:0;font-family:inherit;text-align:left;cursor:pointer}
+.np-row:active{background:#f5f5f7}
+.np-row .np-tx{flex:1;min-width:0}
+.np-row .np-t{display:block;font-size:14.5px;font-weight:700;color:#191919;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np-row .np-a{display:block;font-size:12px;color:#8e8e93;margin-top:1px}
+.np-row.cur .np-t{color:#b8860b}
+.np-eq{display:none;align-items:flex-end;gap:2px;height:16px;flex:none}
+.np-eq i{width:3px;background:#f2b705;border-radius:2px;animation:npeq .9s ease-in-out infinite}
+.np-eq i:nth-child(2){animation-delay:.22s}.np-eq i:nth-child(3){animation-delay:.45s}
+.np-row.cur .np-eq{display:flex}
+@keyframes npeq{0%,100%{height:5px}50%{height:15px}}
+.np-prog{height:3px;background:#eee;border-radius:2px;margin:2px 16px 12px;overflow:hidden}
+.np-prog i{display:block;height:100%;width:0;background:#f2b705;border-radius:2px}
+/* 天気パネル */
+.wx-now{display:flex;align-items:center;gap:13px;padding:14px 18px 6px}
+.wx-now .wx-ic{color:#e8a13a;display:flex}
+.wx-now .wx-ic svg{width:42px;height:42px}
+.wx-now .wx-tt{font-size:30px;font-weight:800;color:#191919}
+.wx-now .wx-ds{font-size:12.5px;color:#8e8e93;margin-top:2px}
+.wx-sec{font-size:12px;font-weight:700;color:#8e8e93;padding:14px 18px 6px}
+.wx-hours{display:flex;gap:6px;overflow-x:auto;padding:0 14px 4px;scrollbar-width:none}
+.wx-hours::-webkit-scrollbar{display:none}
+.wx-h{flex:none;width:52px;text-align:center;background:#f6f8fa;border-radius:12px;padding:8px 0 9px}
+.wx-h .wh-t{font-size:11px;color:#8e8e93}
+.wx-h .wh-i{color:#e8a13a;display:flex;justify-content:center;margin:4px 0}
+.wx-h .wh-i svg{width:19px;height:19px}
+.wx-h .wh-v{font-size:13px;font-weight:700;color:#191919}
+.wx-days{padding:0 18px 16px}
+.wx-d{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f0f0f2;font-size:13.5px;color:#191919}
+.wx-d:last-child{border-bottom:0}
+.wx-d .wd-n{width:86px;font-weight:600}
+.wx-d .wd-i{color:#e8a13a;display:flex}
+.wx-d .wd-i svg{width:19px;height:19px}
+.wx-d .wd-r{margin-left:auto;color:#555;font-weight:600}
+/* スタッフロール／セーブ表示オーバーレイ */
+#credits{position:absolute;inset:0;z-index:270;background:#0b0e14;color:#e8ecf2;display:none;flex-direction:column;overflow:hidden}
+#credits.on{display:flex}
+#credits .cr-view{flex:1;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
+#credits .cr-scroll{position:absolute;left:0;right:0;top:100%;padding:0 30px;text-align:center;animation:crscroll 30s linear forwards}
+#credits.on .cr-scroll{animation-play-state:running}
+@keyframes crscroll{to{transform:translateY(calc(-100% - 60vh))}}
+#credits .fc-t{font-size:21px;font-weight:800;letter-spacing:.14em;color:#fff;margin-bottom:10px}
+#credits .fc-l{font-size:13.5px;color:#c8d2de;line-height:2}
+#credits .cr-sec{margin-top:26px;font-size:11px;letter-spacing:.22em;color:#c9a86a}
+#credits .cr-x{position:absolute;top:max(52px,calc(var(--sat) + 8px));right:14px;z-index:2;background:rgba(255,255,255,.14);border:0;color:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer}
+#credits .mus-credit{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#c8d2de;text-align:left}
+.fincard .fin-credits-b{margin:10px 6px 0;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:8px 20px;font-size:12.5px;font-family:inherit;cursor:pointer}
+#saveovl{position:absolute;inset:0;z-index:270;background:#f7f7f9;display:none;flex-direction:column}
+#saveovl.on{display:flex}
+#saveovl .sv-head{display:flex;align-items:center;gap:8px;padding:max(52px,calc(var(--sat) + 8px)) 14px 10px;background:#fff;border-bottom:1px solid #e8e8ec}
+#saveovl .sv-head b{font-size:15.5px;flex:1}
+#saveovl .sv-head button{background:#191919;color:#fff;border:0;border-radius:8px;padding:7px 13px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer}
+#saveovl .sv-head .sv-x{background:#eef0f2;color:#191919}
+#saveovl pre{flex:1;overflow:auto;padding:12px 14px 30px;font-size:10.5px;line-height:1.55;color:#333;white-space:pre-wrap;word-break:break-all;margin:0}
+/* サイドトークの検索バー */
+#side-search{display:none;align-items:center;gap:6px;background:#fff;padding:7px 10px;border-bottom:1px solid #eee;z-index:6}
+#side-search.on{display:flex}
+#side-search input{flex:1;border:0;background:#f0f0f2;border-radius:8px;padding:7px 10px;font-size:16px;font-family:inherit;min-width:0}
+#side-search span{font-size:12px;color:#8e8e93;flex:none}
+#side-search button{background:none;border:0;padding:9px;cursor:pointer;color:#555;display:flex}
+/* タップ標的の拡張（見た目は不変・当たり判定のみ） */
+.story-foot button.sf-ic{padding:7px}
+.ap-x{padding:10px}
+#cs-up,#cs-dn{padding:10px}
+#cs-close{padding:10px}
+.mv-back{padding:10px 14px 10px 4px}
+#mv-big-close{padding:12px}
+@media (prefers-reduced-motion: reduce){
+ .np-eq i{animation:none}
+ #credits .cr-scroll{animation-duration:120s}
+}
 </style>
 </head>
 <body>
 <div class="page-head">
 <div class="ph-mark"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" style="color:#c9a86a" aria-hidden="true"><path d="M12 9.2C10.6 6.4 8.2 4.4 5.9 4.8 3.9 5.1 3.2 7.2 4.2 9.2c.8 1.6 2.7 2.4 4.5 2.1-1.5.6-2.7 1.9-2.8 3.4-.1 1.7 1.4 2.9 3 2.5 1.4-.3 2.5-1.5 3.1-3v.1c.6 1.5 1.7 2.7 3.1 3 1.6.4 3.1-.8 3-2.5-.1-1.5-1.3-2.8-2.8-3.4 1.8.3 3.7-.5 4.5-2.1 1-2 .3-4.1-1.7-4.4-2.3-.4-4.7 1.6-6.1 4.4z"/><ellipse cx="12" cy="13" rx="1" ry="4.4"/><path d="M12 8.4C11.6 6.6 10.6 5.2 9.2 4.5M12 8.4c.4-1.8 1.4-3.2 2.8-3.9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></div><h1>わかっていても</h1><div class="ph-rule"></div>
-<p class="src">v159：コード監査で見つかった直しを3件入れました。写真一覧（メディアビューア）の組み立て方を見直したこと、キーボード操作でも効果音が鳴るようにしたこと、後日談の再生中に別の画面へ移ると再生が途中で止まって最初から読み直せるようにしたこと。物語の筋・数値・解放条件は変えていません。</p>
+<p class="src">v160：姉妹作（Tinder版）の作り込みを移植して、各アプリを豪華にしました。カカオの＋パネル（プレゼントは買い物へ実接続、クリア後は位置・連絡先・ファイル・予定のカード送信）、トーク一覧のスワイプ（ピン留め／通知オフ／削除確認）、プロフィールの写真ストリップ、通知センター、BGMの再生中シート、Instagramの導線の実遷移化、友達タブのお気に入りと更新プロフィール、フリーチャットの送信取消、サイドトークのメンバー表示と検索、天気パネル、スタッフロールとセーブデータ表示。物語の筋・台詞・数値・解放条件は変えていません。</p>
 </div>
 <div class="phone"><div class="screen">
 <div class="notch"></div>
@@ -1300,6 +1426,8 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 <div class="setrow"><span class="sl">メッセージの進み方</span><button class="setbtn val" id="set-tap">タップで進む</button></div>
 <div class="setrow"><span class="sl">メッセージ速度</span><button class="setbtn val" id="set-pace">ふつう</button></div>
 <div class="setrow"><span class="sl">効果音</span><button class="isw" id="set-sfx" aria-label="効果音のオン・オフ">ON</button></div>
+<div class="setrow"><span class="sl">スタッフロール</span><button class="setbtn val" id="set-credits">見る</button></div>
+<div class="setrow"><span class="sl">セーブデータ</span><button class="setbtn val" id="set-save">表示</button></div>
 <div class="setrow"><span class="sl">効果音量</span><input type="range" id="sfx-vol" min="0" max="100" value="70" aria-label="効果音量"></div>
 <div class="setrow"><span class="sl">全体ミュート（マナーモード）</span><button class="isw" id="set-mute" aria-label="全体ミュートのオン・オフ">OFF</button></div>
 <div class="setrow"><span class="sl">触感フィードバック</span><button class="isw" id="set-vib" aria-label="触感フィードバックのオン・オフ">ON</button></div>
@@ -1352,10 +1480,10 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 <div id="free-row"><button id="btn-plus2" aria-label="添付"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button id="btn-stk" aria-label="スタンプ"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="10" r="1.05" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1.05" fill="currentColor" stroke="none"/><path d="M8.5 14c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/></svg></button><textarea id="free-in" rows="1" placeholder="메시지를 입력하세요（自由入力）" autocomplete="off"></textarea><button id="free-send" aria-label="送信"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></div>
 <div id="stk-panel"></div>
 <div class="plus-panel" id="plus-panel">
-<div data-pp="album"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17.5 9.5 12l3.5 3.5 3-3 4.5 4.5"/></svg></span>앨범</div><div data-pp="gift"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="3.8"/><path d="M6 13.8V20.5h12v-6.7M12 10v10.5M12 10c-4.5 0-5.5-1.4-5.5-2.8C6.5 5.8 7.7 5 9 5c2 0 3 2.2 3 5zm0 0c4.5 0 5.5-1.4 5.5-2.8C17.5 5.8 16.3 5 15 5c-2 0-3 2.2-3 5z"/></svg></span>선물하기</div><div data-pp="pay"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.2 9.9a2.3 2.3 0 0 1 0 4.2M17.8 9.9a2.3 2.3 0 0 0 0 4.2"/></svg></span>송금</div><div data-pp="voice"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span>음성메시지</div><div data-pp="contact"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.4 3.6-5 7-5s6.2 1.6 7 5"/></svg></span>연락처</div><div data-pp="file"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5A1.5 1.5 0 0 1 5 5h4l2 2.5h8A1.5 1.5 0 0 1 20.5 9v8.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/></svg></span>파일</div><div data-pp="cal"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span>일정</div>
+<div data-pp="album"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17.5 9.5 12l3.5 3.5 3-3 4.5 4.5"/></svg></span>앨범</div><div data-pp="gift"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="3.8"/><path d="M6 13.8V20.5h12v-6.7M12 10v10.5M12 10c-4.5 0-5.5-1.4-5.5-2.8C6.5 5.8 7.7 5 9 5c2 0 3 2.2 3 5zm0 0c4.5 0 5.5-1.4 5.5-2.8C17.5 5.8 16.3 5 15 5c-2 0-3 2.2-3 5z"/></svg></span>선물하기</div><div data-pp="pay"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.2 9.9a2.3 2.3 0 0 1 0 4.2M17.8 9.9a2.3 2.3 0 0 0 0 4.2"/></svg></span>송금</div><div data-pp="voice"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span>음성메시지</div><div data-pp="contact"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.4 3.6-5 7-5s6.2 1.6 7 5"/></svg></span>연락처</div><div data-pp="file"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5A1.5 1.5 0 0 1 5 5h4l2 2.5h8A1.5 1.5 0 0 1 20.5 9v8.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/></svg></span>파일</div><div data-pp="loc"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg></span>위치</div><div data-pp="cal"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span>일정</div>
 </div>
 <div id="rtray" role="dialog" aria-label="メッセージ反応"></div>
-<div id="rtmenu"><button id="rt-copy" type="button">コピー</button><button id="rt-reply" type="button">返信</button></div>
+<div id="rtmenu"><button id="rt-copy" type="button">コピー</button><button id="rt-reply" type="button">返信</button><button id="rt-unsend" type="button">送信取消</button></div>
 <div id="albumpick"><div class="ap-sheet"><div class="ap-head"><span>사진 선택（写真を選ぶ）</span><button class="ap-x" id="ap-close"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="ap-grid" id="ap-grid"></div></div></div>
 <div id="media-view"><div class="mv-head"><button class="mv-back" id="mv-close" aria-label="戻る">‹</button><b>사진・동영상</b><span id="mv-count"></span></div><div class="mv-body" id="mv-body"></div><div id="mv-big"><img id="mv-img" src="" alt=""><button id="mv-big-close" aria-label="閉じる"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="mv-cap"></div></div></div>
 </div>
@@ -1371,6 +1499,7 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 <div class="prof-status" id="prof-status">작업 중. 끝나지 않는 것</div>
 <div id="prof-music-wrap"><span class="prof-music" id="prof-music"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18.3V6.2L19 4.3v11.8"/><circle cx="7.2" cy="18.3" r="2.4"/><circle cx="16.7" cy="16.1" r="2.4"/></svg> 프로필 뮤직 ― 「Love Song」</span></div>
 </div>
+<div class="prof-strip" id="prof-strip"></div>
 <div class="prof-actions">
 <button id="prof-chat"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H12l-4.6 3.8v-3.8H6.5A2.5 2.5 0 0 1 4 13.5z"/></svg></span>1:1 채팅</button>
 <button id="prof-call2"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.9 3.2h2.9l1.4 4.3-2 1.9a12.6 12.6 0 0 0 5.4 5.4l1.9-2 4.3 1.4v2.9a2.5 2.5 0 0 1-2.6 2.5C10.4 19.1 4.9 13.6 4.4 5.8a2.5 2.5 0 0 1 2.5-2.6z" fill="currentColor" stroke="none"/></svg></span>무료통화</button>
@@ -1388,6 +1517,7 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 <div class="prof-nm" id="fp-nm"></div>
 <div class="prof-status" id="fp-status"></div>
 </div>
+<div class="prof-strip" id="fp-strip"></div>
 <div class="prof-actions" id="fp-actions"></div>
 </div>
 
@@ -1536,6 +1666,14 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 <div id="mk-sheet"><div class="act-bg" id="mk-bg"></div><div class="act-panel"><div class="act-group"><button data-mk="post">投稿</button><button data-mk="story">ストーリー</button><button data-mk="reel">リール動画</button></div><button data-mk="cancel" class="act-cancel">キャンセル</button></div></div>
 <div id="cal-sheet"><div class="sh-bg" id="cal-bg2"></div><div class="sh-panel"><div class="cm-grab"></div><div class="cal-d-t" id="cal-d-title"></div><div class="cal-d-row"><span>일시</span><b id="cal-d-when"></b></div><div class="cal-d-row"><span>메모</span><b id="cal-d-note"></b></div><button class="cal-d-close" id="cal-d-close">閉じる</button></div></div>
 <div id="noise"></div>
+<button id="sb-tap" type="button" aria-label="通知センターを開く"></button>
+<div id="nc-shade" role="dialog" aria-label="通知センター"><div class="nc-head"><b>通知</b><span id="nc-date"></span><button id="nc-x" type="button" aria-label="閉じる">✕</button></div><div class="nc-list" id="nc-list"></div></div>
+<div class="pk-sheet" id="np-sheet"><div class="pk-bg" data-pkclose="np-sheet"></div><div class="pk-panel"><div class="pk-head">再生中</div><div class="pk-list" id="np-list"></div><div class="np-prog"><i id="np-bar"></i></div></div></div>
+<div class="pk-sheet" id="pk-sheet"><div class="pk-bg" data-pkclose="pk-sheet"></div><div class="pk-panel"><div class="pk-head" id="pk-title">選択</div><div class="pk-list" id="pk-list"></div></div></div>
+<div class="pk-sheet" id="wx-sheet"><div class="pk-bg" data-pkclose="wx-sheet"></div><div class="pk-panel"><div class="pk-head">天気</div><div id="wx-body"></div></div></div>
+<div class="pk-sheet" id="mb-sheet"><div class="pk-bg" data-pkclose="mb-sheet"></div><div class="pk-panel"><div class="pk-head" id="mb-title">メンバー</div><div class="pk-list" id="mb-list"></div></div></div>
+<div id="credits"><button class="cr-x" id="cr-x" type="button" aria-label="閉じる">✕</button><div class="cr-view"><div class="cr-scroll" id="cr-scroll"></div></div></div>
+<div id="saveovl"><div class="sv-head"><b>セーブデータ</b><button id="sv-copy" type="button">コピー</button><button class="sv-x" id="sv-x" type="button">閉じる</button></div><pre id="sv-pre"></pre></div>
 <div id="ios-alert"><div class="ia-bg"></div><div class="ia-card"><div class="ia-t" id="ia-title"></div><div class="ia-m" id="ia-msg"></div><div class="ia-btns"><button id="ia-cancel">キャンセル</button><button id="ia-ok" class="dest">OK</button></div></div></div>
 <audio id="bgm" loop preload="auto" style="display:none"></audio>
 <div id="toast"></div>
@@ -1897,7 +2035,7 @@ const STORY=[
 /* ================= ENGINE ================= */
 const $=s=>document.querySelector(s);
 const LSKEY='jaeon-suki-ninaranai-v1';
-let S={idx:0,kai:0,kyo:62,chap:0,calU:0,memos:[],igs:[],picks:{},done:false,callSeen:false,ver:0,ends:[],endId:null,call1:false,call2:false,pov:[],free:[],freeN:0,freeClosed:false,sndOn:true,sndVol:70,igLikes:[],igSaves:[],reactions:{},igMyCmts:{},igCmLikes:[],storySeen:[],igFolJ:true,igFolB:true,igFolS:true,storyLikes:[],igRecent:[],chatBg:'def',nwLikes:[]} /* v74：reactions はメッセージ反応（キー→絵文字）。既定値をリテラルに持つため旧セーブは Object.assign でそのまま移行 */; /* v67：igLikes／igSaves はIGのいいね・保存（投稿IDの配列）。既定値（空配列）をこのリテラルに持つため、旧セーブは Object.assign のマージでそのまま読み込める */
+let S={idx:0,kai:0,kyo:62,chap:0,calU:0,memos:[],igs:[],picks:{},done:false,callSeen:false,ver:0,ends:[],endId:null,call1:false,call2:false,pov:[],free:[],freeN:0,freeClosed:false,sndOn:true,sndVol:70,igLikes:[],igSaves:[],reactions:{},igMyCmts:{},igCmLikes:[],storySeen:[],igFolJ:true,igFolB:true,igFolS:true,storyLikes:[],igRecent:[],chatBg:'def',nwLikes:[],kkPin:[],kkMute:[]} /* v74：reactions はメッセージ反応（キー→絵文字）。既定値をリテラルに持つため旧セーブは Object.assign でそのまま移行 */; /* v67：igLikes／igSaves はIGのいいね・保存（投稿IDの配列）。既定値（空配列）をこのリテラルに持つため、旧セーブは Object.assign のマージでそのまま読み込める */
 /* v31：壊れたセーブ（JSON破損・非オブジェクト）は LSKEY+'.bak' へ退避し、初期状態で起動する */
 try{const raw=localStorage.getItem(LSKEY); if(raw){ try{const p=JSON.parse(raw); if(p&&typeof p==='object'&&!Array.isArray(p)) S=Object.assign(S,p); else try{localStorage.setItem(LSKEY+'.bak',raw);}catch(e){} }catch(pe){ try{localStorage.setItem(LSKEY+'.bak',raw);}catch(e){} } }}catch(e){}
 /* v1セーブ移行：第1部完(done)は「完結」ではなく第2部開始地点として扱う */
@@ -1921,7 +2059,7 @@ S.free=S.free.filter(m=>!!m&&typeof m==='object');
 S.free.forEach(m=>{ if(m.w==='jimg'){ if(typeof m.img!=='string') m.img=''; if(typeof m.cap!=='string') m.cap=m.cap==null?'':String(m.cap); } else if(typeof m.t!=='string') m.t=m.t==null?'':String(m.t); });
 S.free.forEach(m=>{ if(m.q){ if(typeof m.q!=='object'||typeof m.q.t!=='string') delete m.q; else m.q={n:typeof m.q.n==='string'?m.q.n:'',t:m.q.t}; } }); /* v87: 引用データの正規化（壊れた q は落とす） */
 if(!Array.isArray(S.igRecent)) S.igRecent=[]; else S.igRecent=S.igRecent.filter(x=>typeof x==='string'); if(typeof S.chatBg!=='string') S.chatBg='def'; if(typeof S.kkNotif!=='boolean') S.kkNotif=true; /* v140：トーク通知スイッチの保存（旧セーブは既定ONで補完） */
-if(!Array.isArray(S.galFav)) S.galFav=[]; else S.galFav=S.galFav.filter(x=>typeof x==='string'); if(!Array.isArray(S.galDel)) S.galDel=[]; else S.galDel=S.galDel.filter(x=>typeof x==='string'); if(!['s','m','l'].includes(S.nwFont)) S.nwFont='m'; if(typeof S.vibOn!=='boolean') S.vibOn=true; if(!['day','month','year','all'].includes(S.galMode)) S.galMode='day'; if(!Array.isArray(S.kkCart)) S.kkCart=[]; else S.kkCart=S.kkCart.filter(x=>typeof x==='string'); /* v127：カカオショッピングのカート正規化 */ /* v91：ギャラリー表示モードの正規化（profSeen は renderFriends で遅延初期化） */ /* v90：ギャラリーお気に入り/削除・記事文字サイズ・触感の正規化 */ /* v89：トーク背景の正規化 */ /* v88：IG検索履歴の正規化 */
+if(!Array.isArray(S.galFav)) S.galFav=[]; else S.galFav=S.galFav.filter(x=>typeof x==='string'); if(!Array.isArray(S.galDel)) S.galDel=[]; else S.galDel=S.galDel.filter(x=>typeof x==='string'); if(!['s','m','l'].includes(S.nwFont)) S.nwFont='m'; if(typeof S.vibOn!=='boolean') S.vibOn=true; if(!['day','month','year','all'].includes(S.galMode)) S.galMode='day'; if(!Array.isArray(S.kkCart)) S.kkCart=[]; else S.kkCart=S.kkCart.filter(x=>typeof x==='string'); /* v127：カカオショッピングのカート正規化 */ if(!Array.isArray(S.kkPin)) S.kkPin=[]; else S.kkPin=S.kkPin.filter(x=>typeof x==='string'); if(!Array.isArray(S.kkMute)) S.kkMute=[]; else S.kkMute=S.kkMute.filter(x=>typeof x==='string'); /* v160：トーク一覧のピン留め／通知オフの正規化 */ /* v91：ギャラリー表示モードの正規化（profSeen は renderFriends で遅延初期化） */ /* v90：ギャラリーお気に入り/削除・記事文字サイズ・触感の正規化 */ /* v89：トーク背景の正規化 */ /* v88：IG検索履歴の正規化 */
 if(!S.igMyCmts||typeof S.igMyCmts!=='object'||Array.isArray(S.igMyCmts)) S.igMyCmts={}; Object.keys(S.igMyCmts).forEach(k=>{ const v=S.igMyCmts[k]; if(!Array.isArray(v)){ delete S.igMyCmts[k]; return; } S.igMyCmts[k]=v.filter(t=>typeof t==='string'||typeof t==='number'||typeof t==='boolean').map(t=>String(t)); }); /* v150：IG自分のコメント保存の異常系是正（非文字列の要素が残っていると esc が落ちてコメントシートが開かなくなる。正常なセーブでは値は変わらない） */
 const __fin=(v,d)=>(typeof v==='number'&&isFinite(v))?v:d;
 S.kai=Math.max(0,Math.min(100,__fin(S.kai,0)));
@@ -2193,9 +2331,10 @@ const ENDINGS={
 };
 function renderEnding(id){
  const E=ENDINGS[id]; if(!E) return;
- const d=el('<div class="endcard fincard"><h3>'+E.title+'</h3><p style="text-align:left;white-space:pre-wrap">'+esc(E.body)+'</p><p>最終解明度</p><div class="big">'+S.kai+' ／ 100</div><p style="font-size:12px;color:#c8d2de">エンディングコレクションに登録されました（ホームの「解剖メモ」下部）。<br>後日談が解放されました（ホームの「後日談」）。<br>別の結末を見るには「最初から」から再プレイしてください。</p><div class="fin-credits"><div class="fc-t">わかっていても</div><div class="fc-l">パク・ジェオンと、なおの物語</div><div class="fc-l">遊んでくれて、ありがとう</div></div><button class="tohome-b">ホームへ</button></div>');
+ const d=el('<div class="endcard fincard"><h3>'+E.title+'</h3><p style="text-align:left;white-space:pre-wrap">'+esc(E.body)+'</p><p>最終解明度</p><div class="big">'+S.kai+' ／ 100</div><p style="font-size:12px;color:#c8d2de">エンディングコレクションに登録されました（ホームの「解剖メモ」下部）。<br>後日談が解放されました（ホームの「後日談」）。<br>別の結末を見るには「最初から」から再プレイしてください。</p><div class="fin-credits"><div class="fc-t">わかっていても</div><div class="fc-l">パク・ジェオンと、なおの物語</div><div class="fc-l">遊んでくれて、ありがとう</div></div><button class="fin-credits-b">スタッフロール</button><button class="tohome-b">ホームへ</button></div>');
  feed.appendChild(d); scrollFeed(true);
  const b=d.querySelector('.tohome-b'); if(b) b.addEventListener('click',()=>showView('v-home'));
+ const cb=d.querySelector('.fin-credits-b'); if(cb) cb.addEventListener('click',()=>openCredits()); /* v160：フィンカードからスタッフロールへ再訪可能に */
  addSys(id==='nao'?'―― このトークは、もう使われていません ――':'―― エンディング後のフリーチャットが解放されました。このトークで、自由にメッセージを送れます ――');
  updChatMode();
  updParams();
@@ -2247,10 +2386,36 @@ function threadRow(img,name,prev,time,ub,onclick,avc){
  b.addEventListener('click',onclick); return b;
 }
 /* v104：カカオ下部タブの未読バッジ集計。一覧のメイン行バッジと同一の式を使い、未読が実在しない間はバッジ自体を出さない（従来はHTMLに「1」が固定表示され、JSから一度も更新されていなかった） */
-function kkUnreadTotal(){ return (S.proUnread>0)?S.proUnread:((S.chap>=2&&!S.done)?1:0); }
+function kkUnreadTotal(){ if(Array.isArray(S.kkMute)&&S.kkMute.includes('j')) return 0; return (S.proUnread>0)?S.proUnread:((S.chap>=2&&!S.done)?1:0); } /* v160：メイン行が通知オフの間は未読集計から外す */
 function updKkBadge(){ const b=$('#kk-badge'); if(!b) return; const n=kkUnreadTotal(); if(n>0){ b.style.display='flex'; b.textContent=String(n); } else { b.style.display='none'; b.textContent=''; } updHomeKkBadge(); }
 /* v106：ホーム画面のカカオアイコンバッジ（グリッド／ドック）も実未読 kkUnreadTotal に連動させる。未読があれば数が優先、未読0でクリア済みなら従来の意図どおりチェック、未読0で未クリアなら出さない（従来は実未読と無関係に「1」が固定表示されていた） */
 function updHomeKkBadge(){ const n=kkUnreadTotal(); ['#bdg-kakao','#bdg-kakao-d'].forEach(sel=>{ const b=$(sel); if(!b) return; if(n>0){ b.style.display='flex'; b.textContent=String(n); } else if(S.done){ b.style.display='flex'; b.innerHTML=IC.check; } else { b.style.display='none'; b.textContent=''; } }); }
+/* v160：トーク一覧のスワイプアクション（Tinder版 v901 の作法を翻案：下敷き222px＝74px×3、横9pxでスクロールに勝ち、-60pxでスナップ、350msのクリックガード）。ピン留め／通知オフはセーブ項目で永続化し、削除は物語保護で確認止まり */
+const SW_PIN='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/></svg>';
+const SW_BELL='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5a6 6 0 0 1 12 0c0 4 1.5 5.4 1.5 5.4h-15S6 13.5 6 9.5"/><path d="M10 18.5a2.2 2.2 0 0 0 4 0"/></svg>';
+const SW_TRASH='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M9.5 6V4.8A.8.8 0 0 1 10.3 4h3.4a.8.8 0 0 1 .8.8V6M6.5 6.5l1 13a1.5 1.5 0 0 0 1.5 1.4h6a1.5 1.5 0 0 0 1.5-1.4l1-13"/></svg>';
+function toggleArr(a,v){ const i=a.indexOf(v); if(i>=0) a.splice(i,1); else a.push(v); }
+function wrapThread(row,key){
+ const wrap=document.createElement('div'); wrap.className='thr-wrap';
+ const pinned=Array.isArray(S.kkPin)&&S.kkPin.includes(key), muted=Array.isArray(S.kkMute)&&S.kkMute.includes(key);
+ if(pinned){ const tn=row.querySelector('.tn'); if(tn){ const ic=document.createElement('span'); ic.className='thr-ic'; ic.innerHTML=SW_PIN; tn.insertBefore(ic,tn.firstChild); } }
+ if(muted){ const ub=row.querySelector('.ub'); if(ub) ub.remove(); }
+ const act=document.createElement('div'); act.className='thr-act';
+ const setX=v=>{ row.style.translate=v+'px 0'; }; /* transform でなく translate プロパティを使う：入場カスケード（fadeup の fill）が transform を固定し上書きするため */
+ const closeSwipe=()=>{ row.dataset.open='0'; row.style.transition='translate .25s cubic-bezier(.32,.72,0,1)'; setX(0); };
+ const mk=(cls,label,ic,fn)=>{ const b=document.createElement('button'); b.type='button'; b.className=cls; b.setAttribute('aria-label',label); b.innerHTML=ic+'<span>'+label+'</span>'; b.addEventListener('click',e=>{ e.stopPropagation(); fn(); }); return b; };
+ act.appendChild(mk('ta-pin',pinned?'고정 해제':'고정',SW_PIN,()=>{ toggleArr(S.kkPin,key); save(); renderThreads(); }));
+ act.appendChild(mk('ta-mute',muted?'알림 켜기':'알림 끄기',SW_BELL,()=>{ toggleArr(S.kkMute,key); save(); renderThreads(); }));
+ act.appendChild(mk('ta-del','삭제',SW_TRASH,()=>{ closeSwipe(); iosAlert('物語のトークは削除できません','このトークは物語とつながっているため、削除できません。'); }));
+ wrap.appendChild(act); wrap.appendChild(row);
+ let sx=0,sy=0,dx=0,drag=false,guardUntil=0;
+ wrap.addEventListener('click',e=>{ if(!row.contains(e.target)) return; if(Date.now()<guardUntil){ e.stopPropagation(); e.preventDefault(); return; } if(row.dataset.open==='1'){ e.stopPropagation(); e.preventDefault(); closeSwipe(); } },true); /* v160：ドラッグ直後のクリックはガードで飲み、開いた行のタップは閉じる */
+ row.addEventListener('pointerdown',e=>{ sx=e.clientX; sy=e.clientY; dx=0; drag=false; row.style.transition='none'; });
+ row.addEventListener('pointermove',e=>{ if(!e.buttons) return; const mx=e.clientX-sx, my=e.clientY-sy; if(!drag){ if(Math.abs(mx)>9&&Math.abs(mx)>Math.abs(my)) drag=true; else return; } dx=Math.max(-222,Math.min(0,mx+(row.dataset.open==='1'?-222:0))); setX(dx); });
+ const finish=()=>{ if(!drag) return; drag=false; row.style.transition='translate .25s cubic-bezier(.32,.72,0,1)'; const open=dx<-60; row.dataset.open=open?'1':'0'; setX(open?-222:0); guardUntil=Date.now()+350; };
+ row.addEventListener('pointerup',finish); row.addEventListener('pointercancel',finish);
+ return wrap;
+}
 function renderThreads(){
  const L=$('#thread-list'); L.innerHTML='';
  const prevJ=S.done?(S.endId==='nao'?'解剖、終わったね':S.endId==='gen'?'……行ってらっしゃい':'君がすごく好きだ')
@@ -2266,13 +2431,14 @@ function renderThreads(){
  const kdMD=c=>{ const kd=KDATE[c]; if(!kd) return ''; const m=kd.match(/(\d+)월\s*(\d+)일/); return m?m[1]+'월 '+m[2]+'일':''; };
  const tmon=i=>kdMD(CHAPCAL[Math.min(Math.max(i,0),CHAPCAL.length-1)]);
  const mainDate=(()=>{ let c=S.calU; while(c>0&&!KDATE[c]) c--; return kdMD(c); })();
- L.appendChild(threadRow(cav(),'パク・ジェオン',proPrev,mainDate,kkUnreadTotal(),()=>{ if(S.proUnread){S.proUnread=0; save();} showView('v-chat'); updChatMode(); if(onTap) fireTap(); else if(!S.done) run(); }));
+ const rows=[['j',threadRow(cav(),'パク・ジェオン',proPrev,mainDate,kkUnreadTotal(),()=>{ if(S.proUnread){S.proUnread=0; save();} showView('v-chat'); updChatMode(); if(onTap) fireTap(); else if(!S.done) run(); })]];
  const si=a=>Math.min(Math.max(S.chap,0),a.length-1);
  const lastT=a=>{const e=a[si(a)]; return e&&e.length?e[e.length-1][1]:'';};
- if(S.chap>=1) L.appendChild(threadRow('assets/av-bitna-gen2.jpg','ビンナ',lastT(BITNA),tmon(si(BITNA)),0,()=>openSide('ビンナ','assets/av-bitna-gen2.jpg',BITNA[si(BITNA)],si(BITNA))));
- if(S.chap>=2) L.appendChild(threadRow(null,'彫塑科グループ',lastT(GROUP),tmon(si(GROUP)),0,()=>openSide('彫塑科グループ',null,GROUP[si(GROUP)],si(GROUP)),'linear-gradient(135deg,#7fb2d9,#4a6fa5)'));
- if(S.chap>=4) L.appendChild(threadRow('assets/av-dohyuk-gen.jpg','ヤン・ドヒョク',lastT(DOHYUK),tmon(si(DOHYUK)),0,()=>openSide('ヤン・ドヒョク','assets/av-dohyuk-gen.jpg',DOHYUK[si(DOHYUK)],si(DOHYUK))));
- if(S.chap>=5) L.appendChild(threadRow('assets/av-sola-gen2.jpg','ユン・ソルア',lastT(SOLA),tmon(si(SOLA)),0,()=>openSide('ユン・ソルア','assets/av-sola-gen2.jpg',SOLA[si(SOLA)],si(SOLA))));
+ if(S.chap>=1) rows.push(['bitna',threadRow('assets/av-bitna-gen2.jpg','ビンナ',lastT(BITNA),tmon(si(BITNA)),0,()=>openSide('ビンナ','assets/av-bitna-gen2.jpg',BITNA[si(BITNA)],si(BITNA)))]);
+ if(S.chap>=2) rows.push(['group',threadRow(null,'彫塑科グループ',lastT(GROUP),tmon(si(GROUP)),0,()=>openSide('彫塑科グループ',null,GROUP[si(GROUP)],si(GROUP)),'linear-gradient(135deg,#7fb2d9,#4a6fa5)')]);
+ if(S.chap>=4) rows.push(['dohyuk',threadRow('assets/av-dohyuk-gen.jpg','ヤン・ドヒョク',lastT(DOHYUK),tmon(si(DOHYUK)),0,()=>openSide('ヤン・ドヒョク','assets/av-dohyuk-gen.jpg',DOHYUK[si(DOHYUK)],si(DOHYUK)))]);
+ if(S.chap>=5) rows.push(['sola',threadRow('assets/av-sola-gen2.jpg','ユン・ソルア',lastT(SOLA),tmon(si(SOLA)),0,()=>openSide('ユン・ソルア','assets/av-sola-gen2.jpg',SOLA[si(SOLA)],si(SOLA)))]);
+ rows.sort((a,b)=>((S.kkPin.includes(b[0])?1:0)-(S.kkPin.includes(a[0])?1:0))); rows.forEach(([k,r])=>L.appendChild(wrapThread(r,k)));
  if(S.chap<1){const d=document.createElement('div'); d.className='locknote'; d.textContent='物語を進めると、トークが増えていきます'; L.appendChild(d);}
  if(window.__casc)__casc(L,'threads',L.querySelectorAll('.thread'));
  updKkBadge(); /* v104：一覧を描くたびにタブバッジも実未読へ同期する */
@@ -2283,12 +2449,35 @@ let sideView=null;
    その日の日中に置く（再表示しても変わらない）。時刻は実物カカオどおり、同じ人の同じ分の連続では最後の吹き出しにだけ付ける */
 const SIDE_CAL=[0,1,2,3,4,5,6,8,10];
 function sideFmtMin(t){ const h24=Math.floor(t/60)%24, m=t%60; const ap=h24<12?'오전':'오후'; let h=h24%12; if(h===0) h=12; return ap+' '+h+':'+String(m).padStart(2,'0'); }
+/* v160：サイドトークの厚み（メンバーシート＋トーク内検索。本編チャットの検索と同じ作法を #side-feed に限定して展開） */
+let sideCtx={name:'',img:null,log:[]};
+let sideSearchList=[], sideSearchPos=-1;
+function sideSearchClear(){ sideSearchList.forEach(r=>r.classList.remove('srch-cur')); sideSearchList=[]; sideSearchPos=-1; const c=sideView?sideView.querySelector('#side-count'):null; if(c) c.textContent=''; }
+function sideSearchGo(i){ if(!sideSearchList.length) return; sideSearchList.forEach(r=>r.classList.remove('srch-cur')); sideSearchPos=((i%sideSearchList.length)+sideSearchList.length)%sideSearchList.length; const r=sideSearchList[sideSearchPos]; r.classList.add('srch-cur'); r.scrollIntoView({block:'center',behavior:'smooth'}); const c=sideView.querySelector('#side-count'); if(c) c.textContent=(sideSearchPos+1)+'/'+sideSearchList.length; }
+function sideSearchRun(){ sideSearchClear(); const q=((sideView.querySelector('#side-q').value)||'').trim(); if(!q) return; sideView.querySelectorAll('#side-feed .row').forEach(r=>{ const b=r.querySelector('.bub'); if(b&&b.textContent.indexOf(q)>=0) sideSearchList.push(r); }); if(sideSearchList.length) sideSearchGo(0); else { const c=sideView.querySelector('#side-count'); if(c) c.textContent='0件'; } }
+function openSideMembers(){ const seen=[]; (sideCtx.log||[]).forEach(m=>{ if(!seen.includes(m[0])) seen.push(m[0]); });
+ const AV={'パク・ジェオン':()=>cav(),'ビンナ':()=>'assets/av-bitna-gen2.jpg','ユン・ソルア':()=>'assets/av-sola-gen2.jpg','ヤン・ドヒョク':()=>'assets/av-dohyuk-gen.jpg','なお':()=>'assets/nao-avatar-gen.jpg'};
+ const PERSON='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.4 3.6-5 7-5s6.2 1.6 7 5"/></svg>';
+ $('#mb-title').textContent='メンバー（'+seen.length+'）'; const L=$('#mb-list'); L.innerHTML='';
+ seen.forEach(who=>{ const b=document.createElement('button'); b.type='button'; b.className='pk-row'; const av=AV[who]?AV[who]():null;
+  b.innerHTML=(av?'<img src="'+av+'" alt="">':'<span class="pk-ic">'+PERSON+'</span>')+'<span class="pk-tx"><span class="pk-t">'+esc(who)+'</span></span>';
+  b.addEventListener('click',()=>{ closePkSheet('mb-sheet'); if(who==='パク・ジェオン'){ profFrom='v-side'; markProfSeen(); showView('v-profile'); } else if(FPROF[who]||who==='なお'){ openFProf(who); } else toast('このメンバーのプロフィールは、物語の中で表示されます'); });
+  L.appendChild(b); });
+ $('#mb-sheet').classList.add('on'); }
 function openSide(name,img,log,stageIdx){
+ sideCtx={name:name,img:img,log:log};
  if(!sideView){
    sideView=document.createElement('div'); sideView.className='view'; sideView.id='v-side';
-   sideView.innerHTML='<div class="chat-head"><button class="back" id="side-back">‹</button><div class="cn"><b id="side-name"></b><div class="csub">読み取り専用（物語の進行には影響しません）</div></div></div><div id="side-feed" style="flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:7px;background:var(--kakao-bg)"></div>';
+   sideView.innerHTML='<div class="chat-head"><button class="back" id="side-back">‹</button><div class="cn"><b id="side-name"></b><div class="csub">読み取り専用（物語の進行には影響しません）</div></div><div style="margin-left:auto;display:flex"><button id="side-sbtn" aria-label="トーク内検索" style="background:none;border:0;padding:10px;cursor:pointer;color:#333;display:flex"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16.6 16.6"/></svg></button><button id="side-mbtn" aria-label="メンバー" style="background:none;border:0;padding:10px;cursor:pointer;color:#333;display:flex"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.4"/><path d="M3.5 19.5c.6-3.2 2.8-4.8 5.5-4.8s4.9 1.6 5.5 4.8M16 5.4a3.4 3.4 0 0 1 0 6.2M17.8 14.9c1.5.7 2.4 2.1 2.7 4.1"/></svg></button></div></div><div id="side-search"><input id="side-q" type="text" placeholder="대화 내용 검색（トーク内検索）" autocomplete="off"><span id="side-count"></span><button id="side-up" aria-label="前の結果"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 14.5 12 8l6.5 6.5"/></svg></button><button id="side-dn" aria-label="次の結果"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9.5 12 16l6.5-6.5"/></svg></button><button id="side-sx" aria-label="検索を閉じる"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="side-feed" style="flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:7px;background:var(--kakao-bg)"></div>';
    document.querySelector('.screen').appendChild(sideView);
    sideView.querySelector('#side-back').addEventListener('click',()=>{renderThreads(); showView('v-kakao');});
+   sideView.querySelector('#side-mbtn').addEventListener('click',openSideMembers);
+   sideView.querySelector('#side-sbtn').addEventListener('click',()=>{ const bar=sideView.querySelector('#side-search'); bar.classList.add('on'); const q=sideView.querySelector('#side-q'); if(q) setTimeout(()=>q.focus(),60); });
+   sideView.querySelector('#side-sx').addEventListener('click',()=>{ sideView.querySelector('#side-search').classList.remove('on'); sideSearchClear(); });
+   let sideDeb=null;
+   sideView.querySelector('#side-q').addEventListener('input',()=>{ if(sideDeb) clearTimeout(sideDeb); sideDeb=setTimeout(sideSearchRun,160); });
+   sideView.querySelector('#side-up').addEventListener('click',()=>sideSearchGo(sideSearchPos-1));
+   sideView.querySelector('#side-dn').addEventListener('click',()=>sideSearchGo(sideSearchPos+1));
  }
  $('#side-name').textContent=name;
  const f=sideView.querySelector('#side-feed'); f.innerHTML='';
@@ -2459,6 +2648,9 @@ let actPost=null;
 function openActSheet(p){ actPost=p; const s=$('#act-sheet'); if(s) s.classList.add('on'); }
 function closeActSheet(){ const s=$('#act-sheet'); if(s) s.classList.remove('on'); actPost=null; }
 function openFollowList(kind,me,prof){ const others=['nao_sculpt','b1nna_','s0l_a','park_jaeon.sculpt'].filter(u=>u!==me); openPplSheet((kind==='fol'?'フォロワー ':'フォロー中 ')+(kind==='fol'?prof.fol:prof.ing) /* v147：'86' 固定だった件数を prof 側に単一化（ジェオンは 74） */, others.map(pplRow).join(''), ''); }
+/* v160：IG の「メッセージ」導線は案内トーストでなくカカオの該当トークへ実遷移する（IG DM は新設しない） */
+function openSideByKey(key){ const arr=key==='b'?BITNA:SOLA; const i=Math.min(Math.max(S.chap,0),arr.length-1); if(typeof kkTabReset==='function') kkTabReset(); showView('v-kakao'); openSide(key==='b'?'ビンナ':'ユン・ソルア',key==='b'?'assets/av-bitna-gen2.jpg':'assets/av-sola-gen2.jpg',arr[i],i); }
+function igDmGo(){ if(igWho==='j'){ showView('v-chat'); if(onTap) fireTap(); else if(!S.done) run(); } else if(igWho==='b'||igWho==='s'){ openSideByKey(igWho); } else { toast('（メッセージはカカオトークのトークで進みます）'); } }
 function renderIG(){
  syncIgChrome();
  const body=$('#ig-body');
@@ -2487,7 +2679,7 @@ function renderIG(){
   bmk:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.7"><path d="M6.5 3.5h11V21L12 16.8 6.5 21z" stroke-linejoin="round"/></svg>',
   grid:'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7.6" height="7.6"/><rect x="13.4" y="3" width="7.6" height="7.6"/><rect x="3" y="13.4" width="7.6" height="7.6"/><rect x="13.4" y="13.4" width="7.6" height="7.6"/></svg>'};
  let h=''; /* v82：プロフィールにフィードのストーリートレイは出さない（実物のプロフィール構成に合わせる。トレイと再生機構はフィード側に存置） */
- h+='<div class="ig-prof"><span class="pring"><img src="'+prof.img+'"></span><div class="ig-stats"><span><b>'+unlocked.length+'</b>投稿</span><span data-stat="fol"><b>'+prof.fol+'</b>フォロワー</span><span data-stat="ing"><b>'+prof.ing+'</b>フォロー中</span></div></div><div class="ig-bio"><b>'+(isN?esc(profN().name):prof.name)+'</b>'+(prof.cat?'<br><span class="ig-cat">'+prof.cat+'</span>':'')+'<br>'+(isN?esc(profN().bio):prof.bio).replace(/\n/g,'<br>')+'</div>'; /* v95：自分のプロフィールは編集内容（名前・自己紹介）を表示 */
+ h+='<div class="ig-prof"><span class="pring"><img src="'+prof.img+'"></span><div class="ig-stats"><span data-stat="posts"><b>'+unlocked.length+'</b>投稿</span><span data-stat="fol"><b>'+prof.fol+'</b>フォロワー</span><span data-stat="ing"><b>'+prof.ing+'</b>フォロー中</span></div></div><div class="ig-bio"><b>'+(isN?esc(profN().name):prof.name)+'</b>'+(prof.cat?'<br><span class="ig-cat">'+prof.cat+'</span>':'')+'<br>'+(isN?esc(profN().bio):prof.bio).replace(/\n/g,'<br>')+'</div>'; /* v95：自分のプロフィールは編集内容（名前・自己紹介）を表示 */
  h+= folKey ? '<div class="ig-folbtn"><span class="'+(S[folKey]===false?'':'ghost')+'" data-gf="follow">'+(S[folKey]===false?'フォローする':'フォロー中')+'</span><span class="ghost" data-gf="dm">メッセージ</span></div>' : '<div class="ig-folbtn"><span class="ghost" data-gf="edit">プロフィールを編集</span></div>';
  const hls=(typeof igHighlights==='function')?igHighlights(igWho==='j'?'park_jaeon':(IG_UNAME[igWho]||'nao_sculpt')):[]; /* v93：ハイライト行（解放済みストーリーから構成） */
  if(hls.length) h+='<div class="ig-hls">'+hls.map((g,i)=>'<button class="ig-hl" data-hl="'+i+'"><span class="hl-ring'+(g.allSeen?' seen':'')+'"><img src="'+g.cover+'" alt=""></span><span class="hl-t">'+esc(g.t)+'</span></button>').join('')+'</div>';
@@ -2500,8 +2692,8 @@ function renderIG(){
  }
  h+='<div id="ig-detail"></div>';
  body.innerHTML=h;
- body.querySelectorAll('[data-stat]').forEach(sp=>sp.addEventListener('click',()=>openFollowList(sp.dataset.stat,prof.name,prof))); /* v83：フォロワー／フォロー中タップで一覧シート */
- body.querySelectorAll('[data-gf]').forEach(sp=>sp.addEventListener('click',()=>{ const k=sp.dataset.gf; if(k==='follow'){ const fk=IG_FOLKEY[igWho]; if(fk){ if(S[fk]===false){ S[fk]=true; save(); if(typeof vib==='function') vib(10); renderIG(); } else { folTarget=igWho; openFolSheet(); } } return; } if(k==='edit'){ if(typeof openProfEdit==='function') openProfEdit(); return; } toast('（メッセージはカカオトークのトークで進みます）'); })); /* v86：フォロー中タップは実物どおり解除確認シート、フォローするタップで即フォロー（状態は保存される） */ /* v50：ボタン様式の3件が完全無反応だったため、アプリ内の作法（押せる見た目には案内トースト）に合わせて追加 */
+ body.querySelectorAll('[data-stat]').forEach(sp=>sp.addEventListener('click',()=>{ if(sp.dataset.stat==='posts'){ const g=body.querySelector('.ig-grid'); const sc=$('#ig-body'); if(g&&sc){ const gr=g.getBoundingClientRect(), sr=sc.getBoundingClientRect(); sc.scrollTo({top:Math.max(0,sc.scrollTop+gr.top-sr.top-6),behavior:'smooth'}); } return; } openFollowList(sp.dataset.stat,prof.name,prof); })); /* v83：フォロワー／フォロー中タップで一覧シート／v160：「投稿」タップでグリッドへスクロール */
+ body.querySelectorAll('[data-gf]').forEach(sp=>sp.addEventListener('click',()=>{ const k=sp.dataset.gf; if(k==='follow'){ const fk=IG_FOLKEY[igWho]; if(fk){ if(S[fk]===false){ S[fk]=true; save(); if(typeof vib==='function') vib(10); renderIG(); } else { folTarget=igWho; openFolSheet(); } } return; } if(k==='edit'){ if(typeof openProfEdit==='function') openProfEdit(); return; } if(k==='dm'){ igDmGo(); return; } })); /* v86：フォロー中タップは実物どおり解除確認シート、フォローするタップで即フォロー（状態は保存される） */ /* v50：ボタン様式の3件が完全無反応だったため、アプリ内の作法（押せる見た目には案内トースト）に合わせて追加 */
  body.querySelectorAll('[data-ptab]').forEach(b=>b.addEventListener('click',()=>{ igNTab=b.dataset.ptab; renderIG(); }));
  body.querySelectorAll('[data-hl]').forEach(b=>b.addEventListener('click',()=>{ const g=hls[+b.dataset.hl]; if(g&&g.list.length&&typeof openStoryHL==='function') openStoryHL(g.list); })); /* v93：ハイライトはそのグループだけを再生 */
  /* v67：投稿詳細。いいね・保存は実物挙動（ハート切替／画像ダブルタップはいいね化のみ・取り消し不可、表示数は基礎値への+1加算のみで基礎計算は不変） */
@@ -2638,6 +2830,11 @@ function renderFriends(){
  const bday=S.calU===4;
  let h='<div class="fr-sec first">내 프로필</div><button class="fr-my" id="fr-myprof"><img src="assets/nao-avatar-gen.jpg"><span><span class="fn">なお'+(bday?' '+IC.cake:'')+'</span><div class="fs">'+(bday?'오늘 생일이에요 ' + IC.cake:'졸업 제작 중… 🦋')+'</div></span></button>';
  if(bday) h+='<div class="fr-sec">생일인 친구</div><button class="thread fr-row" data-fr="なお"><img class="av" src="assets/nao-avatar-gen.jpg"><span class="tt"><span class="tn">なお ' + IC.cake + '</span><span class="tp">오늘 생일이에요</span></span></button>';
+ const jm0=(profStage().mus.match(/「([^」]+)」/)||[])[1]||'';
+ h+='<div class="fr-sec">즐겨찾기</div>';
+ h+='<button class="thread fr-row" data-fr="パク・ジェオン"><img class="av" src="'+cav()+'"><span class="tt"><span class="tn">パク・ジェオン'+profDotHTML()+'</span><span class="tp">'+esc(profStage().st||'')+'</span></span>'+(jm0?'<span class="fr-mus">'+IC.note+' '+esc(jm0)+'</span>':'')+'</button>'; /* row() の定義前なので同じ書式を直接組む */
+ const THS=[0,3,6,10,11]; const reached=THS.filter(t=>S.calU>=t); if(S.epiProf&&S.endId==='drama') reached.push(99);
+ if(reached.length>=2){ const stAt=t=>t===99?'정원에, 가끔 간다':t>=11?'나비. 이제는 잡지 않는다':t>=10?'':t>=6?'전시 준비 중':t>=3?'「Whisper」':'작업 중. 끝나지 않는 것'; h+='<div class="fr-sec">업데이트한 프로필</div><div class="fr-upd">'+reached.map(t=>'<button type="button" data-fr="パク・ジェオン"><img src="'+(t>=10?'assets/ig-jaeon3-main.jpg':'assets/av-jaeon-gen.jpg')+'" alt=""><span>'+esc(stAt(t)||'프로필')+'</span></button>').join('')+'</div>'; } /* v160：段階変化したプロフィールを横並びに */
  const cnt=1+(S.chap>=1?1:0)+(S.chap>=4?1:0)+(S.chap>=5?1:0);
  h+='<div class="fr-sec">친구 '+cnt+'</div>';
  const row=(img,name,st,mus)=>'<button class="thread fr-row" data-fr="'+name+'"><img class="av" src="'+img+'"><span class="tt"><span class="tn">'+name+'</span><span class="tp">'+(st==='RAMEN'?IC.bowl:esc(st||''))+'</span></span>'+(mus?'<span class="fr-mus">'+IC.note+' '+esc(mus)+'</span>':'')+'</button>';
@@ -2652,6 +2849,7 @@ function renderFriends(){
    if(b.dataset.fr==='パク・ジェオン'){ profFrom='v-kakao'; markProfSeen(); renderFriends(); showView('v-profile'); return; }
    openFProf(b.dataset.fr);
  }));
+ F.querySelectorAll('.fr-upd [data-fr]').forEach(b=>b.addEventListener('click',()=>{ profFrom='v-kakao'; markProfSeen(); showView('v-profile'); })); /* v160 */
 }
 /* v140：タブ適用を kkApplyTab に一本化し、開いていたタブを保持する（実物どおり、アプリに戻ると前回のタブのまま）。
    通知などトーク一覧へ直行すべき入口だけが kkTabReset で 채팅 に戻す */
@@ -2674,14 +2872,75 @@ function closePP(){ const pp=$('#plus-panel'); if(!pp||!pp.classList.contains('o
 function togglePP(){ const pp=$('#plus-panel'); if(!pp) return; if(pp.classList.contains('on')){ if(pp.classList.contains('bye')){ pp.classList.remove('bye'); ppSetBtns(true); } else closePP(); } else { pp.classList.remove('bye'); pp.classList.add('on'); ppSetBtns(true); } }
 $('#btn-plus').addEventListener('click',togglePP);
 /* v66：＋パネルは実物の1ページ目の構成（앨범／선물하기／송금／음성메시지／연락처／파일／일정）に統一。項目ごとに実物らしいフィードバックを返す（物語の進行には影響しない） */
-const PP_T={album:'（送信は演出用です。送信ボタンで物語が進みます）',gift:'（プレゼントは演出用です）',pay:'（送金は演出用です）',voice:'（音声メッセージは演出用です）',contact:'（連絡先の送信は演出用です）',file:'（ファイル送信は演出用です）',cal:'（日程の共有は演出用です）'};
-document.querySelectorAll('.plus-panel div').forEach(d=>d.addEventListener('click',()=>{ const k=d.dataset.pp; if(k==='album'&&S.done){ openAlbumPick(); return; } if(k==='cal'){ if($('#v-call').classList.contains('on')){ toast('（通話中は開けません）'); return; } $('#plus-panel').classList.remove('on'); renderCal(); showView('v-cal'); return; } /* v87: 日程は実物の共有先としてカレンダーを開く */ toast(PP_T[k]||'（送信は演出用です。送信ボタンで物語が進みます）'); }));
+/* ================= v160 : ＋パネルの実働化（ギフト接続／カード送信） =================
+   カードはフリーチャット（クリア後）限定。本編1:1では従来どおり案内に戻す。
+   返信は sendFree と同じ規則（nao END は未送信扱いで返信なし、送信数キャップで閉じ、返信文はキーワード無しの汎用プールのみ＝新規の会話文は作らない） */
+const CARD_PIN='<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg>';
+const CARD_FILE='<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8L19 8v12a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6 3.5z"/><path d="M13.5 3.5V8.5H19"/></svg>';
+const CARD_CAL='<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>';
+function cardHTML(c){
+ if(c.k==='loc') return '<div class="msgcard"><div class="mc-map">'+CARD_PIN+'</div><div class="mc-body"><div class="mc-t">'+esc(c.t)+'</div><div class="mc-s">'+esc(c.s||'')+'</div></div><div class="mc-f">카카오맵으로 보기</div></div>';
+ if(c.k==='contact') return '<div class="msgcard"><div class="mc-body" style="display:flex;gap:10px;align-items:center"><img src="'+c.img+'" style="width:44px;height:44px;border-radius:15px;object-fit:cover" alt=""><div><div class="mc-t">'+esc(c.t)+'</div><div class="mc-s">'+esc(c.s||'')+'</div></div></div><div class="mc-f">연락처</div></div>';
+ if(c.k==='cal') return '<div class="msgcard"><div class="mc-ic">'+CARD_CAL+'</div><div class="mc-body"><div class="mc-t">'+esc(c.t)+'</div><div class="mc-s">'+esc(c.s||'')+'</div></div><div class="mc-f">일정</div></div>';
+ return '<div class="msgcard"><div class="mc-ic">'+CARD_FILE+'</div><div class="mc-body"><div class="mc-t">'+esc(c.t)+'</div><div class="mc-s">'+esc(c.s||'')+'</div></div><div class="mc-f">파일</div></div>';
+}
+function freeAddCard(c,unread,unsent){ const r=el('<div class="row me fr'+(unsent?' unsent':'')+'">'+(unsent?'<span class="unsent-lab">未送信</span>':'<div class="bmeta">'+(unread?'<span class="unread">1</span>':'')+'<span class="tm">'+fmtTime()+'</span></div>')+cardHTML(c)+'</div>'); tagMsg(r); if(!freeRestoring) r.classList.add('pop'); feed.appendChild(r); scrollFeed(); }
+async function sendFreeCard(c){
+ if(freeBusy||!S.done) return;
+ $('#plus-panel').classList.remove('on');
+ if(S.endId==='nao'){
+   curMsgKey='f'+S.free.length; freeAddCard(c,false,true); S.free.push({w:'card',c:c,mu:1}); S.freeN++;
+   if(S.freeN>=2&&!S.freeClosed){ S.freeClosed=true; const m='―― このトークは終了しています ――'; addSys(m); S.free.push({w:'sys',t:m}); }
+   save(); return;
+ }
+ curMsgKey='f'+S.free.length; freeAddCard(c,true); if(typeof sfxPlay==='function') sfxPlay('send'); S.free.push({w:'card',c:c}); S.freeN++; save();
+ const cap=S.endId==='gen'?6:15;
+ if(S.freeN>cap){ if(!S.freeClosed){ S.freeClosed=true; const m=S.endId==='gen'?'（それきり、返信は来なかった）':'―― 今日のトークはここまで ――'; addSys(m); S.free.push({w:'sys',t:m}); save(); } return; }
+ const reps=pickFreeReplies('');
+ if(!reps||!reps.length) return;
+ freeBusy=true;
+ const ty=el('<div class="row pop"><img class="av" src="'+cav()+'"><div><div class="nm">パク・ジェオン</div><div class="typing"><i></i><i></i><i></i></div></div></div>'); feed.appendChild(ty); scrollFeed();
+ await sleep(Math.round((950+Math.min(reps.join('').length*22,1500))*paceMul())); ty.remove();
+ feed.querySelectorAll('.row.fr .unread').forEach(e=>e.remove());
+ let firstRep=true;
+ for(const r of reps){ curMsgKey='f'+S.free.length; freeAddJ(r); if(firstRep){ firstRep=false; if(typeof vib==='function') vib(25); if(typeof sfxPlay==='function') sfxPlay('recv'); } S.free.push({w:'j',t:r}); await sleep(Math.round(680*paceMul())); }
+ save(); freeBusy=false;
+}
+/* 汎用ピッカーシート（連絡先／ファイル／予定／位置の選択） */
+function openPkSheet(title,rows,cb){ $('#pk-title').textContent=title; const L=$('#pk-list'); L.innerHTML=''; if(!rows.length){ L.innerHTML='<div style="padding:22px;text-align:center;color:#8e8e93;font-size:13px">共有できるものがまだありません</div>'; } rows.forEach(rw=>{ const b=document.createElement('button'); b.type='button'; b.className='pk-row'; b.innerHTML=rw.html; b.addEventListener('click',()=>{ closePkSheet('pk-sheet'); cb(rw.v); }); L.appendChild(b); }); $('#pk-sheet').classList.add('on'); }
+function closePkSheet(id){ const sh=document.getElementById(id); if(sh) sh.classList.remove('on'); if(id==='np-sheet'&&typeof npTimer!=='undefined'&&npTimer){ clearInterval(npTimer); npTimer=null; } }
+document.querySelectorAll('[data-pkclose]').forEach(bg=>bg.addEventListener('click',()=>closePkSheet(bg.dataset.pkclose)));
+function pkRowHTML(img,t,sub,ic){ return (img?'<img src="'+img+'" alt="">':'<span class="pk-ic">'+(ic||CARD_FILE)+'</span>')+'<span class="pk-tx"><span class="pk-t">'+esc(t)+'</span><span class="pk-s">'+esc(sub||'')+'</span></span>'; }
+function openContactPick(){ const st=profStage(); const rows=[{html:pkRowHTML(cav(),'パク・ジェオン',st.s),v:{k:'contact',t:'パク・ジェオン',s:st.s,img:cav()}}];
+ Object.keys(FPROF).forEach(nm=>{ const f=FPROF[nm]; const st=f.st==='RAMEN'?'':(f.st||''); rows.push({html:pkRowHTML(f.av,nm,st),v:{k:'contact',t:nm,s:st,img:f.av}}); });
+ openPkSheet('연락처 공유',rows,c=>sendFreeCard(c)); }
+function calVisEvents(){ const out=[]; CAL.forEach(mo=>{ mo.e.forEach(e=>{ const locked=e.u>S.calU&&!(e.cond&&e.cond()); if(!locked) out.push({mo:mo,e:e}); }); }); return out; } /* v160：カレンダーと同じ解放規則（u ゲート＋cond の OR） */
+function calSubOf(x){ return x.mo.m+' '+(x.e.day?x.e.day+'日':x.e.d)+(x.e.s?' · '+x.e.s:''); }
+function openFilePick(){ const rows=[];
+ MEMOS.filter(m=>Array.isArray(S.memos)&&S.memos.includes(m.id)).forEach(m=>{ rows.push({html:pkRowHTML(null,m.title,m.tag||'해부 메모',CARD_FILE),v:{k:'file',t:m.title,s:m.tag||'해부 메모'}}); });
+ calVisEvents().forEach(x=>{ const sub=calSubOf(x); rows.push({html:pkRowHTML(null,x.e.t,sub,CARD_CAL),v:{k:'cal',t:x.e.t,s:sub}}); });
+ openPkSheet('파일 공유',rows,c=>sendFreeCard(c)); }
+function openCalPick(){ const rows=calVisEvents().map(x=>{ const sub=calSubOf(x); return {html:pkRowHTML(null,x.e.t,sub,CARD_CAL),v:{k:'cal',t:x.e.t,s:sub}}; });
+ openPkSheet('일정 공유',rows,c=>sendFreeCard(c)); }
+function openLocPick(){ const rows=[
+  {html:pkRowHTML(null,'홍대입구역','서울 마포구',CARD_PIN),v:{k:'loc',t:'홍대입구역',s:'서울 마포구'}},
+  {html:pkRowHTML(null,'홍익대학교 아틀리에','서울 마포구',CARD_PIN),v:{k:'loc',t:'홍익대학교 아틀리에',s:'서울 마포구'}}];
+ openPkSheet('위치 공유',rows,c=>sendFreeCard(c)); }
+const PP_T={album:'（送信は演出用です。送信ボタンで物語が進みます）',gift:'（プレゼントは演出用です）',pay:'（送金は演出用です）',voice:'（音声メッセージは演出用です）',contact:'（連絡先の送信は演出用です）',file:'（ファイル送信は演出用です）',cal:'（日程の共有は演出用です）',loc:'（位置の送信は演出用です）'};
+document.querySelectorAll('.plus-panel div').forEach(d=>d.addEventListener('click',()=>{ const k=d.dataset.pp; const inCall=$('#v-call').classList.contains('on');
+ if(k==='album'&&S.done){ openAlbumPick(); return; }
+ if(k==='gift'){ if(inCall){ toast('（通話中は開けません）'); return; } $('#plus-panel').classList.remove('on'); showView('v-kakao'); kkApplyTab('shop'); return; } /* v160：선물하기 は既存の 쇼핑（ギフト商品＋カート）へ実接続 */
+ if(k==='contact'&&S.done){ openContactPick(); return; }
+ if(k==='file'&&S.done){ openFilePick(); return; }
+ if(k==='loc'&&S.done){ openLocPick(); return; }
+ if(k==='cal'){ if(inCall){ toast('（通話中は開けません）'); return; } if(S.done){ openCalPick(); return; } $('#plus-panel').classList.remove('on'); renderCal(); showView('v-cal'); return; } /* v87: 本編では日程は実物の共有先としてカレンダーを開く／v160：クリア後は予定カードとして共有 */
+ toast(PP_T[k]||'（送信は演出用です。送信ボタンで物語が進みます）'); }));
 let profFrom='v-chat'; /* v48：プロフィールを開いた画面を覚えておき、✕では元の画面へ戻る */
 $('#chat-prof-btn').addEventListener('click',()=>{ profFrom='v-chat'; markProfSeen(); showView('v-profile'); });
 $('#prof-close').addEventListener('click',()=>showView(profFrom));
 $('#prof-chat').addEventListener('click',()=>{ showView('v-chat'); if(onTap) fireTap(); else if(!S.done) run(); });
 $('#prof-call2').addEventListener('click',()=>toast('（無料通話は物語の通話シーンで再生されます）'));
-$('#prof-gift').addEventListener('click',()=>toast('（プレゼントは演出用です）'));
+$('#prof-gift').addEventListener('click',()=>{ showView('v-kakao'); kkApplyTab('shop'); }); /* v160：プロフィールの 선물하기 も 쇼핑 へ実接続 */
 /* v140：プロフィールミュージックは実物どおりタップでその曲を再生する（収録曲に対応する段階のみ。対応表に無い「Love Song」は曲名を返す） */
 const PROF_MUS_KEY={'Butterfly':'butterfly','Love Me Like That':'love-me-like-that',"We're Already":'were-already','Whisper':'whisper'};
 (function(){ const mu=$('#prof-music'); if(mu) mu.addEventListener('click',()=>{ const p=profStage(); const m=(p.mus||'').match(/「([^」]+)」/); const title=m?m[1]:''; if(!title) return; const key=PROF_MUS_KEY[title]; if(key&&typeof playTrack==='function'&&playTrack(key)){ toast('♪ '+TRACKS[key].t+' ― '+TRACKS[key].a); } else { toast('♪ '+title+'（プロフィールミュージック）'); } }); })();
@@ -2713,8 +2972,9 @@ function openFProf(name){
    act.innerHTML='<button id="fp-chat"><span>'+FP_IC.chat+'</span>1:1 채팅</button><button id="fp-call"><span>'+FP_IC.call+'</span>무료통화</button><button id="fp-gift"><span>'+FP_IC.gift+'</span>선물하기</button>';
    const cb=$('#fp-chat'); if(cb) cb.addEventListener('click',()=>{ const dd=FPROF[fpName]; if(dd) openSide(fpName,dd.av,dd.log()); });
    const cl=$('#fp-call'); if(cl) cl.addEventListener('click',()=>toast('（この相手との通話は物語にありません）'));
-   const gf=$('#fp-gift'); if(gf) gf.addEventListener('click',()=>toast('（プレゼントは演出用です）'));
+   const gf=$('#fp-gift'); if(gf) gf.addEventListener('click',()=>{ showView('v-kakao'); kkApplyTab('shop'); }); /* v160：友達プロフィールの 선물하기 も 쇼핑 へ実接続 */
  }
+ const fpStrip=$('#fp-strip'); if(fpStrip){ if(name==='ビンナ') fillProfStrip(fpStrip,'b',IG_B,2); else if(name==='ユン・ソルア') fillProfStrip(fpStrip,'s',IG_S,2); else { fpStrip.innerHTML=''; fpStrip.classList.remove('on'); } } /* v160：IG のある友達だけ写真ストリップ（ドヒョクは IG が無いので付けない） */
  showView('v-fprof');
 }
 $('#fp-close').addEventListener('click',()=>showView('v-kakao'));
@@ -2743,6 +3003,7 @@ $('#cd-notif-sw').addEventListener('click',e=>{ S.kkNotif=!e.currentTarget.class
 /* 引用返信（フリーチャット）：長押しメニューの「返信」で引用バーを出し、送信した吹き出しに引用ブロックを付ける。引用は S.free の q に保存（既定値方式で旧セーブ互換） */
 let freeQuote=null;
 function updQuoteBar(){ const bar=$('#quote-bar'); if(!bar) return; if(freeQuote){ const n=$('#qb-name'); if(n) n.textContent=freeQuote.n; const t=$('#qb-text'); if(t) t.textContent=freeQuote.t; bar.classList.add('on'); } else bar.classList.remove('on'); }
+const rtUnsendBtn=$('#rt-unsend'); if(rtUnsendBtn) rtUnsendBtn.addEventListener('click',ev=>{ ev.stopPropagation(); const row=rtrayRow; if(!row) return; const fi=parseInt((row.dataset.rk||'').slice(1),10); closeTray(); if(!S.done||isNaN(fi)||!Array.isArray(S.free)||!S.free[fi]) return; S.free[fi]={w:'unsent'}; save(); const nl=el('<div class="sys">メッセージの送信を取り消しました</div>'); row.replaceWith(nl); toast('メッセージの送信を取り消しました'); }); /* v160：送信取消。S.free の要素をその場で取消マーカーに置換し、添字（rk キー）をずらさない */
 const rtReplyBtn=$('#rt-reply'); if(rtReplyBtn) rtReplyBtn.addEventListener('click',ev=>{ ev.stopPropagation(); const row=rtrayRow; if(!row) return; const bub=row.querySelector('.bub'); const txt=bub?bub.textContent.trim():''; const nm=row.classList.contains('me')?'なお':'パク・ジェオン'; closeTray(); if(!txt) return; freeQuote={n:nm,t:txt}; updQuoteBar(); const fi=$('#free-in'); if(fi) fi.focus(); });
 const qbXBtn=$('#qb-x'); if(qbXBtn) qbXBtn.addEventListener('click',()=>{ freeQuote=null; updQuoteBar(); });
 
@@ -2839,7 +3100,7 @@ function closeStory(){ if(storyState.timer) clearTimeout(storyState.timer); stor
 (function(){ const foot=document.querySelector('.story-foot'); if(foot) foot.addEventListener('pointerdown',e=>e.stopPropagation());
  const sh=$('#sf-heart'); if(sh) sh.addEventListener('click',e=>{ e.stopPropagation(); const cur=storyState.list[storyState.i]; if(!cur) return; if(!Array.isArray(S.storyLikes)) S.storyLikes=[]; const k=storyKey(cur); const ix=S.storyLikes.indexOf(k); if(ix>=0){ S.storyLikes.splice(ix,1); sh.classList.remove('liked'); } else { S.storyLikes.push(k); sh.classList.add('liked'); if(typeof vib==='function') vib(10); const v=$('#v-story'); if(v){ const f=document.createElement('span'); f.className='sf-float'; f.innerHTML='<svg width="54" height="54" viewBox="0 0 24 24" fill="#ff3040"><path d="M12 20.7C6 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3 7-9 10.8z"/></svg>'; v.appendChild(f); setTimeout(()=>f.remove(),1050); } if(typeof sfxPlay==='function') sfxPlay('like'); } save(); });
  const ss=$('#sf-send'); if(ss) ss.addEventListener('click',e=>{ e.stopPropagation(); openShareSheet(null); }); /* v89：ストーリーも送信先シート */
- const si=$('#sf-in'); if(si) si.addEventListener('click',e=>{ e.stopPropagation(); toast('（返信はカカオトークのトークで進みます）'); });
+ const si=$('#sf-in'); if(si) si.addEventListener('click',e=>{ e.stopPropagation(); const u=storyState.user; closeStory(); if(u==='park_jaeon'){ showView('v-chat'); if(onTap) fireTap(); else if(!S.done) run(); } else if(u==='b1nna_'){ openSideByKey('b'); } else if(u==='s0l_a'){ openSideByKey('s'); } else { if(typeof kkTabReset==='function') kkTabReset(); showView('v-kakao'); } }); /* v160：ストーリー返信欄も相手のカカオトークへ実遷移 */
 })();
 /* v138：自分のストーリーの閲覧者。登場アカウントのみ・決定的な時刻（再表示しても変わらない） */
 function storyAgoMinOf(s){ const a=(s&&s.ago)||''; if(a==='방금') return 2; let m; if(m=a.match(/(\d+)분/)) return +m[1]; if(m=a.match(/(\d+)시간/)) return +m[1]*60; return 60; }
@@ -2870,7 +3131,7 @@ const STK=[
 ];
 function freeAddStk(id,unread,unsent){ const st=STK.find(x=>x.id===id); if(!st) return; const r=el('<div class="row me fr'+(unsent?' unsent':'')+'">'+(unsent?'<span class="unsent-lab">未送信</span>':'<div class="bmeta">'+(unread?'<span class="unread">1</span>':'')+'<span class="tm">'+fmtTime()+'</span></div>')+'<div class="stk-msg">'+st.svg+'</div></div>'); tagMsg(r); if(!freeRestoring) r.classList.add('pop'); feed.appendChild(r); scrollFeed(); }
 
-function renderFreeLog(){ freeRestoring=true; const F=S.free||[]; /* v66：自分の送信より後に彼の返信（j／jimg）があれば既読（「1」なし）、なければ未読（「1」あり）として描き直す */ const later=F.map((m,i)=>F.slice(i+1).some(x=>x.w==='j'||x.w==='jimg')); F.forEach((m,i)=>{ curMsgKey='f'+i; if(m.w==='meimg') freeAddMeImg(m.img); else if(m.w==='me') freeAddMe(m.t,false,!later[i],m.q); else if(m.w==='mu') freeAddMe(m.t,true,false,m.q); else if(m.w==='j') freeAddJ(m.t); else if(m.w==='draft') addDraftJ(m.t); else if(m.w==='jimg') freeAddJImg(m.img,m.cap); else if(m.w==='stk') freeAddStk(m.s,!later[i]&&!m.u,!!m.u); else if(m.w==='sys') addSys(m.t); }); freeRestoring=false; scrollFeed(true); }
+function renderFreeLog(){ freeRestoring=true; const F=S.free||[]; /* v66：自分の送信より後に彼の返信（j／jimg）があれば既読（「1」なし）、なければ未読（「1」あり）として描き直す */ const later=F.map((m,i)=>F.slice(i+1).some(x=>x.w==='j'||x.w==='jimg')); F.forEach((m,i)=>{ curMsgKey='f'+i; if(m.w==='meimg') freeAddMeImg(m.img); else if(m.w==='me') freeAddMe(m.t,false,!later[i],m.q); else if(m.w==='mu') freeAddMe(m.t,true,false,m.q); else if(m.w==='j') freeAddJ(m.t); else if(m.w==='draft') addDraftJ(m.t); else if(m.w==='jimg') freeAddJImg(m.img,m.cap); else if(m.w==='stk') freeAddStk(m.s,!later[i]&&!m.u,!!m.u); else if(m.w==='card') freeAddCard(m.c,!later[i],!!m.mu); else if(m.w==='unsent') addSys('メッセージの送信を取り消しました'); /* v160：カード送信と送信取消の復元 */ else if(m.w==='sys') addSys(m.t); }); freeRestoring=false; scrollFeed(true); }
 function pickFreeReplies(txt){
  if(S.endId==='gen'){ if(S.freeN===2) return ['……見たよ']; if(S.freeN===5) return ['……元気で']; return null; }
  const R=[
@@ -2961,6 +3222,45 @@ function showNoise(cal){
  list.forEach(n=>noiseQ.push(n)); pumpNoise();
 }
 $('#noise').addEventListener('click',()=>{ $('#noise').classList.remove('on'); if(noiseTimer) clearTimeout(noiseTimer); noiseBusy=false; setTimeout(()=>{ if(typeof pumpNoise==='function') pumpNoise(); },700); const g=window.noiseGo; window.noiseGo=null; if(g==='chat'){ showView('v-chat'); } else if(g==='kakao'){ if(typeof kkTabReset==='function') kkTabReset(); showView('v-kakao'); } else if(g==='cal'){ renderCal(); showView('v-cal'); } else if(g==='news'){ renderNews(); showView('v-news'); } }); /* v90：実物どおり、バナーをタップすると該当アプリが開く */
+/* ================= v160 : 通知センター（履歴シェード） =================
+   内容は既存データの導出のみ：発火済み NOISE（S.noise）＋解放済み解剖メモ＋表示可能なカレンダー予定。新規の通知文は作らない */
+const NC_CAL='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>';
+function ncKdShort(c){ const kd=KDATE[c]; if(!kd) return ''; const m=kd.match(/(\d+)월\s*(\d+)일/); return m?m[1]+'월 '+m[2]+'일':''; }
+function ncGo(g){ closeNC(); if(g==='chat'){ showView('v-chat'); } else if(g==='kakao'){ if(typeof kkTabReset==='function') kkTabReset(); showView('v-kakao'); } else if(g==='cal'){ renderCal(); showView('v-cal'); } else if(g==='news'){ renderNews(); showView('v-news'); } else if(g==='notes'){ if(typeof renderNotes==='function') renderNotes(); showView('v-notes'); } }
+function ncEntries(){ const out=[];
+ (Array.isArray(S.noise)?S.noise:[]).forEach(c=>{ noiseEntries(c).forEach(n=>{ out.push({ic:n[0],t:n[1],b:n[2],cal:kdAbsDay(c),when:ncKdShort(c),go:({chat:'kakao',book:'cal',cap:'cal',rain:'news',cloud:'news'})[n[0]]||null}); }); });
+ MEMOS.filter(m=>Array.isArray(S.memos)&&S.memos.includes(m.id)).forEach(m=>{ const dm=(MEMO_DATES[m.id]||'').match(/(\d+)年(\d+)月(\d+)日/); const dk=dm?Math.floor(Date.UTC(+dm[1],+dm[2]-1,+dm[3])/86400000):0; out.push({ic:'note',t:'해부 메모',b:m.title,cal:dk,when:MEMO_DATES[m.id]||'',go:'notes'}); });
+ calVisEvents().forEach(x=>{ out.push({ic:'cal',t:x.e.t,b:x.e.s||'',cal:kdAbsDay(x.e.u)+((x.e.day||0)/40),when:x.mo.m+' '+(x.e.day?x.e.day+'日':x.e.d),go:'cal'}); });
+ out.sort((a,b)=>b.cal-a.cal); return out; }
+function openNC(){ const sh=$('#nc-shade'); if(!sh) return; const L=$('#nc-list'); const es=ncEntries();
+ let c=S.calU; while(c>0&&!KDATE[c]) c--; const nd=$('#nc-date'); if(nd) nd.textContent=KDATE[c]||'';
+ L.innerHTML=''; if(!es.length){ L.innerHTML='<div class="nc-empty">通知はまだありません</div>'; }
+ es.forEach(e=>{ const b=document.createElement('button'); b.type='button'; b.className='nc-row'; b.innerHTML='<span class="n-ic">'+(e.ic==='cal'?NC_CAL:(IC[e.ic]||IC.bell))+'</span><span class="nc-tx"><span class="nc-t">'+esc(e.t)+'</span><div class="nc-b">'+esc(e.b)+'</div></span><span class="nc-w">'+esc(e.when||'')+'</span>'; b.addEventListener('click',()=>{ if(e.go) ncGo(e.go); else closeNC(); }); L.appendChild(b); });
+ sh.classList.add('on'); }
+function closeNC(){ const sh=$('#nc-shade'); if(sh) sh.classList.remove('on'); }
+(function(){ const tap=$('#sb-tap'); if(tap) tap.addEventListener('click',()=>{ const on=document.querySelector('.view.on'); if(on&&on.id==='v-lock') return; openNC(); });
+ const x=$('#nc-x'); if(x) x.addEventListener('click',closeNC);
+ const scr=document.querySelector('.screen'); if(scr){ let sy=null,sx=null; scr.addEventListener('pointerdown',e=>{ const r=scr.getBoundingClientRect(); sy=e.clientY-r.top; sx=e.clientX-r.left; },{passive:true});
+  scr.addEventListener('pointermove',e=>{ if(sy===null) return; const r=scr.getBoundingClientRect(); const dy=e.clientY-r.top-sy; if(sy<=26&&dy>40){ sy=null; const on=document.querySelector('.view.on'); if(on&&on.id!=='v-story'&&on.id!=='v-lock') openNC(); } },{passive:true});
+  scr.addEventListener('pointerup',()=>{ sy=null; },{passive:true}); }
+ const shade=$('#nc-shade'); if(shade){ let sy2=null; shade.addEventListener('pointerdown',e=>{ sy2=e.clientY; },{passive:true}); shade.addEventListener('pointermove',e=>{ if(sy2===null) return; if(e.clientY-sy2<-40){ sy2=null; closeNC(); } },{passive:true}); shade.addEventListener('pointerup',()=>{ sy2=null; },{passive:true}); }
+})();
+/* ================= v160 : BGM Now Playing シート ================= */
+let npTimer=null;
+function updNPProg(){ const bar=$('#np-bar'); const a=ensureBgm(); if(bar){ const d=a&&a.duration?a.duration:0, c=a?a.currentTime:0; bar.style.width=(d?Math.min(100,c/d*100):0)+'%'; } document.querySelectorAll('#np-list .np-eq i').forEach(i=>{ i.style.animationPlayState=(a&&!a.paused)?'running':'paused'; }); }
+function renderNP(){ const L=$('#np-list'); if(!L) return; L.innerHTML=''; Object.keys(TRACKS).forEach(k=>{ const t=TRACKS[k]; const b=document.createElement('button'); b.type='button'; b.className='np-row'+(curTrack===k?' cur':''); b.innerHTML='<span class="np-tx"><span class="np-t">'+esc(t.t)+'</span><span class="np-a">'+esc(t.a)+'</span></span><span class="np-eq"><i></i><i></i><i></i></span>'; b.addEventListener('click',()=>{ playTrack(k); renderNP(); }); L.appendChild(b); }); updNPProg(); }
+function openNP(){ renderNP(); $('#np-sheet').classList.add('on'); if(npTimer) clearInterval(npTimer); npTimer=setInterval(updNPProg,400); }
+(function(){ const mn=$('#mus-now'); if(mn){ mn.style.cursor='pointer'; mn.addEventListener('click',openNP); } })();
+/* ================= v160 : スタッフロール／セーブデータ表示 ================= */
+function openCredits(){ const c=$('#cr-scroll'); if(!c) return; c.innerHTML='<div class="fc-t">わかっていても</div><div class="fc-l">パク・ジェオンと、なおの物語</div><div class="cr-sec">CREDIT</div>'+musicCreditHTML()+'<div class="fc-l" style="margin-top:26px">遊んでくれて、ありがとう</div>'; const ov=$('#credits'); ov.classList.remove('on'); void ov.offsetWidth; ov.classList.add('on'); }
+function closeCredits(){ const ov=$('#credits'); if(ov) ov.classList.remove('on'); }
+function openSaveView(){ const pre=$('#sv-pre'); if(pre){ let raw=''; try{ raw=localStorage.getItem(LSKEY)||''; }catch(e){} if(!raw){ pre.textContent='（セーブデータがありません）'; } else { try{ pre.textContent=JSON.stringify(JSON.parse(raw),null,1); }catch(e){ pre.textContent=raw; } } } const ov=$('#saveovl'); if(ov) ov.classList.add('on'); }
+(function(){ const sc=$('#set-credits'); if(sc) sc.addEventListener('click',openCredits);
+ const ss=$('#set-save'); if(ss) ss.addEventListener('click',openSaveView);
+ const cx=$('#cr-x'); if(cx) cx.addEventListener('click',closeCredits);
+ const sx=$('#sv-x'); if(sx) sx.addEventListener('click',()=>{ const ov=$('#saveovl'); if(ov) ov.classList.remove('on'); });
+ const cp=$('#sv-copy'); if(cp) cp.addEventListener('click',()=>{ const pre=$('#sv-pre'); const txt=pre?pre.textContent:''; if(!txt) return; const done=()=>toast('コピーしました'); if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(()=>{ fallbackCopy(txt); done(); }); } else { fallbackCopy(txt); done(); } });
+})();
 function updSetUI(){ const st=$('#set-tap'); if(st) st.textContent=S.tap?'タップで進む':'自動で進む'; const sp=$('#set-pace'); if(sp) sp.textContent=S.pace==='slow'?'ゆっくり':'ふつう'; }
 const setTapBtn=$('#set-tap'); if(setTapBtn) setTapBtn.addEventListener('click',()=>{ S.tap=!S.tap; save(); updSetUI(); toast(S.tap?'メッセージはタップで進みます':'メッセージは自動で進みます'); if(!S.tap) fireTap(); });
 const setPaceBtn=$('#set-pace'); if(setPaceBtn) setPaceBtn.addEventListener('click',()=>{ S.pace=S.pace==='slow'?'normal':'slow'; save(); updSetUI(); toast('メッセージ速度：'+(S.pace==='slow'?'ゆっくり':'ふつう')); });
@@ -2981,6 +3281,10 @@ function profStage(){ const u=S.calU;
  return {st:'작업 중. 끝나지 않는 것',mus:'「Love Song」',av:'assets/av-jaeon-gen.jpg',bg:'assets/ig-jaeon1-main.jpg'};
 }
 function cav(){ return profStage().av; }
+/* v160：プロフィール写真ストリップ（解放済み IG 投稿から導出。タップで IG の該当投稿へ実遷移） */
+function igOpenPost(owner,id){ igTab='prof'; igWho=owner; igNTab='grid'; showView('v-ig'); renderIG(); requestAnimationFrame(()=>{ const b=document.querySelector('#v-ig [data-post="'+id+'"]'); if(b) b.click(); }); }
+function igPostVis(p){ return S.igs.includes(p.id)||p.unlock===0||(p.unlock>0&&p.unlock<90&&S.calU>=p.unlock); } /* v160：定義を block1 へ前倒し（updProfile の初期呼び出しから使うため。ロジックは従来と同一） */
+function fillProfStrip(elm,owner,pool,n){ if(!elm) return; const vis=pool.filter(p=>igPostVis(p)).slice(-n); elm.innerHTML=''; elm.classList.toggle('on',vis.length>0); vis.forEach(p=>{ const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Instagramの投稿を開く'); b.innerHTML='<img loading="lazy" decoding="async" src="'+p.img+'" alt="">'; b.addEventListener('click',()=>igOpenPost(owner,p.id)); elm.appendChild(b); }); }
 function updProfile(){ const p=profStage();
  const av=$('#prof-av'); if(av&&av.getAttribute('src')!==p.av) av.src=p.av;
  const bg=$('#prof-bg'); if(bg&&bg.getAttribute('src')!==p.bg) bg.src=p.bg;
@@ -2988,6 +3292,7 @@ function updProfile(){ const p=profStage();
  const mw=$('#prof-music-wrap'); if(mw) mw.style.display=p.mus?'':'none';
  const mu=$('#prof-music'); if(mu&&p.mus) mu.innerHTML=IC.note+' '+esc(p.mus.replace(/[「」]/g,'').replace(/―/g,' - '));
  const ch=document.querySelector('#chat-prof-btn img'); if(ch&&ch.getAttribute('src')!==p.av) ch.src=p.av;
+ fillProfStrip($('#prof-strip'),'j',IG_J,3); /* v160 */
 }
 /* ステータスバー／ロック画面の時計とバッテリーは物語内時刻（chatMin）に連動 */
 function updClock(){
@@ -3417,13 +3722,13 @@ function renderReactionTray(row){
  t.innerHTML=RT_EMO.map(e=>'<button data-re="'+e+'" class="'+(e===cur?'sel':'')+'" aria-label="反応">'+(RT_SVG[e]||'')+'</button>').join('');
  rtrayRow=row; t.classList.add('on');
  const rp=$('#rt-reply'); if(rp) rp.style.display=S.done?'':'none'; /* v87：返信はフリーチャット（送信できる状態）でのみ出す */
- const bub=row.querySelector('.bub'); const chat=$('#v-chat');
+ const bub=row.querySelector('.bub')||row.querySelector('.msgcard')||row.querySelector('.msgimg'); const chat=$('#v-chat');
  if(bub&&chat){ const br=bub.getBoundingClientRect(), cr=chat.getBoundingClientRect();
    let x=br.left-cr.left, y=br.top-cr.top-t.offsetHeight-8;
    if(y<46) y=br.bottom-cr.top+8;
    x=Math.max(6,Math.min(x,cr.width-t.offsetWidth-6));
    t.style.left=x+'px'; t.style.top=y+'px';
-   if(mn){ if(bub.textContent.trim()){ mn.classList.add('on'); mn.style.left=Math.max(6,Math.min(x,cr.width-mn.offsetWidth-6))+'px'; mn.style.top=(y+t.offsetHeight+6)+'px'; } else mn.classList.remove('on'); } } /* v86：実物カカオの長押し作法どおり、反応トレイの下に操作メニュー（コピー）も出す */
+   if(mn){ const un=$('#rt-unsend'); const fi=key&&key.charAt(0)==='f'?parseInt(key.slice(1),10):-1; const fe=(fi>=0&&Array.isArray(S.free))?S.free[fi]:null; const canUnsend=!!(S.done&&row.classList.contains('me')&&fe&&['me','mu','meimg','card','stk'].includes(fe.w)); if(un) un.style.display=canUnsend?'':'none'; const cp=$('#rt-copy'); const hasTxt=!!(row.querySelector('.bub')&&row.querySelector('.bub').textContent.trim()); if(cp) cp.style.display=hasTxt?'':'none'; if(hasTxt||canUnsend){ mn.classList.add('on'); mn.style.left=Math.max(6,Math.min(x,cr.width-mn.offsetWidth-6))+'px'; mn.style.top=(y+t.offsetHeight+6)+'px'; } else mn.classList.remove('on'); } } /* v86：実物カカオの長押し作法どおり、反応トレイの下に操作メニュー（コピー）も出す／v160：自分のフリーチャット送信には「送信取消」も出す（Tinder版 LINE v801 の作法） */
  t.querySelectorAll('[data-re]').forEach(b=>b.addEventListener('click',ev=>{
    ev.stopPropagation();
    const e=b.dataset.re;
@@ -3432,7 +3737,7 @@ function renderReactionTray(row){
  }));
 }
 feed.addEventListener('pointerdown',e=>{
- const bub=e.target.closest?e.target.closest('.bub'):null; if(!bub) return;
+ const bub=e.target.closest?(e.target.closest('.bub')||e.target.closest('.msgcard')||e.target.closest('.msgimg')):null; if(!bub) return; /* v160：カード／写真も長押し対象 */
  const row=bub.closest('.row'); if(!row||!row.dataset.rk) return;
  if(lpTimer) clearTimeout(lpTimer);
  lpTimer=setTimeout(()=>{ suppressTap=true; renderReactionTray(row); if(typeof vib==='function') vib(18); },480);
@@ -3440,7 +3745,7 @@ feed.addEventListener('pointerdown',e=>{
 ['pointerup','pointercancel'].forEach(ev=>feed.addEventListener(ev,()=>{ if(lpTimer){ clearTimeout(lpTimer); lpTimer=null; } },{passive:true}));
 feed.addEventListener('pointermove',()=>{ if(lpTimer){ clearTimeout(lpTimer); lpTimer=null; } },{passive:true});
 feed.addEventListener('contextmenu',e=>{ if(e.target.closest&&e.target.closest('.bub')) e.preventDefault(); });
-document.addEventListener('pointerdown',e=>{ if(rtrayRow&&!e.target.closest('#rtray')&&!e.target.closest('#rtmenu')&&!(e.target.closest&&e.target.closest('.bub'))) closeTray(); });
+document.addEventListener('pointerdown',e=>{ if(rtrayRow&&!e.target.closest('#rtray')&&!e.target.closest('#rtmenu')&&!(e.target.closest&&(e.target.closest('.bub')||e.target.closest('.msgcard')||e.target.closest('.msgimg')))) closeTray(); });
 
 /* ---------- P3: フリーチャット用＋ボタン＋写真ピッカー送信 ---------- */
 const btnPlus2=$('#btn-plus2');
@@ -3484,7 +3789,6 @@ const IGS_ACCTS=[
  {u:'b1nna_',d:'オ・ビンナ',img:'assets/av-bitna-gen2.jpg',who:'b',min:1},
  {u:'s0l_a',d:'ユン・ソルア',img:'assets/av-sola-gen2.jpg',who:'s',min:5}
 ];
-function igPostVis(p){ return S.igs.includes(p.id)||p.unlock===0||(p.unlock>0&&p.unlock<90&&S.calU>=p.unlock); }
 function renderIGSearch(){
  const body=$('#igs-body'); if(!body) return;
  const q=(($('#igs-in')||{}).value||'').trim().toLowerCase();
@@ -3544,6 +3848,16 @@ function newsVis(a){ return a.u===99 ? !!S.done : S.calU>=a.u; }
 const NW_WX=[['sun','24°','맑고 따뜻한 봄날'],['sun','25°','전시 보기 좋은 날'],['partly','23°','작업실 나들이 날씨'],['partly','22°','바람 조금, 대체로 맑음'],['cloud','21°','꽃가루 주의'],['partly','26°','초여름 같은 더위'],['sun','28°','한낮 더위 주의'],['sun','29°','MT 가기 좋은 날'],['rain','23°','장마, 강한 비'],['rainsun','27°','비 그치고 맑아짐'],['sun','30°','전시 준비 막바지'],['sun','31°','졸업전시 개막일'],['sun','30°','전시 기간, 맑음']];
 const NW_IC={sun:IC.sun,partly:IC.partly,cloud:IC.cloud,rain:IC.rain,rainsun:IC.rainsun};
 let nwCat='전체'; let nwQuery=''; let nwQFocus=false; /* v90：ニュース検索（画面状態のみ・保存しない） */
+/* v160：天気パネル（入口はニュース画面の天気バー。NW_WX を正とし、時間ごと・週間は日別値の範囲内で導出。ソウル・作中日付連動） */
+function wxTempNum(w){ const m=(w[1]||'').match(/-?\d+/); return m?+m[0]:20; }
+function wxRange(cal){ const w=NW_WX[Math.min(cal,NW_WX.length-1)]||NW_WX[0]; const hi=wxTempNum(w); return {w:w,hi:hi,lo:hi-((cal*7)%3+5)}; }
+function wxHourly(cal){ const r=wxRange(cal); const out=[]; for(let hh=0;hh<24;hh+=3){ const f=(Math.sin((hh-9)/24*2*Math.PI)+1)/2; out.push([hh,Math.round(r.lo+(r.hi-r.lo)*Math.max(0,Math.min(1,f)))]); } return out; }
+function openWxPanel(){ const cal=S.calU; const r=wxRange(cal); const WD=['일','월','화','수','목','금','토'];
+ const dstr=c=>{ const d=new Date(kdAbsDay(c)*86400000); return (d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 ('+WD[d.getUTCDay()]+')'; };
+ let h='<div class="wx-now"><span class="wx-ic">'+(NW_IC[r.w[0]]||'')+'</span><span><span class="wx-tt">'+r.w[1]+'</span><div class="wx-ds">서울 · '+dstr(cal)+'<br>'+esc(r.w[2])+' · 최고 '+r.hi+'° / 최저 '+r.lo+'°</div></span></div>';
+ h+='<div class="wx-sec">시간별</div><div class="wx-hours">'+wxHourly(cal).map(x=>'<div class="wx-h"><div class="wh-t">'+x[0]+'시</div><div class="wh-i">'+(NW_IC[r.w[0]]||'')+'</div><div class="wh-v">'+x[1]+'°</div></div>').join('')+'</div>';
+ h+='<div class="wx-sec">주간</div><div class="wx-days">'+[0,1,2,3,4,5,6].map(i=>{ const rr=wxRange(cal+i); return '<div class="wx-d"><span class="wd-n">'+dstr(cal+i)+'</span><span class="wd-i">'+(NW_IC[rr.w[0]]||'')+'</span><span>'+esc(rr.w[2])+'</span><span class="wd-r">'+rr.lo+'° / '+rr.hi+'°</span></div>'; }).join('')+'</div>';
+ $('#wx-body').innerHTML=h; $('#wx-sheet').classList.add('on'); }
 function renderNews(){
  const b=$('#news-body'); if(!b) return;
  const list=NEWS.filter(newsVis).filter(a=>!nwQuery||(a.title+' '+a.sub+' '+a.press+' '+a.cat).indexOf(nwQuery)>=0); /* v90：検索は解放済み記事の中だけ（未解放は漏らさない） */
@@ -3560,6 +3874,7 @@ function renderNews(){
  h+='<p class="locknote">物語が進むと、その時期のニュースがここに増えていきます</p>';
  b.innerHTML=h; if(window.__casc)__casc(b,'news:'+(nwQuery?'q':nwCat),b.querySelectorAll('.nw-item,.nw-rank button,.news-hero'));
  b.querySelectorAll('[data-nw]').forEach(btn=>btn.addEventListener('click',()=>openNews(btn.dataset.nw)));
+ const wv=b.querySelector('.nw-weather'); if(wv){ wv.style.cursor='pointer'; wv.addEventListener('click',openWxPanel); } /* v160：天気バーから天気パネルへ */
  b.querySelectorAll('[data-nwcat]').forEach(btn=>btn.addEventListener('click',()=>{ nwCat=btn.dataset.nwcat; renderNews(); }));
  const qi=b.querySelector('#nw-q'); if(qi){ qi.value=nwQuery; qi.addEventListener('input',()=>{ nwQuery=qi.value.trim(); nwQFocus=true; renderNews(); }); qi.addEventListener('blur',()=>{ nwQFocus=false; }); if(nwQFocus){ qi.focus(); try{ qi.setSelectionRange(qi.value.length,qi.value.length); }catch(e){} } } /* v90：検索欄（再描画後も入力を継続できるようフォーカスを戻す） */
 }
@@ -3630,7 +3945,7 @@ function renderSharp(){
  const b=$('#sharp-body'); if(!b) return;
  const vis=NEWS.filter(newsVis);
  const list=(kshKey?vis.filter(a=>(a.title+' '+a.sub+' '+a.cat).indexOf(kshKey)>=0):vis.slice().sort((x,y)=>y.hot-x.hot)).slice(0,6);
- const igs=(typeof IG_J!=='undefined'?IG_J.concat(IG_N,IG_B,IG_S):[]).filter(p=>S.calU>=p.unlock).slice(0,6);
+ const igs=(typeof IG_J!=='undefined'?IG_J.concat(IG_N,IG_B,IG_S):[]).filter(p=>igPostVis(p)).slice(0,6); /* v160：解放判定を igPostVis に統一（解放済みの army 投稿が出ない不整合を解消） */
  b.innerHTML='<div class="ksh"><div class="ksh-search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16.6 16.6"/></svg><input id="ksh-q" type="text" placeholder="#검색（タグ・ニュース検索）" autocomplete="off"></div>'
  +'<div class="ksh-sec">실시간 트렌드</div><div class="ksh-tags">'+KSH_TAGS.map((t,i)=>'<button class="ksh-tag'+(kshKey===t[1]?' on':'')+'" data-ksh="'+esc(t[1])+'"><span class="no">'+(i+1)+'</span>'+esc(t[0])+'</button>').join('')+'</div>'
  +'<div class="ksh-sec">지금 많이 보는 뉴스</div>'+(list.length?list.map(a=>'<button class="ksh-card" data-kshnw="'+a.id+'"><span class="tx"><span class="cat">'+esc(a.cat)+'</span><span class="ti">'+esc(a.title)+'</span><span class="meta">'+esc(a.press)+' · '+(a.hot*137+S.calU*31)+'회</span></span>'+(a.th?'<img loading="lazy" decoding="async" src="'+a.th+'" alt="">':'')+'</button>').join(''):'<p class="locknote">아직 이 태그의 뉴스가 없습니다（このタグのニュースはまだありません）</p>')
@@ -3879,9 +4194,9 @@ window.noiseGo=null;
  +'.ig-car-dots{position:absolute;left:0;right:0;bottom:9px;display:flex;gap:5px;justify-content:center;pointer-events:none;z-index:3}'
  +'.ig-car-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55)}'
  +'.ig-car-dots i.on{background:#fff}'
- +'.ig-car-nav{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:none;background:rgba(0,0,0,.45);color:#fff;font-size:19px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;z-index:3}'
- +'.ig-car-nav.prev{left:8px}'
- +'.ig-car-nav.next{right:8px}'
+ +'.ig-car-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:none;background:transparent;color:#fff;font-size:19px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;z-index:3}.ig-car-nav::before{content:"";position:absolute;inset:7px;border-radius:50%;background:rgba(0,0,0,.45)}'
+ +'.ig-car-nav.prev{left:1px}'
+ +'.ig-car-nav.next{right:1px}'
  +'.ig-multi{position:absolute;top:6px;right:6px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));z-index:2;display:block}'
  +'.ig-hls{display:flex;gap:17px;padding:2px 16px 13px;overflow-x:auto;scrollbar-width:none}'
  +'.ig-hls::-webkit-scrollbar{display:none}'
@@ -3981,7 +4296,7 @@ function closeMkSheet(){ const s=$('#mk-sheet'); if(s) s.classList.remove('on');
 (function(){
  const hp=$('#igh-plus'); if(hp) hp.addEventListener('click',openMkSheet);
  const hh=$('#igh-heart'); if(hh) hh.addEventListener('click',openActivity);
- const hm=$('#igh-msg'); if(hm) hm.addEventListener('click',()=>toast('（メッセージはカカオトークのトークで進みます）'));
+ const hm=$('#igh-msg'); if(hm) hm.addEventListener('click',()=>{ if(typeof kkTabReset==='function') kkTabReset(); showView('v-kakao'); }); /* v160：紙飛行機はカカオのトーク一覧へ実遷移 */
  const bk=$('#iga-back'); if(bk) bk.addEventListener('click',()=>showView('v-ig'));
  const mb=$('#mk-bg'); if(mb) mb.addEventListener('click',closeMkSheet);
  document.querySelectorAll('#mk-sheet [data-mk]').forEach(btn=>btn.addEventListener('click',()=>{
