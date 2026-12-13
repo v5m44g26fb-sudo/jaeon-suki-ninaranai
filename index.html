@@ -190,6 +190,15 @@ button{font-family:inherit;border:none;background:none;cursor:pointer;color:inhe
 .choice-btn{background:#fff;border:1.5px solid #7d93a8;color:#22384e;border-radius:14px;padding:13px 14px;font-size:13.5px;text-align:left;line-height:1.5;box-shadow:0 2px 5px rgba(30,50,80,.12);min-height:48px}
 .choice-btn:active{background:var(--kakao)}
 .choice-btn.locked{opacity:.5;border-style:dashed}
+.choice-btn.picked{background:var(--kakao);border-color:#e8c900;transition:background .12s ease}
+@keyframes choIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.choices .choice-btn{animation:choIn .28s ease both}
+.choices .choice-btn:nth-of-type(2){animation-delay:.05s}
+.choices .choice-btn:nth-of-type(3){animation-delay:.1s}
+.choices .choice-btn:nth-of-type(4){animation-delay:.15s}
+.paramline{position:relative}
+.pdelta{position:absolute;right:10px;top:-13px;background:#22384e;color:#ffd60a;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:9px;box-shadow:0 3px 8px rgba(30,50,80,.28);opacity:1;transition:opacity .4s ease,transform .4s ease;pointer-events:none;white-space:nowrap;z-index:3}
+.pdelta.out{opacity:0;transform:translateY(-5px)}
 .chat-input{padding:7px 8px max(22px,var(--sab));background:#fff;display:flex;gap:7px;align-items:center;border-top:1px solid #eee}
 #btn-plus{font-size:21px;color:#9a9a9e;width:40px;height:40px;flex:none;transition:transform .18s}
 /* v66：実物どおり、パネルを開くと＋が×に回転する */
@@ -1317,6 +1326,7 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 #credits .cr-x{position:absolute;top:max(52px,calc(var(--sat) + 8px));right:14px;z-index:2;background:rgba(255,255,255,.14);border:0;color:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer}
 #credits .mus-credit{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#c8d2de;text-align:left}
 .fincard .fin-credits-b{margin:10px 6px 0;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:8px 20px;font-size:12.5px;font-family:inherit;cursor:pointer}
+.fincard .fin-epi-b,.fincard .fin-pov-b{margin:10px 6px 0;background:rgba(255,214,10,.16);border:1px solid rgba(255,214,10,.65);color:#ffd60a;border-radius:999px;padding:8px 20px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer}
 /* サイドトークの検索バー */
 #side-search{display:none;align-items:center;gap:6px;background:#fff;padding:7px 10px;border-bottom:1px solid #eee;z-index:6}
 #side-search.on{display:flex}
@@ -1407,7 +1417,7 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 <body>
 <div class="page-head">
 <div class="ph-mark"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" style="color:#c9a86a" aria-hidden="true"><path d="M12 9.2C10.6 6.4 8.2 4.4 5.9 4.8 3.9 5.1 3.2 7.2 4.2 9.2c.8 1.6 2.7 2.4 4.5 2.1-1.5.6-2.7 1.9-2.8 3.4-.1 1.7 1.4 2.9 3 2.5 1.4-.3 2.5-1.5 3.1-3v.1c.6 1.5 1.7 2.7 3.1 3 1.6.4 3.1-.8 3-2.5-.1-1.5-1.3-2.8-2.8-3.4 1.8.3 3.7-.5 4.5-2.1 1-2 .3-4.1-1.7-4.4-2.3-.4-4.7 1.6-6.1 4.4z"/><ellipse cx="12" cy="13" rx="1" ry="4.4"/><path d="M12 8.4C11.6 6.6 10.6 5.2 9.2 4.5M12 8.4c.4-1.8 1.4-3.2 2.8-3.9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></div><h1>わかっていても</h1><div class="ph-rule"></div>
-<p class="src">v169：正規留学生の質感、第2弾。言葉が詰まる彼女への周囲の合わせ方――彼は言葉の代わりに手で示し、ビンナは二層感を見抜き、ソルアは「帰る場所」を突き、ドヒョクは「こっちの実家」を差し出す――を、本編・彼視点・後日談・サイドトーク・Instagram・カレンダーに足しました。物語の骨格・数値・解放条件は変えていません。旧 v168：なおの「正規留学生（4年制の学位課程）」の質感を足しました。本編・解剖メモ・カレンダー・サイドトーク・Instagram・ニュースと通知に、在留の手続き、奨学金、言葉の二層感、帰る場所の違いを織り込んでいます。パリへの進路の表記は「交換留学」から「パリ留学」に統一しました。物語の骨格・数値・解放条件は変えていません。</p>
+<p class="src">v170：各アプリとゲーム本筋のクオリティ底上げ。選択肢の結果が「解明度／心の距離」の差分チップでその場に返るようにし、選んだボタンに一拍の手応えを付けました。エンディングのカードから後日談・彼視点へ直接進める導線を追加。ニュースはコメントプールの反復を解消し、展示開幕・レビュー等の記事に専用コメントと本文の厚みを足しました。フリーチャットは汎用返信の規則的な反復を避け、留学生の日常カテゴリを追加。物語の骨格・数値・解放条件は変えていません。旧 v169：正規留学生の質感、第2弾。言葉が詰まる彼女への周囲の合わせ方――彼は言葉の代わりに手で示し、ビンナは二層感を見抜き、ソルアは「帰る場所」を突き、ドヒョクは「こっちの実家」を差し出す――を、本編・彼視点・後日談・サイドトーク・Instagram・カレンダーに足しました。物語の骨格・数値・解放条件は変えていません。旧 v168：なおの「正規留学生（4年制の学位課程）」の質感を足しました。本編・解剖メモ・カレンダー・サイドトーク・Instagram・ニュースと通知に、在留の手続き、奨学金、言葉の二層感、帰る場所の違いを織り込んでいます。パリへの進路の表記は「交換留学」から「パリ留学」に統一しました。物語の骨格・数値・解放条件は変えていません。</p>
 </div>
 <div class="phone"><div class="screen">
 <div class="notch"></div>
@@ -2111,9 +2121,24 @@ let toastTimer=null;
 function toast(msg){const t=$('#toast'); t.textContent=msg; t.classList.add('on'); if(toastTimer) clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('on'),2400);} /* v47：連続表示ではタイマーを張り直し、前のタイマーで途中消えしないようにする */
 function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on')); $('#'+id).classList.add('on'); const dk=['v-kakao','v-chat','v-side','v-ig','v-igsearch','v-igact','v-igedit','v-news','v-newsread','v-cal','v-notes','v-note','v-calllog','v-pov','v-povread','v-epi','v-epiread'].includes(id); /* v84：チャットとサイドトークも明るい背景なので、実物 iOS どおりステータスバーを暗色にする */ const sb=document.querySelector('.statusbar'); if(sb) sb.classList.toggle('dark',dk); sb.classList.toggle('off',id==='v-lock'); /* v156：入口（ロック）では作り物のステータスバーを出さない（実機のバーと二重になるため） */ const hb=document.querySelector('.homebar'); if(hb) hb.classList.toggle('dk',dk); if(id!=='v-ig'){ const cs=document.querySelector('#cm-sheet'); if(cs) cs.classList.remove('on'); const ps=document.querySelector('#ppl-sheet'); if(ps) ps.classList.remove('on'); const as=document.querySelector('#act-sheet'); if(as) as.classList.remove('on'); const fs=document.querySelector('#fol-sheet'); if(fs) fs.classList.remove('on'); } }
 function markSeen(key,ids){ if(!Array.isArray(S[key])) S[key]=[]; let ch=false; (ids||[]).forEach(id=>{ if(!S[key].includes(id)){ S[key].push(id); ch=true; } }); if(ch){ save(); try{ updParams(); }catch(e){} } } /* v166：一覧を開いた分を既読にする（ホームバッジ＝未見数） */
+let __pk=null,__py=null,__pdT=null;
+function paramDelta(dk,dy){ /* v170：選択の結果が数値に返ってきたことを、その場で見える形にする（表示のみ。数値そのものは不変） */
+ if(replaying||(!dk&&!dy)) return;
+ const pl=document.querySelector('.paramline'); if(!pl) return;
+ const parts=[];
+ if(dk) parts.push('解明度 '+(dk>0?'+':'')+dk);
+ if(dy) parts.push('心の距離 '+(dy>0?'+':'')+dy);
+ const old=pl.querySelector('.pdelta'); if(old) old.remove();
+ const c=document.createElement('span'); c.className='pdelta'; c.textContent=parts.join('　');
+ pl.appendChild(c);
+ if(__pdT) clearTimeout(__pdT);
+ __pdT=setTimeout(()=>{ c.classList.add('out'); setTimeout(()=>c.remove(),450); },2000);
+}
 function updParams(){
  $('#p-kai').textContent=S.kai; $('#p-kai-bar').style.transform='scaleX('+(S.kai/100)+')';
  $('#p-kyori').textContent=S.kyo;
+ if(__pk!==null&&(S.kai!==__pk||S.kyo!==__py)) paramDelta(S.kai-__pk,S.kyo-__py);
+ __pk=S.kai; __py=S.kyo;
  $('#w-kai').style.transform='scaleX('+(S.kai/100)+')';
  $('#w-kyori').textContent=S.kyo<=25?'近い（でも壁はある）':S.kyo<=45?'近づきかけ':S.kyo<=70?'曖昧な距離':'遠い';
  const progs=['プロローグ','第1章 バーでの出会い','第2章 再会と作業室','第3章 曖昧な関係','第3章 一度目の別れ','第4章 助手として戻る','第5章 合宿','第6章 付き合おう','最終章 壊れたもの'];
@@ -2323,6 +2348,7 @@ function renderChoice(it){
  it.opts.forEach((op,oi)=>{
    const b=document.createElement('button'); b.className='choice-btn'; b.textContent=op.t;
    b.addEventListener('click',async()=>{
+     b.classList.add('picked'); if(!ffMode) await sleep(140); /* v170：選んだ手応えを一拍見せてから進める */
      choiceOpen=false; wrap.remove();
      S.picks[S.idx]=oi;
      curMsgKey='s'+S.idx+'a'; addMe(op.t); if(typeof sfxPlay==='function') sfxPlay('send');
@@ -2358,10 +2384,12 @@ const ENDINGS={
 };
 function renderEnding(id){
  const E=ENDINGS[id]; if(!E) return;
- const d=el('<div class="endcard fincard"><h3>'+E.title+'</h3><p style="text-align:left;white-space:pre-wrap">'+esc(E.body)+'</p><p>最終解明度</p><div class="big">'+S.kai+' ／ 100</div><p style="font-size:12px;color:#c8d2de">エンディングコレクションに登録されました（ホームの「解剖メモ」下部）。<br>後日談が解放されました（ホームの「後日談」）。<br>別の結末を見るには「最初から」から再プレイしてください。</p><div class="fin-credits"><div class="fc-t">わかっていても</div><div class="fc-l">パク・ジェオンと、なおの物語</div><div class="fc-l">遊んでくれて、ありがとう</div></div><button class="fin-credits-b">スタッフロール</button><button class="tohome-b">ホームへ</button></div>');
+ const d=el('<div class="endcard fincard"><h3>'+E.title+'</h3><p style="text-align:left;white-space:pre-wrap">'+esc(E.body)+'</p><p>最終解明度</p><div class="big">'+S.kai+' ／ 100</div><p style="font-size:12px;color:#c8d2de">エンディングコレクションに登録されました（ホームの「解剖メモ」下部）。<br>後日談が解放されました（ホームの「後日談」）。<br>別の結末を見るには「最初から」から再プレイしてください。</p><div class="fin-credits"><div class="fc-t">わかっていても</div><div class="fc-l">パク・ジェオンと、なおの物語</div><div class="fc-l">遊んでくれて、ありがとう</div></div><button class="fin-credits-b">スタッフロール</button><button class="fin-epi-b">後日談を読む</button><button class="fin-pov-b">彼視点を読む</button><button class="tohome-b">ホームへ</button></div>');
  feed.appendChild(d); scrollFeed(true);
  const b=d.querySelector('.tohome-b'); if(b) b.addEventListener('click',()=>showView('v-home'));
  const cb=d.querySelector('.fin-credits-b'); if(cb) cb.addEventListener('click',()=>openCredits()); /* v160：フィンカードからスタッフロールへ再訪可能に */
+ const eb2=d.querySelector('.fin-epi-b'); if(eb2) eb2.addEventListener('click',()=>{ renderEpi(); showView('v-epi'); }); /* v170：クリア後の導線をカードから直接に（ホーム経由の迷子をなくす） */
+ const pv2=d.querySelector('.fin-pov-b'); if(pv2) pv2.addEventListener('click',()=>{ renderPOV(); showView('v-pov'); });
  addSys(id==='nao'?'―― このトークは、もう使われていません ――':'―― エンディング後のフリーチャットが解放されました。このトークで、自由にメッセージを送れます ――');
  updChatMode();
  updParams();
@@ -3284,12 +3312,18 @@ function pickFreeReplies(txt){
   [['怒って','怒った'],['…………','……怒らせたなら、謝る。……理由、聞かせて']],
   [['泣い','泣く'],['……泣いてる？','…………どこにいるの']],
   [['笑っ','笑顔'],['……笑った？','……なら、いい']],
-  [['会えた','会えて'],['……うん','俺も、だよ']]
+  [['会えた','会えて'],['……うん','俺も、だよ']],
+  /* v170：留学生の日常カテゴリを末尾に追加（既存の一致・優先順位は不変）。彼の声のまま＝短く、誘いも心配も言い切らない */
+  [['日本','帰国','実家'],['……実家、帰るの','日帰りできる距離、だろ','……羨ましい、とかじゃ、ないけど']],
+  [['雪'],['……雪、か','手、冷たくなるなよ']]
  ]; /* v60：新規ルール5件は既存14件の末尾に追加（既存の一致・優先順位を遮らない）。雨は複合形のみ（単独の「雨」と天気の実況は汎用プール） */
  /* v63：誕生日ルールを更に末尾へ追加（v60で第一候補として見送った分）。第4章の接地：彼女の誕生日は4月25日で、彼は当日まで知らなかった。祝辞や約束は言わず、日付と「もう覚えている」という事実と、ケーキを買ってくるという小さな行動だけで示す */
  for(const pair of R){ const ks=pair[0], rs=pair[1]; if(ks.some(k=>(k instanceof RegExp)?k.test(txt):txt.indexOf(k)>=0)) return rs.slice(); } /* v46：正規表現のキーワードも許容（「来て」の誤爆対策） */
  const D=[['……うん'],['聞いてるよ'],['……それで？'],['なおはさ……'],['……なんでもない'],['夜、更けてるね'],['……会いに来る？'],['……続き、聞くよ'],['……そっか'],['……歩く？','近くのコンビニ、まで'],['……近くに、いるのにね']]; /* v131：汎用返信2件を追加 */
- return D[S.freeN % D.length].slice();
+ let di=S.freeN % D.length;
+ const lastJ=[...(S.free||[])].reverse().find(m=>m.w==='j');
+ if(lastJ&&D[di][0]===lastJ.t) di=(di+1)%D.length; /* v170：汎用返信が直前の彼の返信と同文で続く規則的な反復を避ける（選択は S.free からの導出のみ。セーブ形式は不変） */
+ return D[di].slice();
 }
 let freeBusy=false;
 async function sendFree(){
@@ -3938,7 +3972,7 @@ const igsIn=$('#igs-in'); if(igsIn) igsIn.addEventListener('input',renderIGSearc
    後半の出来事を匂わせる記事は、その時期が来るまで出ない。セーブ項目は追加しない（全て導出）。 */
 const NEWS=[
  {id:'w1',u:0,cat:'날씨',press:'날씨와생활',date:'3월 5일',hot:42,title:'주말, 서울 낮 24도까지 오른다… 나들이 좋은 봄날씨',sub:'완연한 봄기운, 캠퍼스에도 산책 인파',body:['이번 주말 서울의 낮 최고기온이 24도까지 오르며 완연한 봄 날씨를 보이겠다. 아침과 저녁으로는 쌀쌀하니 가벼운 겉옷을 챙기는 것이 좋겠다.','기상청은 "고기압의 영향으로 맑은 날이 이어지겠다"며 "캠퍼스와 공원 등 야외 활동에 좋은 주말이 될 것"이라고 전했다.']},
- {id:'a1',u:0,cat:'문화',press:'아트인사이트',date:'3월 5일',hot:55,title:'젊은 조각가들의 개인전, 봄 전시 시즌 개막',sub:'졸업을 앞둔 작가들의 신작에 미술계 주목',body:['봄 전시 시즌이 시작되며 젊은 조각가들의 개인전이 잇따라 열리고 있다. 졸업을 앞둔 작가들의 신작이 대거 공개되면서 미술계의 관심이 쏠린다.','전시를 찾은 한 관람객은 "완성되지 않은 듯한 형태에서 오히려 강한 인상을 받았다"고 말했다. 전시는 이달 말까지 이어진다.']},
+ {id:'a1',u:0,cat:'문화',press:'아트인사이트',date:'3월 5일',hot:55,title:'젊은 조각가들의 개인전, 봄 전시 시즌 개막',sub:'졸업을 앞둔 작가들의 신작에 미술계 주목',body:['봄 전시 시즌이 시작되며 젊은 조각가들의 개인전이 잇따라 열리고 있다. 졸업을 앞둔 작가들의 신작이 대거 공개되면서 미술계의 관심이 쏠린다.','특히 조소 분야에서는 흙과 금속, 깨진 파편 같은 물성을 전면에 내세운 작업이 눈에 띈다. 매끈한 완성보다 과정의 흔적을 남기는 시도가 늘었다는 평가다.','전시를 찾은 한 관람객은 "완성되지 않은 듯한 형태에서 오히려 강한 인상을 받았다"고 말했다. 전시는 이달 말까지 이어진다.']},
  {id:'c1',u:1,cat:'대학',press:'캠퍼스뉴스',date:'3월 12일',hot:38,title:'홍익대 조소과, 졸업작품 제작 본격 시작',sub:'작업실 불빛, 새벽까지 이어져',body:['홍익대학교 조소과 4학년 학생들의 졸업작품 제작이 본격적으로 시작됐다. 작업실에는 새벽까지 불이 꺼지지 않는 날이 이어지고 있다.','학과 관계자는 "올해는 예년보다 완성도 높은 작품이 많을 것으로 기대한다"고 밝혔다.']},
  {id:'c2',u:2,cat:'대학',press:'캠퍼스뉴스',date:'3월 26일',hot:61,title:'조소과 작업실 야간 개방 연장… "마감 전의 열기"',sub:'재료 냄새와 커피, 그리고 끝나지 않는 것들',body:['조소과 작업실의 야간 개방 시간이 연장됐다. 마감을 앞둔 학생들이 늦은 시간까지 작품과 씨름하는 모습이 이어지고 있다.','한 학생은 "집중하다 보면 시간 가는 줄 모른다"며 "끝나지 않는 게 아니라, 끝내고 싶지 않은 것일지도 모른다"고 웃었다.']},
  {id:'c3',u:2,cat:'대학',press:'캠퍼스뉴스',date:'3월 26일',hot:34,title:'외국인 유학생 체류기간 연장 신청 시작… "서류 미리 준비하세요"',sub:'성적 장학금 신청 기간과 겹쳐 유학생지원센터 창구 혼잡 예상',body:['새 학기를 맞아 외국인 유학생들의 체류기간 연장 신청이 시작됐다. 학위과정에 재학 중인 유학생은 재학증명서와 성적증명서, 여권 등을 갖춰 기한 안에 신청해야 한다.','대학 유학생지원센터 관계자는 "성적 장학금 신청 기간과 겹쳐 창구가 혼잡할 수 있다"며 "마감 직전보다는 여유 있게 서류를 준비해 달라"고 당부했다.','한편 올해 졸업전시에 참여하는 유학생 작가도 지난해보다 늘어난 것으로 알려졌다.']},
@@ -3947,7 +3981,7 @@ const NEWS=[
  {id:'t1',u:8,cat:'여행',press:'트래블투데이',date:'6월 18일',hot:66,title:'대학생 MT 시즌… 바닷가 마을 숙소 예약 활황',sub:'합숙 명소로 떠오른 작은 어촌 마을',body:['대학생들의 MT 시즌을 맞아 바닷가 마을의 숙소 예약이 활황을 보이고 있다. 학과 단위 합숙 장소로 작은 어촌 마을이 인기를 끌고 있다.','현지 상인들은 "젊은 손님들이 마을에 활기를 불어넣는다"며 반기는 분위기다.']},
  {id:'w3',u:9,cat:'날씨',press:'날씨와생활',date:'6월 25일',hot:88,title:'장마 시작… 주말까지 강한 비 주의',sub:'밤사이 시간당 30mm 넘는 집중호우 가능성',body:['장마전선의 영향으로 전국에 비가 내리겠다. 특히 밤사이에는 시간당 30mm가 넘는 강한 비가 쏟아지는 곳이 있겠다.','기상청은 "하천 주변과 지하 공간 출입을 자제하고, 빗길 교통안전에 각별히 유의해 달라"고 당부했다.']},
  {id:'a3',u:10,cat:'문화',press:'아트인사이트',th:'assets/ig-hands-main.jpg',date:'7월 9일',hot:79,title:'파손된 작품, 복원의 손길로 다시 서다',sub:'"깨진 자리가 오히려 작품의 일부가 됐다"',body:['전시를 앞두고 파손됐던 작품이 복원을 거쳐 다시 전시장에 설 준비를 하고 있다. 복원 과정에는 작가가 직접 참여해 파손 부위를 작품의 일부로 받아들인 것으로 알려졌다.','복원 관계자는 "깨진 자리를 감추는 대신, 그 흔적을 어떻게 남길지가 이번 복원의 핵심이었다"고 말했다.']},
- {id:'a4',u:11,cat:'문화',press:'아트인사이트',th:'assets/ig-gallery-main.jpg',date:'7월 16일',hot:95,title:'홍익대 조소과 졸업전시 개막, 첫날부터 관람객 몰려',sub:'신예 작가들의 데뷔 무대에 긴 줄',body:['홍익대학교 조소과 졸업전시가 막을 올렸다. 개막 첫날부터 전시장을 찾은 관람객들로 긴 줄이 이어졌다.','한 관람객은 "학생들의 전시라고 믿기 어려울 만큼 완성도가 높다"며 "특히 한 작품 앞에서는 발길이 한동안 떨어지지 않았다"고 말했다.']},
+ {id:'a4',u:11,cat:'문화',press:'아트인사이트',th:'assets/ig-gallery-main.jpg',date:'7월 16일',hot:95,title:'홍익대 조소과 졸업전시 개막, 첫날부터 관람객 몰려',sub:'신예 작가들의 데뷔 무대에 긴 줄',body:['홍익대학교 조소과 졸업전시가 막을 올렸다. 개막 첫날부터 전시장을 찾은 관람객들로 긴 줄이 이어졌다.','한 관람객은 "학생들의 전시라고 믿기 어려울 만큼 완성도가 높다"며 "특히 한 작품 앞에서는 발길이 한동안 떨어지지 않았다"고 말했다.','전시장을 나선 관람객들 사이에서는 "학생 전시라는 말을 붙이기 아깝다"는 감상이 오갔다. 네 해 동안 작업실에서 쌓인 시간이 고스란히 드러나는 전시라는 평가다.']},
  {id:'a5',u:99,cat:'문화',press:'아트인사이트',th:'assets/ig-gallery-main.jpg',date:'7월 20일',hot:99,title:'[리뷰] 끝나지 않는 것에 대한, 하나의 대답',sub:'졸업전시를 보고 — 파손과 복원을 거친 작품 앞에서',body:['이번 졸업전시에서 가장 오래 머물게 되는 작품 앞에서는, 누구나 말이 적어진다. 파손과 복원을 거쳤다는 설명을 읽기 전부터, 형태가 먼저 무언가를 말하고 있기 때문이다.','완벽하게 매끈한 작품은 많다. 그러나 깨진 자리를 끌어안고 다시 선 작품은, 보는 사람에게도 자신의 깨진 자리를 떠올리게 한다. 그것이 이 전시가 남긴 가장 긴 여운이다.']}
 ];
 function newsVis(a){ return a.u===99 ? !!S.done : S.calU>=a.u; }
@@ -3986,13 +4020,16 @@ function renderNews(){
 }
 /* v129：コメントはカテゴリ別のプールから引く（従来は全記事共通プールのため、展示記事に天気への礼など話題の合わないコメントが付くことがあった） */
 const NW_CM_POOLS={
- '날씨':[['seoul_daily','날씨 정보 감사합니다 덕분에 일정 잡기 좋네요',4],['rainy_day','다들 우산 챙기세요',15],['hongdae_local','이번 주는 날씨 보고 일정 잡아야겠다',7]],
- '문화':[['art_lover_21','젊은 작가들 전시 꼭 가보고 싶다',27],['gallery_goer','전시장에서 직접 보면 사진이랑은 또 다르다',18],['hongdae_local','우리 동네 얘기 나오니까 반갑네',9]],
- '대학':[['campus_cat','조소과 건물 불빛 진짜 새벽까지 켜져 있더라',12],['hongdae_local','우리 동네 얘기 나오니까 반갑네',9],['art_lover_21','학생들 작품 수준이 해마다 오른다',11]],
- '생활':[['seoul_daily','정보 감사합니다 덕분에 일정 잡기 좋네요',4],['rainy_day','야외 나갈 때 마스크 꼭 챙기세요',13],['hongdae_local','우리 동네 얘기 나오니까 반갑네',9]],
- '여행':[['hongdae_local','우리 동네 얘기 나오니까 반갑네',9],['seoul_daily','사진만 봐도 가고 싶어지네요',16],['rainy_day','여행 가서 비만 안 오면 좋겠다',8]]
-};
-const NW_CM_SPECIAL={a3:[['gallery_goer','복원 얘기는 들을수록 대단하다 싶음',31],['art_lover_21','깨진 자리가 오히려 이야기가 되네요',22],['hongdae_local','우리 동네 얘기 나오니까 반갑네',9]]}; /* v129：復元記事 a3 には、その記事のために書かれたコメントをそのまま使う */
+ '날씨':[['seoul_daily','날씨 정보 감사합니다 덕분에 일정 잡기 좋네요',4],['rainy_day','다들 우산 챙기세요',15],['hongdae_local','이번 주는 날씨 보고 일정 잡아야겠다',7],['windy_seoul','바람 때문에 작업실 창문이 하루 종일 울었다',6],['sky_watch','구름 한 점 없대서 옥상 올라갔다 온 사람',11]],
+ '문화':[['art_lover_21','젊은 작가들 전시 꼭 가보고 싶다',27],['gallery_goer','전시장에서 직접 보면 사진이랑은 또 다르다',18],['hongdae_local','우리 동네 얘기 나오니까 반갑네',9],['ink_and_clay','리뷰보다 직접 보는 게 빠르다. 주말에 간다',19],['quiet_room','조용한 전시실이 제일 오래 기억에 남는다',13]],
+ '대학':[['campus_cat','조소과 건물 불빛 진짜 새벽까지 켜져 있더라',12],['hongdae_local','우리 동네 얘기 나오니까 반갑네',9],['art_lover_21','학생들 작품 수준이 해마다 오른다',11],['senior_4th','4학년 작업실은 밤이 낮보다 길다',17],['lib_stay','도서관보다 작업실에 더 오래 있는 과',8]],
+ '생활':[['seoul_daily','정보 감사합니다 덕분에 일정 잡기 좋네요',4],['rainy_day','야외 나갈 때 마스크 꼭 챙기세요',13],['mask_check','꽃가루 심하다는 날은 창문부터 닫는다',7],['bus_window','버스 창밖 벚꽃도 이제 끝물',5]],
+ '여행':[['ticket_first','숙소보다 기차표 먼저 잡는 게 국룰',12],['seoul_daily','사진만 봐도 가고 싶어지네요',16],['rainy_day','여행 가서 비만 안 오면 좋겠다',8],['sea_note','바닷가 마을은 비 오기 전이 제일 조용하다',6]]
+}; /* v170：プールを各カテゴリ5件前後に拡充し、全カテゴリに同じID・同じ文が出る反復（hongdae_local の同一文が4カテゴリに出現）を解消。大学・文化だけは地元ネタとして残す */
+const NW_CM_SPECIAL={a3:[['gallery_goer','복원 얘기는 들을수록 대단하다 싶음',31],['art_lover_21','깨진 자리가 오히려 이야기가 되네요',22],['hongdae_local','우리 동네 얘기 나오니까 반갑네',9]],
+a4:[['gallery_goer','개막 첫날 줄이 저렇게 긴 학생 전시는 처음 봤다',28],['art_lover_21','한 작품 앞에서만 유독 사람들이 오래 서 있더라',24],['ink_and_clay','사진으로는 반도 안 담긴다. 직접 가야 한다',16]],
+a5:[['quiet_room','리뷰 읽고 다시 보러 갔다. 두 번째가 더 길게 남았다',21],['gallery_goer','깨진 자리를 숨기지 않은 게 정답이었다고 본다',26],['art_lover_21','끝나지 않는 것에 대한 대답, 이라는 말이 오래 남는다',18]],
+c1:[['campus_cat','조소과 건물 불빛 진짜 새벽까지 켜져 있더라',12],['senior_4th','졸업작품 시작되면 다들 사람이 아니게 된다',15],['lib_stay','올해 작품 수준 높다는 소문, 벌써 돌고 있다',9]]}; /* v129：復元記事 a3 には、その記事のために書かれたコメントをそのまま使う／v170：展示開幕 a4・レビュー a5・制作開始 c1 にも記事専用コメントを追加 */
 const NW_CM_FALLBACK=[['hongdae_local','우리 동네 얘기 나오니까 반갑네',9],['art_lover_21','직접 가서 보고 싶어지는 기사네요',14],['seoul_daily','좋은 정보 감사합니다',6]];
 function nwCmts(a){ const pool=NW_CM_SPECIAL[a.id]||NW_CM_POOLS[a.cat]||NW_CM_FALLBACK; let h=0; const id=String(a.id); for(let i=0;i<id.length;i++) h=(h*31+id.charCodeAt(i))>>>0; return [0,1,2].map(k=>pool[(h+k)%pool.length]); }
 function nwInput(a){ let h=0; const id=String(a.id); for(let i=0;i<id.length;i++) h=(h*33+id.charCodeAt(i))>>>0; const mins=9*60+(h%620); const hh=Math.floor(mins/60), mm=mins%60; const ap=hh<12?'오전':'오후'; let h12=hh%12; if(h12===0) h12=12; const md=String(a.date).match(/(\d+)월\s*(\d+)일/); const ds=md?('2021.'+String(md[1]).padStart(2,'0')+'.'+String(md[2]).padStart(2,'0')+'.'):''; return ds+' '+ap+' '+h12+':'+String(mm).padStart(2,'0'); } /* v84：NAVER記事のバイライン書式（입력 YYYY.MM.DD. 오전/오후 H:MM）。時刻は記事IDから決定的に導く */
