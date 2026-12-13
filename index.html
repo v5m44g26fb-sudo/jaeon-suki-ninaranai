@@ -1334,12 +1334,77 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
  .np-eq i{animation:none}
  #credits .cr-scroll{animation-duration:120s}
 }
+
+/* ===== v163：UI作り込み（ロック画面／通知／全体の質感）
+   文章・物語・数値・解放条件・LSKEY は不変。寸法と質感のみ。
+   角丸は入れ子＝内側＋余白、押下は 0.96／150ms（大きな面は 0.98）、
+   影は立体感のみ、ガラスは blur＋saturate で統一する（better-ui／better-motion の数値ルール） ===== */
+/* --- ロック画面：時計のタイポグラフィ（日付は締めて大きく細い時刻、数字は等幅、壁紙の上でも読める影） --- */
+.lock-date{font-size:17px;font-weight:600;letter-spacing:.02em;text-shadow:0 1px 10px rgba(0,0,0,.38)}
+.lock-time{font-size:84px;font-weight:200;letter-spacing:-.012em;font-variant-numeric:tabular-nums;text-shadow:0 2px 16px rgba(0,0,0,.32)}
+.lock-top{opacity:.92}
+/* --- ロック画面：通知カード（角丸22＝アイコン10＋余白12、ガラス blur22＋saturate1.8、文字は アプリ名→本文 の階層） --- */
+.lock-notifs{gap:8px;margin-left:8px;margin-right:8px}
+.lnotif{border-radius:22px;padding:12px;gap:10px;background:rgba(34,34,40,.58);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);transition:transform .15s ease-out}
+.lnotif img,.lnotif .ln-ic{width:36px;height:36px;border-radius:10px}
+.ln-h{font-size:12px;color:rgba(255,255,255,.62);letter-spacing:.05em}
+.ln-h b{font-weight:600;color:rgba(255,255,255,.88)}
+.ln-h span{color:rgba(255,255,255,.55);letter-spacing:0}
+.ln-t{font-size:14.5px;line-height:1.42;margin-top:2px}
+.ln-t b{font-weight:600}
+.lnotif.stack{transform:scale(.965);opacity:.62;margin-top:-3px}
+.lnotif:active{transform:scale(.98)}
+.lnotif.stack:active{transform:scale(.945)}
+/* --- ロック画面：下部ボタンとヒント --- */
+.lk-btn{transition:transform .15s ease-out}
+.lk-btn:active{transform:scale(.96)}
+.lock-hint{font-size:12px;color:rgba(255,255,255,.78);letter-spacing:.04em}
+/* 解錠ドラッグは指に追従させるため、ロック画面のタッチスクロールは止める（中身は各丈の圧縮クエリで収まる作り） */
+#v-lock{touch-action:none}
+/* --- 通知バナー：上端に浮くガラス（blur22＋saturate1.7）、アプリアイコンのタイル、見出しは アプリ名／タイトル太字／本文 の3段。
+       入場は少し行き過ぎて収まるバネ、退場は短く加速して抜ける --- */
+#noise{top:max(52px,calc(var(--sat) + 8px));left:8px;right:8px;border-radius:24px;padding:11px 12px;background:rgba(30,30,37,.68);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:0 16px 36px rgba(0,0,0,.36),inset 0 0 0 1px rgba(255,255,255,.10),inset 0 1px 0 rgba(255,255,255,.13);gap:10px;transform:translateY(-135%) scale(.97);transition:transform .34s cubic-bezier(.5,0,.75,.4),opacity .26s ease,visibility 0s linear .38s}
+#noise.on{transform:translateY(0) scale(1);transition:transform .55s cubic-bezier(.3,1.18,.36,1),opacity .3s ease,visibility 0s}
+#noise .n-ic{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.92);color:#262626;display:flex;align-items:center;justify-content:center;flex:none;font-size:0;line-height:1}
+#noise .n-ic .icx{width:21px;height:21px}
+#noise[data-t="chat"] .n-ic{background:var(--kakao);color:#3a1d1d}
+#noise[data-t="cloud"] .n-ic,#noise[data-t="rain"] .n-ic{background:linear-gradient(160deg,#5aa2e8,#2f6fd0);color:#fff}
+#noise .n-tx{flex:1;min-width:0}
+#noise .n-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#noise .n-app{font-size:11px;font-weight:600;letter-spacing:.06em;color:rgba(255,255,255,.62);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#noise .n-when{font-size:11px;color:rgba(255,255,255,.55);flex:none}
+#noise .n-t{font-size:14.5px;font-weight:600;color:#fff;letter-spacing:0;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#noise .n-b{font-size:13.5px;color:rgba(255,255,255,.88);line-height:1.42;margin-top:1px}
+/* --- 通知センター：ロック画面の通知カードと同じ設計言語（暗いガラス＋角丸22＋白文字の階層）に統一。
+       退場も見えるよう visibility の遅延を入れる（従来は閉じる瞬間に消えていた） --- */
+#nc-shade{transition:transform .38s cubic-bezier(.5,0,.75,.4),visibility 0s linear .38s}
+#nc-shade.on{transition:transform .52s cubic-bezier(.3,1.12,.36,1),visibility 0s}
+.nc-row{background:rgba(34,34,40,.58);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);border-radius:22px;padding:12px;gap:10px;color:#fff;box-shadow:0 10px 24px rgba(2,4,10,.30),inset 0 0 0 1px rgba(255,255,255,.10),inset 0 1px 0 rgba(255,255,255,.12);animation:ncIn .5s cubic-bezier(.32,.72,0,1) both;animation-delay:calc(var(--i,0)*45ms);transition:transform .15s ease-out}
+@keyframes ncIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.nc-row:active{transform:scale(.98)}
+.nc-row .n-ic{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.92);color:#262626}
+.nc-row[data-t="chat"] .n-ic{background:var(--kakao);color:#3a1d1d}
+.nc-row[data-t="cloud"] .n-ic,.nc-row[data-t="rain"] .n-ic{background:linear-gradient(160deg,#5aa2e8,#2f6fd0);color:#fff}
+.nc-row .nc-app{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;color:rgba(255,255,255,.62);text-transform:uppercase}
+.nc-row .nc-t{display:block;font-size:14.5px;font-weight:600;color:#fff;margin-top:1px}
+.nc-row .nc-b{font-size:13.5px;color:rgba(255,255,255,.85);line-height:1.42;margin-top:1px}
+.nc-row .nc-w{color:rgba(255,255,255,.55);font-size:11px}
+/* --- シート：つまみ（グラバー）を付けて角丸を 16 に（実物のシート作法） --- */
+.pk-panel{border-radius:16px 16px 0 0}
+.pk-panel::before{content:'';display:block;width:36px;height:5px;border-radius:3px;background:rgba(0,0,0,.16);margin:8px auto 3px;flex:none}
+#cal-sheet .sh-panel{border-radius:16px 16px 0 0}
+#cal-sheet .sh-panel::before{content:'';display:block;width:36px;height:5px;border-radius:3px;background:rgba(0,0,0,.16);margin:2px auto 8px}
+/* --- ホーム：アプリアイコンの押下（0.96、既存のバネ遷移に乗せる） --- */
+.app:active .ic{transform:scale(.96)}
+@media (prefers-reduced-motion: reduce){
+ .nc-row{animation:none !important}
+}
 </style>
 </head>
 <body>
 <div class="page-head">
 <div class="ph-mark"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" style="color:#c9a86a" aria-hidden="true"><path d="M12 9.2C10.6 6.4 8.2 4.4 5.9 4.8 3.9 5.1 3.2 7.2 4.2 9.2c.8 1.6 2.7 2.4 4.5 2.1-1.5.6-2.7 1.9-2.8 3.4-.1 1.7 1.4 2.9 3 2.5 1.4-.3 2.5-1.5 3.1-3v.1c.6 1.5 1.7 2.7 3.1 3 1.6.4 3.1-.8 3-2.5-.1-1.5-1.3-2.8-2.8-3.4 1.8.3 3.7-.5 4.5-2.1 1-2 .3-4.1-1.7-4.4-2.3-.4-4.7 1.6-6.1 4.4z"/><ellipse cx="12" cy="13" rx="1" ry="4.4"/><path d="M12 8.4C11.6 6.6 10.6 5.2 9.2 4.5M12 8.4c.4-1.8 1.4-3.2 2.8-3.9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></div><h1>わかっていても</h1><div class="ph-rule"></div>
-<p class="src">v162：キャラ個性ラウンド（本人の「全部やる」「かなり凝ってほしい」「全部変えてくれ」の決定）。声の仕様シートを先に定め、本編を含む全文を書き分けました。サイドトークはキャラごとの打ち方（入力中表示の長さ・送信間隔・時刻の間隔）で再生され、友達のプロフィールは状態メッセージと音楽が章ごとに変化する弧を持ちます。IGのコメントはキャラ同士の掛け合いに書き直し、いいね・ストーリー閲覧・既読の癖はキャラの状態と連動します。フリーチャットは既読→間→入力中の順で彼の間合いを再現し、節目だけ長文が届きます。物語の出来事・結末・数値・解放条件と、クライマックスの台詞は変えていません。</p>
+<p class="src">v163：UI作り込みラウンド（本人の「ロック画面とか、その他のUIをもっと拘って」「通知もかも」「画像とかも」の指示）。ロック画面は時計のタイポグラフィと通知カードのガラスを実物寄りに締め、解錠は指に追従してバネで戻るジェスチャに差し替え、右下にカメラボタンを追加。通知バナーは上端に浮くガラス＋アプリアイコンのタイル＋見出し3段に作り直し、通知センターも同じ設計言語に統一しました。シートにはつまみを付け、押下の作法（0.96／150ms）も揃えています。文章・物語・数値・解放条件は変えていません。壁紙は候補3案を用意し、本人の選択待ちです。</p>
 </div>
 <div class="phone"><div class="screen">
 <div class="notch"></div>
@@ -1356,7 +1421,7 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 <div class="lnotif stack"><span class="ln-ic" style="background:#fee500"><svg width="21" height="21" viewBox="0 0 24 24"><path d="M12 3.2C6.4 3.2 1.9 6.8 1.9 11.2c0 2.8 1.8 5.2 4.5 6.6-.2 1.1-.8 2.6-1.7 3.8 0 0 3.1-.9 5-2.3.7.1 1.5.2 2.3.2 5.6 0 10.1-3.6 10.1-8S17.6 3.2 12 3.2z" fill="#3a1d1d"/><text x="12" y="13.4" text-anchor="middle" font-size="4.9" font-weight="800" letter-spacing=".2" fill="#fee500">TALK</text></svg></span><div style="flex:1;min-width:0"><div class="ln-h"><b>카카오톡</b><span>어제</span></div><div class="ln-t"><b>박재언</b>： 先輩、今日はありがとうございました</div></div></div>
 <div class="lnotif"><span class="ln-ic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16.6 16.6"/></svg></span><div style="flex:1;min-width:0"><div class="ln-h"><b>解剖メモ</b><span>1시간 전</span></div><div class="ln-t">新しい解剖メモが解放されました</div></div></div>
 </div>
-<div class="lock-btns"><span class="lk-btn" id="lk-light" role="button" aria-label="ライト"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 2.5h7l.8 5.5H7.7z"/><rect x="10" y="8" width="4" height="12.5" rx="1.8"/></svg></span></div>
+<div class="lock-btns"><span class="lk-btn" id="lk-light" role="button" aria-label="ライト"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 2.5h7l.8 5.5H7.7z"/><rect x="10" y="8" width="4" height="12.5" rx="1.8"/></svg></span><span class="lk-btn" id="lk-cam" role="button" aria-label="カメラ" data-lkgo="ig"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.2h2.1l1.9-2.5h8l1.9 2.5H20a1.6 1.6 0 0 1 1.6 1.6v8.2A1.6 1.6 0 0 1 20 19.6H4a1.6 1.6 0 0 1-1.6-1.6V9.8A1.6 1.6 0 0 1 4 8.2z"/><circle cx="12" cy="13.2" r="3.4"/></svg></span></div>
 <div class="lock-hint">タップして開く</div>
 </div>
 
@@ -2801,7 +2866,44 @@ $('#app-reset').addEventListener('click',()=>{ iosAlert('最初からやり直�
 let lockOpening=false;
 function unlockPhone(){ if(lockOpening) return; lockOpening=true; if(typeof sfxPlay==='function') sfxPlay('unlock'); const lt=document.querySelector('.lock-top'); if(lt) lt.innerHTML=IC.unlock; const lv=$('#v-lock'); lv.classList.add('opening'); setTimeout(()=>{ showView('v-home'); const hv=$('#v-home'); hv.classList.add('fresh'); setTimeout(()=>hv.classList.remove('fresh'),950); lv.classList.remove('opening'); if(lt) lt.innerHTML=IC.lock; lockOpening=false; },380); } /* v69：実物どおり、錠が開く表示を挟んでからホームへ移る */
 $('#v-lock').addEventListener('click',unlockPhone);
-(function(){ const lv=$('#v-lock'); let sy=null; lv.addEventListener('touchstart',e=>{ sy=e.touches[0].clientY; },{passive:true}); lv.addEventListener('touchmove',e=>{ if(sy==null) return; if(sy-e.touches[0].clientY>64){ sy=null; unlockPhone(); } },{passive:true}); })(); /* v81：実物どおり上スワイプでも開ける（タップも従来どおり有効） */
+(function(){ const lv=$('#v-lock'); if(!lv) return;
+ /* v163：解錠ジェスチャを指追従に差し替え（v81 の閾値スワイプは廃止）。
+    上へ引くと画面全体が指について上がり、離した位置で判定：84px 以上なら解錠、
+    未満ならバネで戻る。ドラッグした指のクリック（通知タップ／解錠タップ）は1回だけ抑止する。
+    reduced-motion では追従させず、従来どおり閾値だけで解錠する */
+ const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+ let dg=null, suppress=false;
+ lv.addEventListener('click',e=>{ if(suppress){ suppress=false; e.stopImmediatePropagation(); e.preventDefault(); } },true);
+ lv.addEventListener('pointerdown',e=>{
+   if(lockOpening||dg) return;
+   if(e.target&&e.target.closest&&e.target.closest('.lk-btn')) return; /* 下部ボタンは長押し／タップ側の作法に任せる */
+   dg={id:e.pointerId,y:e.clientY,dy:0,moved:false};
+ },{passive:true});
+ lv.addEventListener('pointermove',e=>{
+   if(!dg||e.pointerId!==dg.id) return;
+   dg.dy=e.clientY-dg.y;
+   if(!RM&&dg.dy<0){
+     if(Math.abs(dg.dy)>8) dg.moved=true;
+     const t=Math.max(dg.dy,-window.innerHeight*.62);
+     lv.style.transition='none';
+     lv.style.transform='translateY('+(t*.94)+'px)';
+     lv.style.opacity=String(Math.max(.15,1+t/950));
+   }
+ },{passive:true});
+ function end(e){
+   if(!dg||(e&&e.pointerId!==dg.id)) return;
+   const dy=dg.dy, moved=dg.moved; dg=null;
+   if(moved) suppress=true;
+   lv.style.transition=''; lv.style.transform=''; lv.style.opacity='';
+   if(dy<-84){ unlockPhone(); return; }
+   if(!RM&&moved){
+     lv.style.transition='transform .5s cubic-bezier(.3,1.3,.4,1),opacity .35s ease';
+     setTimeout(()=>{ lv.style.transition=''; },540);
+   }
+ }
+ lv.addEventListener('pointerup',end);
+ lv.addEventListener('pointercancel',end);
+})(); /* v163：上スワイプ解錠（指追従＋バネ戻し。タップ解錠も従来どおり有効） */
 function renderFriends(){
  const F=$('#friend-list'); if(!F) return;
  const bday=S.calU===4;
@@ -3215,7 +3317,10 @@ function pumpNoise(){
  if(noiseBusy) return; const n=noiseQ.shift(); if(!n) return; noiseBusy=true;
  window.noiseGo=({chat:'kakao',book:'cal',cap:'cal',rain:'news',cloud:'news'})[n[0]]||null; /* v126：天気アイコン cloud もニュースへ */ /* v90：バナーの遷移先 */
  const b=$('#noise'); if(!b){ noiseBusy=false; return; }
- b.innerHTML='<span class="n-ic">'+(IC[n[0]]||'')+'</span><div style="flex:1;min-width:0"><div class="n-t">'+n[1]+'</div><div class="n-b">'+n[2]+'</div></div>';
+ b.dataset.t=n[0]; /* v163：バナーの見出しを アプリ名／タイトル／本文 に分ける（文面そのものは不変。区切りは既存の表記「アプリ ― 相手 ・ 時刻」から導出） */
+ const _p=String(n[1]).split('―'); const _app=(_p[0]||'').trim(); let _rest=(_p.slice(1).join('―')||'').trim(); let _when='';
+ const _wi=_rest.lastIndexOf('・'); if(_wi>=0){ _when=_rest.slice(_wi+1).trim(); _rest=_rest.slice(0,_wi).trim(); }
+ b.innerHTML='<span class="n-ic">'+(IC[n[0]]||'')+'</span><div class="n-tx"><div class="n-h"><span class="n-app">'+esc(_app)+'</span>'+(_when?'<span class="n-when">'+esc(_when)+'</span>':'')+'</div><div class="n-t">'+esc(_rest||_app)+'</div><div class="n-b">'+esc(n[2])+'</div></div>';
  b.classList.add('on'); if(typeof vib==='function') vib(35); if(typeof sfxPlay==='function') sfxPlay('notify');
  if(noiseTimer) clearTimeout(noiseTimer); noiseTimer=setTimeout(()=>{ b.classList.remove('on'); noiseBusy=false; setTimeout(pumpNoise,400); },3800);
 }
@@ -3230,14 +3335,14 @@ const NC_CAL='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke
 function ncKdShort(c){ const kd=KDATE[c]; if(!kd) return ''; const m=kd.match(/(\d+)월\s*(\d+)일/); return m?m[1]+'월 '+m[2]+'일':''; }
 function ncGo(g){ closeNC(); if(g==='chat'){ showView('v-chat'); } else if(g==='kakao'){ if(typeof kkTabReset==='function') kkTabReset(); showView('v-kakao'); } else if(g==='cal'){ renderCal(); showView('v-cal'); } else if(g==='news'){ renderNews(); showView('v-news'); } else if(g==='notes'){ if(typeof renderNotes==='function') renderNotes(); showView('v-notes'); } }
 function ncEntries(){ const out=[];
- (Array.isArray(S.noise)?S.noise:[]).forEach(c=>{ noiseEntries(c).forEach(n=>{ out.push({ic:n[0],t:n[1],b:n[2],cal:kdAbsDay(c),when:ncKdShort(c),go:({chat:'kakao',book:'cal',cap:'cal',rain:'news',cloud:'news'})[n[0]]||null}); }); });
- MEMOS.filter(m=>Array.isArray(S.memos)&&S.memos.includes(m.id)).forEach(m=>{ const dm=(MEMO_DATES[m.id]||'').match(/(\d+)年(\d+)月(\d+)日/); const dk=dm?Math.floor(Date.UTC(+dm[1],+dm[2]-1,+dm[3])/86400000):0; out.push({ic:'note',t:'해부 메모',b:m.title,cal:dk,when:MEMO_DATES[m.id]||'',go:'notes'}); });
- calVisEvents().forEach(x=>{ out.push({ic:'cal',t:x.e.t,b:x.e.s||'',cal:kdAbsDay(x.e.u)+((x.e.day||0)/40),when:x.mo.m+' '+(x.e.day?x.e.day+'日':x.e.d),go:'cal'}); });
+ (Array.isArray(S.noise)?S.noise:[]).forEach(c=>{ noiseEntries(c).forEach(n=>{ const _p=String(n[1]).split('―'); const _app=(_p[0]||'').trim(); let _rest=(_p.slice(1).join('―')||'').trim(); const _wi=_rest.lastIndexOf('・'); if(_wi>=0) _rest=_rest.slice(0,_wi).trim(); out.push({ic:n[0],a:_app,t:_rest||_app,b:n[2],cal:kdAbsDay(c),when:ncKdShort(c),go:({chat:'kakao',book:'cal',cap:'cal',rain:'news',cloud:'news'})[n[0]]||null}); }); }); /* v163：バナーと同じ見出し分解（アプリ名／タイトル） */
+ MEMOS.filter(m=>Array.isArray(S.memos)&&S.memos.includes(m.id)).forEach(m=>{ const dm=(MEMO_DATES[m.id]||'').match(/(\d+)年(\d+)月(\d+)日/); const dk=dm?Math.floor(Date.UTC(+dm[1],+dm[2]-1,+dm[3])/86400000):0; out.push({ic:'note',a:'解剖メモ',t:m.title,b:'',cal:dk,when:MEMO_DATES[m.id]||'',go:'notes'}); });
+ calVisEvents().forEach(x=>{ out.push({ic:'cal',a:'캘린더',t:x.e.t,b:x.e.s||'',cal:kdAbsDay(x.e.u)+((x.e.day||0)/40),when:x.mo.m+' '+(x.e.day?x.e.day+'日':x.e.d),go:'cal'}); });
  out.sort((a,b)=>b.cal-a.cal); return out; }
 function openNC(){ const sh=$('#nc-shade'); if(!sh) return; const L=$('#nc-list'); const es=ncEntries();
  let c=S.calU; while(c>0&&!KDATE[c]) c--; const nd=$('#nc-date'); if(nd) nd.textContent=KDATE[c]||'';
  L.innerHTML=''; if(!es.length){ L.innerHTML='<div class="nc-empty">通知はまだありません</div>'; }
- es.forEach(e=>{ const b=document.createElement('button'); b.type='button'; b.className='nc-row'; b.innerHTML='<span class="n-ic">'+(e.ic==='cal'?NC_CAL:(IC[e.ic]||IC.bell))+'</span><span class="nc-tx"><span class="nc-t">'+esc(e.t)+'</span><div class="nc-b">'+esc(e.b)+'</div></span><span class="nc-w">'+esc(e.when||'')+'</span>'; b.addEventListener('click',()=>{ if(e.go) ncGo(e.go); else closeNC(); }); L.appendChild(b); });
+ es.forEach((e,idx)=>{ const b=document.createElement('button'); b.type='button'; b.className='nc-row'; b.dataset.t=e.ic; b.style.setProperty('--i',Math.min(idx,8)); b.innerHTML='<span class="n-ic">'+(e.ic==='cal'?NC_CAL:(IC[e.ic]||IC.bell))+'</span><span class="nc-tx">'+(e.a?'<span class="nc-app">'+esc(e.a)+'</span>':'')+'<span class="nc-t">'+esc(e.t)+'</span>'+(e.b?'<div class="nc-b">'+esc(e.b)+'</div>':'')+'</span><span class="nc-w">'+esc(e.when||'')+'</span>'; b.addEventListener('click',()=>{ if(e.go) ncGo(e.go); else closeNC(); }); L.appendChild(b); });
  sh.classList.add('on'); }
 function closeNC(){ const sh=$('#nc-shade'); if(sh) sh.classList.remove('on'); }
 (function(){ const tap=$('#sb-tap'); if(tap) tap.addEventListener('click',()=>{ const on=document.querySelector('.view.on'); if(on&&on.id==='v-lock') return; openNC(); });
@@ -4460,6 +4565,7 @@ function renderLockNotifs(){
    else if(kind==='news'){ renderNews(); showView('v-news'); }
    else if(kind==='note'){ renderNotes(); showView('v-notes'); if(arg) openNoteDetail(+arg); }
    else if(kind==='cal'){ const mi=arg?parseInt(arg.split('-')[0],10):NaN; if(!isNaN(mi)) calPage=mi; renderCal(); showView('v-cal'); if(arg) openCalDetail(arg); }
+   else if(kind==='ig'){ igWho='j'; igTab='prof'; showView('v-ig'); renderIG(); } /* v163：ロック画面のカメラボタン（写真の受け皿である彼の IG プロフィールへ） */
  }
  const _sv=showView;
  showView=function(id){ const pv=document.querySelector('.view.on'); const prevId=pv?pv.id:null; _sv(id); if(prevId==='v-lock'&&id==='v-home'&&lkRoute){ const r=lkRoute; lkRoute=null; setTimeout(()=>lkGo(r),90); } };
