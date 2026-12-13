@@ -478,12 +478,6 @@ button.cal-d{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #noise .n-ic{font-size:19px;flex:none;line-height:1.3}
 #noise .n-t{font-size:11px;color:#c6c6cf;letter-spacing:.02em}
 #noise .n-b{font-size:13px;line-height:1.45;margin-top:1px}
-.wid-set{margin:12px 20px 0;background:rgba(255,255,255,.94);color:#111;border-radius:20px;padding:12px 15px;box-shadow:0 4px 14px rgba(0,0,0,.22);font-size:12.5px;line-height:1.6}
-.wid-set b{font-size:13px}
-.setrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}
-.setrow .sl{color:#333;font-size:12.5px}
-.setbtn{background:#eef1f5;border-radius:12px;padding:7px 12px;font-size:12px;font-weight:700;color:#22384e;min-width:92px;min-height:40px}
-.setnote{font-size:11px;color:#6a6a6a;margin-top:8px;line-height:1.55}
 
 /* ===== v6 : night tint / call-log missed ===== */
 #night-tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,18,48,.15),rgba(24,18,48,.20));pointer-events:none;z-index:150;display:none}
@@ -512,7 +506,6 @@ button.cal-d{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .plus-panel.on{animation:ppIn .2s cubic-bezier(.32,.72,0,1)}
 .plus-panel.on.bye{animation:ppOut .13s cubic-bezier(.4,0,1,1) both}
 .app:active{opacity:.55}
-.setbtn:active{background:#d9e4ef}
 @media (prefers-reduced-motion: reduce){
  .wall-butterflies span{animation:none !important}
  #tap-hint.on{animation:none !important}
@@ -575,22 +568,7 @@ button.cal-d{cursor:pointer;-webkit-tap-highlight-color:transparent}
    選択肢ラベル .clabel #44576b→#3a4f63 (4.28→4.87)、未送信ラベル .unsent-lab #c0392b→#93291b (3.12→4.69)、
    案内文 .locknote / 見出し補足 .ahead .sub / カレンダー要約 .cal-e .ct small --sub→#6e6e73 (3.26→5.07)、
    後日談注記 .pr-note #8a8a90→#67676f (3.24→5.29)、設定注記 .setnote #777→#6a6a6a (4.04→4.88)。 */
-/* ===== v70 : settings in iOS Settings style / reader lists / app icons =====
-   設定（ホームの「演出設定」＋BGMウィジェット）を iOS「設定」アプリの体裁に寄せる：
-   セクション見出し→白いグルーピングカード（行間ヘアライン）→フッタ注記の並びにし、
-   ON/OFF は実物のトグルスイッチ（51×31・ノブ27px・ON=#34c759）、選択項目は右側に
-   グレーの現在値＋シェブロン、音量は iOS 様式のスライダー（細いトラック＋白い丸ノブ）にする。
-   スイッチの状態表示は .on クラスのみで表し、実挙動（updMusicUI／updSfxUI の保存・連動）は不変。 */
-.wid-set{background:transparent;border-radius:0;padding:0;box-shadow:none}
-.set-head{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.9);margin:2px 6px 7px}
-.set-card{background:rgba(255,255,255,.97);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.22);overflow:hidden}
-.wid-set .setrow{position:relative;margin-top:0;min-height:46px;padding:5px 15px 5px 16px;gap:12px}
-.wid-set .setrow + .setrow::before{content:'';position:absolute;left:16px;right:0;top:0;height:1px;background:#e0e0e4;transform:scaleY(.5);transform-origin:top}
-.wid-set .setrow .sl{color:#111;font-size:13.5px}
-.wid-set .setnote{color:rgba(255,255,255,.75);margin:8px 6px 0}
-.setbtn.val{background:none;border-radius:0;min-width:0;min-height:0;padding:9px 1px;color:#8e8e93;font-size:13px;font-weight:400;text-align:right}
-.setbtn.val::after{content:'›';margin-left:6px;color:#c7c7cc;font-size:16px}
-.setbtn.val:active{background:none;opacity:.45}
+/* ===== v70 : reader lists / app icons（旧「演出設定」カードの様式は v161 でカードごと撤去。.isw トグルは BGM ウィジェットが引き続き使用） ===== */
 .isw{width:51px;height:31px;border-radius:999px;background:#e9e9ea;border:none;position:relative;flex:none;padding:0;font-size:0;color:transparent;cursor:pointer;transition:background .2s ease;-webkit-tap-highlight-color:transparent}
 .isw::after{content:'';position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.16),0 0 1px rgba(0,0,0,.25);transition:transform .2s ease,width .15s ease}
 .isw.on{background:#34c759}
@@ -599,15 +577,14 @@ button.cal-d{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .isw.on:active::after{transform:translateX(13px)}
 #mus-toggle.isw{width:51px;height:31px;min-height:0;border-radius:999px;padding:0;font-size:0;color:transparent;background:#787880}
 #mus-toggle.isw.on{background:#34c759}
-.wid-music input[type=range],.wid-set input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+.wid-music input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
 .wid-music input[type=range]{height:26px}
-.wid-set input[type=range]{flex:1;min-width:0;height:30px}
-.wid-music input[type=range]::-webkit-slider-runnable-track,.wid-set input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:#d9d9de}
+.wid-music input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:#d9d9de}
 .wid-music input[type=range]::-webkit-slider-runnable-track{background:rgba(255,255,255,.32)}
-.wid-music input[type=range]::-webkit-slider-thumb,.wid-set input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.28),0 0 1px rgba(0,0,0,.2);margin-top:-11.5px}
-.wid-music input[type=range]::-moz-range-track,.wid-set input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#d9d9de}
+.wid-music input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.28),0 0 1px rgba(0,0,0,.2);margin-top:-11.5px}
+.wid-music input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#d9d9de}
 .wid-music input[type=range]::-moz-range-track{background:rgba(255,255,255,.32)}
-.wid-music input[type=range]::-moz-range-thumb,.wid-set input[type=range]::-moz-range-thumb{width:27px;height:27px;border:none;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.28)}
+.wid-music input[type=range]::-moz-range-thumb{width:27px;height:27px;border:none;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.28)}
 /* 解剖メモ一覧：iOSメモ風に、解放済みメモへ記録日（解放時点の作中日付）をグレーの小さい文字で添える */
 .notes-count{text-align:center;font-size:12px;color:#8e8e93;margin:18px 0 8px}
 /* ===== v72 : real-device fit (viewport / safe-area / touch / scroll) =====
@@ -731,7 +708,6 @@ img{-webkit-user-drag:none}
 .wall-butterflies svg{display:block;filter:drop-shadow(0 2px 5px rgba(0,0,0,.35))}
 .ic-pov .icx,.ic-epi .icx{width:30px;height:30px}
 .ic-set .icx{width:28px;height:28px}
-.set-head .icx{width:15px;height:15px;vertical-align:-2px}
 .in-emo .icx{width:19px;height:19px;vertical-align:-3px}
 /* タイトル画面（ページ見出し＋ロック画面）の刷新 */
 .page-head h1{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP",serif;font-size:24px;font-weight:600;letter-spacing:.15em;color:#f3ecdc}
@@ -1012,8 +988,6 @@ img{-webkit-user-drag:none;user-select:none}
 #v-call[data-phase="incoming"] .cb.accept{position:relative;z-index:0}
 #v-call[data-phase="incoming"] .cb.accept::after{content:'';position:absolute;inset:0;border-radius:50%;background:#34c759;z-index:-1;animation:ringpulse 1.4s ease-out infinite}
 .call-av{border:3px solid rgba(255,255,255,.35)}
-.setbtn{transition:transform .1s ease}
-.setbtn:active{transform:scale(.97)}
 @keyframes finfade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .endcard.fincard{animation:finfade 2.6s ease both}
 .fin-credits{margin:16px 0 4px;padding:14px 6px 2px;border-top:1px solid rgba(255,255,255,.22);text-align:center}
@@ -1093,7 +1067,7 @@ img{-webkit-user-drag:none;user-select:none}
 #v-lock.boot .lock-btns{animation:lockIn .65s cubic-bezier(.32,.72,0,1) .46s both}
 #v-lock.boot .lock-hint{animation:lockIn .65s cubic-bezier(.32,.72,0,1) .54s both}
 /* v148：ホームの様式を iOS 14 世代へ（v144 で足したアイコンのツヤ＝::after のシーン＋inset 陰影は iOS 6 作法のため撤去し、ウィジェットの二重の深い影も実物のフラットな単一の柔らかい影へ差し替え。写真ウィジェットは静かに息づく） */
-.wid-cal,.wid-wide,.wid-music,.wid-news,.wid-photo,.set-card{box-shadow:0 6px 18px rgba(2,6,16,.20)}
+.wid-cal,.wid-wide,.wid-music,.wid-news,.wid-photo{box-shadow:0 6px 18px rgba(2,6,16,.20)}
 .wid-photo img{animation:photoDrift 24s ease-in-out infinite alternate}
 @keyframes photoDrift{from{transform:scale(1.01)}to{transform:scale(1.08)}}
 .wid-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 52%,rgba(0,0,0,.34) 100%);pointer-events:none}
@@ -1165,8 +1139,6 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 .ig-actions .ig-like.pop svg,.cm-like.pop svg{animation-timing-function:cubic-bezier(.34,1.5,.64,1)}
 .cm-like{transition:transform .22s cubic-bezier(.34,1.5,.64,1)}
 .cm-like:active{transition-duration:.05s}
-.setbtn{transition:transform .2s cubic-bezier(.34,1.4,.64,1)}
-.setbtn:active{transition-duration:.05s}
 .story-foot button.sf-ic{transition:transform .2s cubic-bezier(.34,1.4,.64,1)}
 .story-foot button.sf-ic:active{transition-duration:.05s}
 .plus-panel span{transition:transform .2s cubic-bezier(.34,1.4,.64,1)}
@@ -1235,8 +1207,6 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 .wid-cal,.wid-wide,.wid-news{box-shadow:0 6px 18px rgba(2,6,16,.20),inset 0 0 0 1px rgba(15,20,35,.06)}
 /* BGM ウィジェット：暗いガラスを深く（blur 16＋saturate）、縁にヘアライン */
 .wid-music{-webkit-backdrop-filter:blur(16px) saturate(1.45);backdrop-filter:blur(16px) saturate(1.45);box-shadow:0 6px 18px rgba(2,6,16,.20),inset 0 0 0 1px rgba(255,255,255,.13),inset 0 1px 0 rgba(255,255,255,.10)}
-/* 設定カード：角を他のホームカード（20px）に統一し、縁を締める */
-.set-card{border-radius:20px;box-shadow:0 6px 18px rgba(2,6,16,.20),inset 0 0 0 1px rgba(15,20,35,.05)}
 /* ===== v160：Tinder版からの豪華さ移植（スワイプ／カード／通知センター／Now Playing／天気／スタッフロール等） ===== */
 /* トーク一覧スワイプ（Tinder版 v901 の作法を翻案：下敷き222px＝74px×3、指追従、-60pxでスナップ、350msガード） */
 .thr-wrap{position:relative;overflow:hidden;background:#fff}
@@ -1347,13 +1317,6 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 #credits .cr-x{position:absolute;top:max(52px,calc(var(--sat) + 8px));right:14px;z-index:2;background:rgba(255,255,255,.14);border:0;color:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer}
 #credits .mus-credit{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#c8d2de;text-align:left}
 .fincard .fin-credits-b{margin:10px 6px 0;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:8px 20px;font-size:12.5px;font-family:inherit;cursor:pointer}
-#saveovl{position:absolute;inset:0;z-index:270;background:#f7f7f9;display:none;flex-direction:column}
-#saveovl.on{display:flex}
-#saveovl .sv-head{display:flex;align-items:center;gap:8px;padding:max(52px,calc(var(--sat) + 8px)) 14px 10px;background:#fff;border-bottom:1px solid #e8e8ec}
-#saveovl .sv-head b{font-size:15.5px;flex:1}
-#saveovl .sv-head button{background:#191919;color:#fff;border:0;border-radius:8px;padding:7px 13px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer}
-#saveovl .sv-head .sv-x{background:#eef0f2;color:#191919}
-#saveovl pre{flex:1;overflow:auto;padding:12px 14px 30px;font-size:10.5px;line-height:1.55;color:#333;white-space:pre-wrap;word-break:break-all;margin:0}
 /* サイドトークの検索バー */
 #side-search{display:none;align-items:center;gap:6px;background:#fff;padding:7px 10px;border-bottom:1px solid #eee;z-index:6}
 #side-search.on{display:flex}
@@ -1376,7 +1339,7 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 <body>
 <div class="page-head">
 <div class="ph-mark"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" style="color:#c9a86a" aria-hidden="true"><path d="M12 9.2C10.6 6.4 8.2 4.4 5.9 4.8 3.9 5.1 3.2 7.2 4.2 9.2c.8 1.6 2.7 2.4 4.5 2.1-1.5.6-2.7 1.9-2.8 3.4-.1 1.7 1.4 2.9 3 2.5 1.4-.3 2.5-1.5 3.1-3v.1c.6 1.5 1.7 2.7 3.1 3 1.6.4 3.1-.8 3-2.5-.1-1.5-1.3-2.8-2.8-3.4 1.8.3 3.7-.5 4.5-2.1 1-2 .3-4.1-1.7-4.4-2.3-.4-4.7 1.6-6.1 4.4z"/><ellipse cx="12" cy="13" rx="1" ry="4.4"/><path d="M12 8.4C11.6 6.6 10.6 5.2 9.2 4.5M12 8.4c.4-1.8 1.4-3.2 2.8-3.9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></div><h1>わかっていても</h1><div class="ph-rule"></div>
-<p class="src">v160：姉妹作（Tinder版）の作り込みを移植して、各アプリを豪華にしました。カカオの＋パネル（プレゼントは買い物へ実接続、クリア後は位置・連絡先・ファイル・予定のカード送信）、トーク一覧のスワイプ（ピン留め／通知オフ／削除確認）、プロフィールの写真ストリップ、通知センター、BGMの再生中シート、Instagramの導線の実遷移化、友達タブのお気に入りと更新プロフィール、フリーチャットの送信取消、サイドトークのメンバー表示と検索、天気パネル、スタッフロールとセーブデータ表示。物語の筋・台詞・数値・解放条件は変えていません。</p>
+<p class="src">v161：ホームの「演出設定」カードを撤去しました（本人の「要らんかも」→「カードごと消す」の決定）。メッセージの進み方・速度、効果音と音量、全体ミュート、触感フィードバックは既定値（タップで進む／ふつう／効果音ON・音量70／ミュートOFF／触感ON）に固定し、セーブデータ表示は機能ごと廃止。スタッフロールはエンディングのフィンカードからのみ開けます。物語の筋・台詞・数値・解放条件は変えていません。</p>
 </div>
 <div class="phone"><div class="screen">
 <div class="notch"></div>
@@ -1420,19 +1383,6 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 <button class="app" data-open="calllog"><span class="ic ic-tel"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M6.9 3.2h2.9l1.4 4.3-2 1.9a12.6 12.6 0 0 0 5.4 5.4l1.9-2 4.3 1.4v2.9a2.5 2.5 0 0 1-2.6 2.5C10.4 19.1 4.9 13.6 4.4 5.8a2.5 2.5 0 0 1 2.5-2.6z" fill="#fff"/></svg></span>電話</button>
 <button class="app" data-open="news"><span class="ic ic-news">N</span>뉴스</button>
 <button class="app" id="app-reset"><span class="ic ic-set"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.7 7.7 0 0 0-1.7-1L14.8 3h-4l-.5 2.6a7.7 7.7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 0 0 1.7 1l.5 2.6h4l.5-2.6a7.7 7.7 0 0 0 1.7-1l2.4 1 2-3.4z"/></svg></span>最初から</button>
-</div>
-<div class="wid-set"><div class="set-head"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.7 7.7 0 0 0-1.7-1L14.8 3h-4l-.5 2.6a7.7 7.7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 0 0 1.7 1l.5 2.6h4l.5-2.6a7.7 7.7 0 0 0 1.7-1l2.4 1 2-3.4z"/></svg> 演出設定</div>
-<div class="set-card">
-<div class="setrow"><span class="sl">メッセージの進み方</span><button class="setbtn val" id="set-tap">タップで進む</button></div>
-<div class="setrow"><span class="sl">メッセージ速度</span><button class="setbtn val" id="set-pace">ふつう</button></div>
-<div class="setrow"><span class="sl">効果音</span><button class="isw" id="set-sfx" aria-label="効果音のオン・オフ">ON</button></div>
-<div class="setrow"><span class="sl">スタッフロール</span><button class="setbtn val" id="set-credits">見る</button></div>
-<div class="setrow"><span class="sl">セーブデータ</span><button class="setbtn val" id="set-save">表示</button></div>
-<div class="setrow"><span class="sl">効果音量</span><input type="range" id="sfx-vol" min="0" max="100" value="70" aria-label="効果音量"></div>
-<div class="setrow"><span class="sl">全体ミュート（マナーモード）</span><button class="isw" id="set-mute" aria-label="全体ミュートのオン・オフ">OFF</button></div>
-<div class="setrow"><span class="sl">触感フィードバック</span><button class="isw" id="set-vib" aria-label="触感フィードバックのオン・オフ">ON</button></div>
-</div>
-<div class="setnote">チャット画面をタップすると、次のメッセージが表示されます。チャット下部の送信ボタンを長押しすると早送りモード（ON／OFF）になります。選択肢を選ぶと「解明度」と「心の距離」が変わります。解明度は彼を見抜くほど上がり、55以上で特別な結末への選択肢が開きます。効果音と生活音はすべてオリジナル合成音です（詳細は解剖メモ下部のクレジット）。</div>
 </div>
 </div>
 <button id="jig-done">完了</button>
@@ -1673,7 +1623,6 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 <div class="pk-sheet" id="wx-sheet"><div class="pk-bg" data-pkclose="wx-sheet"></div><div class="pk-panel"><div class="pk-head">天気</div><div id="wx-body"></div></div></div>
 <div class="pk-sheet" id="mb-sheet"><div class="pk-bg" data-pkclose="mb-sheet"></div><div class="pk-panel"><div class="pk-head" id="mb-title">メンバー</div><div class="pk-list" id="mb-list"></div></div></div>
 <div id="credits"><button class="cr-x" id="cr-x" type="button" aria-label="閉じる">✕</button><div class="cr-view"><div class="cr-scroll" id="cr-scroll"></div></div></div>
-<div id="saveovl"><div class="sv-head"><b>セーブデータ</b><button id="sv-copy" type="button">コピー</button><button class="sv-x" id="sv-x" type="button">閉じる</button></div><pre id="sv-pre"></pre></div>
 <div id="ios-alert"><div class="ia-bg"></div><div class="ia-card"><div class="ia-t" id="ia-title"></div><div class="ia-m" id="ia-msg"></div><div class="ia-btns"><button id="ia-cancel">キャンセル</button><button id="ia-ok" class="dest">OK</button></div></div></div>
 <audio id="bgm" loop preload="auto" style="display:none"></audio>
 <div id="toast"></div>
@@ -2042,7 +1991,7 @@ try{const raw=localStorage.getItem(LSKEY); if(raw){ try{const p=JSON.parse(raw);
 if(!S.ver){ S.ver=2; if(S.done){ S.done=false; S.endId=null; } if(!Array.isArray(S.ends)) S.ends=[]; if(S.callSeen) S.call1=true; }
 if(!Array.isArray(S.pov)) S.pov=[]; if(!Array.isArray(S.free)) S.free=[]; if(typeof S.freeN!=='number') S.freeN=0; if(typeof S.freeClosed!=='boolean') S.freeClosed=false; if(typeof S.sndOn!=='boolean') S.sndOn=true; if(typeof S.sndVol!=='number'||!isFinite(S.sndVol)) S.sndVol=70; S.sndVol=Math.max(0,Math.min(100,S.sndVol)); /* v49：範囲外の音量値は volume 代入で例外になりうるため 0〜100 に丸める（通常のセーブは素通り） */
 /* v5：進行ペース設定・ノイズ通知の既出管理（旧セーブにはデフォルトで補完） */
-if(typeof S.tap!=='boolean') S.tap=true; if(S.pace!=='slow'&&S.pace!=='normal') S.pace='normal'; if(!Array.isArray(S.noise)) S.noise=[];
+S.tap=true; S.pace='normal'; /* v161：演出設定カード撤去に伴い、進み方＝タップ／速度＝ふつう に固定 */ if(!Array.isArray(S.noise)) S.noise=[];
 /* v8 defaults（旧セーブへの自動補完） */
 if(!Array.isArray(S.epiSeen)) S.epiSeen=[];
 if(typeof S.proN!=='number') S.proN=0;
@@ -2059,7 +2008,7 @@ S.free=S.free.filter(m=>!!m&&typeof m==='object');
 S.free.forEach(m=>{ if(m.w==='jimg'){ if(typeof m.img!=='string') m.img=''; if(typeof m.cap!=='string') m.cap=m.cap==null?'':String(m.cap); } else if(typeof m.t!=='string') m.t=m.t==null?'':String(m.t); });
 S.free.forEach(m=>{ if(m.q){ if(typeof m.q!=='object'||typeof m.q.t!=='string') delete m.q; else m.q={n:typeof m.q.n==='string'?m.q.n:'',t:m.q.t}; } }); /* v87: 引用データの正規化（壊れた q は落とす） */
 if(!Array.isArray(S.igRecent)) S.igRecent=[]; else S.igRecent=S.igRecent.filter(x=>typeof x==='string'); if(typeof S.chatBg!=='string') S.chatBg='def'; if(typeof S.kkNotif!=='boolean') S.kkNotif=true; /* v140：トーク通知スイッチの保存（旧セーブは既定ONで補完） */
-if(!Array.isArray(S.galFav)) S.galFav=[]; else S.galFav=S.galFav.filter(x=>typeof x==='string'); if(!Array.isArray(S.galDel)) S.galDel=[]; else S.galDel=S.galDel.filter(x=>typeof x==='string'); if(!['s','m','l'].includes(S.nwFont)) S.nwFont='m'; if(typeof S.vibOn!=='boolean') S.vibOn=true; if(!['day','month','year','all'].includes(S.galMode)) S.galMode='day'; if(!Array.isArray(S.kkCart)) S.kkCart=[]; else S.kkCart=S.kkCart.filter(x=>typeof x==='string'); /* v127：カカオショッピングのカート正規化 */ if(!Array.isArray(S.kkPin)) S.kkPin=[]; else S.kkPin=S.kkPin.filter(x=>typeof x==='string'); if(!Array.isArray(S.kkMute)) S.kkMute=[]; else S.kkMute=S.kkMute.filter(x=>typeof x==='string'); /* v160：トーク一覧のピン留め／通知オフの正規化 */ /* v91：ギャラリー表示モードの正規化（profSeen は renderFriends で遅延初期化） */ /* v90：ギャラリーお気に入り/削除・記事文字サイズ・触感の正規化 */ /* v89：トーク背景の正規化 */ /* v88：IG検索履歴の正規化 */
+if(!Array.isArray(S.galFav)) S.galFav=[]; else S.galFav=S.galFav.filter(x=>typeof x==='string'); if(!Array.isArray(S.galDel)) S.galDel=[]; else S.galDel=S.galDel.filter(x=>typeof x==='string'); if(!['s','m','l'].includes(S.nwFont)) S.nwFont='m'; S.vibOn=true; /* v161：触感は既定値 ON に固定 */ if(!['day','month','year','all'].includes(S.galMode)) S.galMode='day'; if(!Array.isArray(S.kkCart)) S.kkCart=[]; else S.kkCart=S.kkCart.filter(x=>typeof x==='string'); /* v127：カカオショッピングのカート正規化 */ if(!Array.isArray(S.kkPin)) S.kkPin=[]; else S.kkPin=S.kkPin.filter(x=>typeof x==='string'); if(!Array.isArray(S.kkMute)) S.kkMute=[]; else S.kkMute=S.kkMute.filter(x=>typeof x==='string'); /* v160：トーク一覧のピン留め／通知オフの正規化 */ /* v91：ギャラリー表示モードの正規化（profSeen は renderFriends で遅延初期化） */ /* v90：ギャラリーお気に入り/削除・記事文字サイズ・触感の正規化 */ /* v89：トーク背景の正規化 */ /* v88：IG検索履歴の正規化 */
 if(!S.igMyCmts||typeof S.igMyCmts!=='object'||Array.isArray(S.igMyCmts)) S.igMyCmts={}; Object.keys(S.igMyCmts).forEach(k=>{ const v=S.igMyCmts[k]; if(!Array.isArray(v)){ delete S.igMyCmts[k]; return; } S.igMyCmts[k]=v.filter(t=>typeof t==='string'||typeof t==='number'||typeof t==='boolean').map(t=>String(t)); }); /* v150：IG自分のコメント保存の異常系是正（非文字列の要素が残っていると esc が落ちてコメントシートが開かなくなる。正常なセーブでは値は変わらない） */
 const __fin=(v,d)=>(typeof v==='number'&&isFinite(v))?v:d;
 S.kai=Math.max(0,Math.min(100,__fin(S.kai,0)));
@@ -3251,20 +3200,10 @@ function updNPProg(){ const bar=$('#np-bar'); const a=ensureBgm(); if(bar){ cons
 function renderNP(){ const L=$('#np-list'); if(!L) return; L.innerHTML=''; Object.keys(TRACKS).forEach(k=>{ const t=TRACKS[k]; const b=document.createElement('button'); b.type='button'; b.className='np-row'+(curTrack===k?' cur':''); b.innerHTML='<span class="np-tx"><span class="np-t">'+esc(t.t)+'</span><span class="np-a">'+esc(t.a)+'</span></span><span class="np-eq"><i></i><i></i><i></i></span>'; b.addEventListener('click',()=>{ playTrack(k); renderNP(); }); L.appendChild(b); }); updNPProg(); }
 function openNP(){ renderNP(); $('#np-sheet').classList.add('on'); if(npTimer) clearInterval(npTimer); npTimer=setInterval(updNPProg,400); }
 (function(){ const mn=$('#mus-now'); if(mn){ mn.style.cursor='pointer'; mn.addEventListener('click',openNP); } })();
-/* ================= v160 : スタッフロール／セーブデータ表示 ================= */
+/* ================= v160 : スタッフロール（入口はフィンカードのみ。v161：演出設定カード撤去に伴い設定側の入口とセーブデータ表示は廃止） ================= */
 function openCredits(){ const c=$('#cr-scroll'); if(!c) return; c.innerHTML='<div class="fc-t">わかっていても</div><div class="fc-l">パク・ジェオンと、なおの物語</div><div class="cr-sec">CREDIT</div>'+musicCreditHTML()+'<div class="fc-l" style="margin-top:26px">遊んでくれて、ありがとう</div>'; const ov=$('#credits'); ov.classList.remove('on'); void ov.offsetWidth; ov.classList.add('on'); }
 function closeCredits(){ const ov=$('#credits'); if(ov) ov.classList.remove('on'); }
-function openSaveView(){ const pre=$('#sv-pre'); if(pre){ let raw=''; try{ raw=localStorage.getItem(LSKEY)||''; }catch(e){} if(!raw){ pre.textContent='（セーブデータがありません）'; } else { try{ pre.textContent=JSON.stringify(JSON.parse(raw),null,1); }catch(e){ pre.textContent=raw; } } } const ov=$('#saveovl'); if(ov) ov.classList.add('on'); }
-(function(){ const sc=$('#set-credits'); if(sc) sc.addEventListener('click',openCredits);
- const ss=$('#set-save'); if(ss) ss.addEventListener('click',openSaveView);
- const cx=$('#cr-x'); if(cx) cx.addEventListener('click',closeCredits);
- const sx=$('#sv-x'); if(sx) sx.addEventListener('click',()=>{ const ov=$('#saveovl'); if(ov) ov.classList.remove('on'); });
- const cp=$('#sv-copy'); if(cp) cp.addEventListener('click',()=>{ const pre=$('#sv-pre'); const txt=pre?pre.textContent:''; if(!txt) return; const done=()=>toast('コピーしました'); if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(()=>{ fallbackCopy(txt); done(); }); } else { fallbackCopy(txt); done(); } });
-})();
-function updSetUI(){ const st=$('#set-tap'); if(st) st.textContent=S.tap?'タップで進む':'自動で進む'; const sp=$('#set-pace'); if(sp) sp.textContent=S.pace==='slow'?'ゆっくり':'ふつう'; }
-const setTapBtn=$('#set-tap'); if(setTapBtn) setTapBtn.addEventListener('click',()=>{ S.tap=!S.tap; save(); updSetUI(); toast(S.tap?'メッセージはタップで進みます':'メッセージは自動で進みます'); if(!S.tap) fireTap(); });
-const setPaceBtn=$('#set-pace'); if(setPaceBtn) setPaceBtn.addEventListener('click',()=>{ S.pace=S.pace==='slow'?'normal':'slow'; save(); updSetUI(); toast('メッセージ速度：'+(S.pace==='slow'?'ゆっくり':'ふつう')); });
-updSetUI();
+(function(){ const cx=$('#cr-x'); if(cx) cx.addEventListener('click',closeCredits); })();
 
 /* ================= v6 : LIVING WORLD =================
    人と世界の変化のリアルさ。プロフィール・時計・バッテリー・写真は
@@ -3398,9 +3337,7 @@ updKkBadge(); /* v106：ホームのカカオアイコンバッジは実未読�
    効果音と生活音。音源はすべて波形合成したオリジナル（assets/sfx/）。
    再生はユーザーのタップを起点にし（sfxArmed）、設定はセーブに保存する。
    BGMとは独立した「効果音ON/OFF・効果音量」と、両方を止める全体ミュートを持つ。 */
-if(typeof S.sfxOn!=='boolean') S.sfxOn=true;
-if(typeof S.sfxVol!=='number'||!isFinite(S.sfxVol)) S.sfxVol=70; S.sfxVol=Math.max(0,Math.min(100,S.sfxVol)); /* v49：同上（150等では効果音・環境音・ボイスの volume 代入が例外になり全て無音化するため） */
-if(typeof S.mute!=='boolean') S.mute=false;
+S.sfxOn=true; S.sfxVol=70; S.mute=false; /* v161：演出設定カード撤去に伴い、効果音＝ON／効果音量＝70／全体ミュート＝OFF に固定（v49 の無音化事故を避けるため範囲内の既定値で上書きする） */
 const SFXF={send:'assets/sfx/send.mp3',recv:'assets/sfx/receive.mp3',tap:'assets/sfx/tap.mp3',notify:'assets/sfx/notify.mp3',connect:'assets/sfx/connect.mp3',callend:'assets/sfx/callend.mp3',unlock:'assets/sfx/unlock.mp3',like:'assets/sfx/like.mp3'};
 const SFXG={send:0.9,recv:0.9,tap:0.32,notify:0.85,connect:0.7,callend:0.7,unlock:0.5,like:0.5};
 const sfxCache={};
@@ -3491,16 +3428,7 @@ document.addEventListener('visibilitychange',()=>{
    if(ambEl&&ambName&&ambEl.paused&&sfxEnabled()&&curViewId()==='v-chat') ambEl.play().catch(()=>{});
  }catch(e){}
 });
-/* 設定UI（効果音・効果音量・全体ミュート） */
-function updSfxUI(){
- const b=$('#set-sfx'); if(b){ b.textContent=S.sfxOn?'ON':'OFF'; b.classList.toggle('on',!!S.sfxOn); } /* v70：実物トグルスイッチの状態表示（表示のみ） */
- const m=$('#set-mute'); if(m){ m.textContent=S.mute?'ON（無音）':'OFF'; m.classList.toggle('on',!!S.mute); }
- const vr=$('#sfx-vol'); if(vr&&document.activeElement!==vr) vr.value=S.sfxVol;
-}
-const sfxBtn=$('#set-sfx'); if(sfxBtn) sfxBtn.addEventListener('click',()=>{ S.sfxOn=!S.sfxOn; save(); updSfxUI(); if(!S.sfxOn){ sfxRing(false); } updAmb(); if(S.sfxOn) sfxPlay('tap'); toast('効果音：'+(S.sfxOn?'ON':'OFF')); });
-const sfxVolEl=$('#sfx-vol'); if(sfxVolEl) sfxVolEl.addEventListener('input',e=>{ S.sfxVol=+e.target.value; save(); updAmb(); if(ringEl&&ringing) ringEl.volume=(S.sfxVol/100)*0.8; });
-const muteBtn=$('#set-mute'); if(muteBtn) muteBtn.addEventListener('click',()=>{ S.mute=!S.mute; save(); updSfxUI(); const a=ensureBgm(); if(a){ stopBgmFade(); a.volume=effVol(); } if(S.mute){ sfxRing(false); } updAmb(); toast(S.mute?'全体ミュートON（BGM・効果音とも無音）':'ミュート解除'); });
-updSfxUI();
+/* v161：演出設定カード撤去に伴い、効果音・効果音量・全体ミュートの設定UIは廃止（値は既定値に固定） */
 
 /* ================= v8 : EPILOGUES（後日談） =================
    エンディング到達で解放される、その先の短編。
@@ -4159,12 +4087,7 @@ document.addEventListener('click',e=>{
  bind(light,()=>{ light.classList.toggle('lit'); if(typeof vib==='function') vib(12); });
 })();
 
-/* ---------- 設定：触感フィードバック ---------- */
-function updVibUI(){ const b=$('#set-vib'); if(b){ b.textContent=S.vibOn?'ON':'OFF'; b.classList.toggle('on',!!S.vibOn); } }
-(function(){
- const vb=$('#set-vib'); if(vb) vb.addEventListener('click',()=>{ S.vibOn=!S.vibOn; save(); updVibUI(); if(S.vibOn&&typeof vib==='function') vib(15); toast('触感フィードバック：'+(S.vibOn?'ON':'OFF')); });
- updVibUI();
-})();
+/* v161：触感フィードバックの設定UIは演出設定カード撤去に伴い廃止（S.vibOn は既定値 true に固定） */
 
 /* ---------- 画面遷移に合わせた後始末 ---------- */
 window.noiseGo=null;
