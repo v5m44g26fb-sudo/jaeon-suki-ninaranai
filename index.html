@@ -472,7 +472,8 @@ button.cal-d{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #povread-body .pr-t{font-size:16px;font-weight:800;margin-bottom:12px;color:#241d3f}
 #free-row{display:none;padding:7px 8px max(22px,var(--sab));background:#fff;gap:7px;align-items:flex-end;border-top:1px solid #eee}
 #free-in{flex:1;background:#f7f7f8;border:1px solid #e6e6e8;border-radius:18px;padding:8px 13px;font-size:16px;color:#191919;font-family:inherit;min-width:0;resize:none;line-height:1.35;max-height:118px;overflow-y:auto;outline:none;display:block}
-#free-send{background:#e9e9eb;border-radius:50%;width:40px;height:40px;font-size:15px;flex:none;color:#b4b4ba;transition:background .15s,color .15s}
+#free-send{background:#e9e9eb;border-radius:50%;width:40px;height:40px;font-size:15px;flex:none;color:#b4b4ba;transition:background .15s,color .15s,transform .12s ease}
+#free-send:active{transform:scale(.9)} /* v174：送信ボタンの押下フィードバック（実物の「押して送る」感触） */
 #free-send.on{background:var(--kakao);color:#fff} /* v80：実物カカオの送信矢印は白 */
 .row.me.unsent .bub{background:#e9e9ec;color:#8a8a90}
 .unsent-lab{font-size:10px;color:#93291b;flex:none;padding-bottom:2px;font-weight:700}
@@ -510,8 +511,14 @@ button.cal-d{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #noise .n-b{font-size:13px;line-height:1.45;margin-top:1px}
 
 /* ===== v6 : night tint / call-log missed ===== */
-#night-tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,18,48,.15),rgba(24,18,48,.20));pointer-events:none;z-index:150;display:none}
-#night-tint.on{display:block}
+#night-tint{position:absolute;inset:0;pointer-events:none;z-index:150;opacity:0;transition:opacity 1.2s ease} /* v174：作中時刻で空気感を段階化（夕方→夜→深夜）。従来は夜の一段のみで境界が切り替わっていた */
+#night-tint.dusk{opacity:1;background:linear-gradient(180deg,rgba(255,170,80,.05),rgba(146,84,32,.07))}
+#night-tint.on{opacity:1;background:linear-gradient(180deg,rgba(24,18,48,.15),rgba(24,18,48,.20))}
+#night-tint.late{opacity:1;background:linear-gradient(180deg,rgba(13,10,34,.27),rgba(13,10,34,.33))}
+#v-lock .lock-kv{transition:filter 1.2s ease} /* v174：ロック画面の壁紙の明るさも作中時刻に連動（updClock が .screen[data-amb] を更新） */
+.screen[data-amb="dusk"] #v-lock .lock-kv{filter:brightness(.97)}
+.screen[data-amb="night"] #v-lock .lock-kv{filter:brightness(.92)}
+.screen[data-amb="late"] #v-lock .lock-kv{filter:brightness(.83)}
 .missed{color:#ff3b30}
 
 /* end card */
@@ -647,6 +654,7 @@ img{-webkit-user-drag:none}
 #albumpick.on::before{opacity:1}
 #albumpick .ap-sheet{position:relative;background:#fff;width:100%;max-height:64%;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:16px 16px 0 0;padding:14px 12px calc(16px + var(--sab));transform:translateY(103%);transition:transform .38s cubic-bezier(.32,.72,0,1);box-shadow:0 -6px 28px rgba(0,0,0,.18)}
 #albumpick.on .ap-sheet{transform:translateY(0)}
+#albumpick.dragging .ap-sheet{transition:none!important} /* v174：ドラッグ追従中は遷移を切る（他のシートと同じ作法） */
 #albumpick .ap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:10px}
 #albumpick .ap-grid button{padding:0;aspect-ratio:1;overflow:hidden;border:0;background:#eee}
 #albumpick .ap-grid img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1439,7 +1447,7 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 <body>
 <div class="page-head">
 <div class="ph-mark"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" style="color:#c9a86a" aria-hidden="true"><path d="M12 9.2C10.6 6.4 8.2 4.4 5.9 4.8 3.9 5.1 3.2 7.2 4.2 9.2c.8 1.6 2.7 2.4 4.5 2.1-1.5.6-2.7 1.9-2.8 3.4-.1 1.7 1.4 2.9 3 2.5 1.4-.3 2.5-1.5 3.1-3v.1c.6 1.5 1.7 2.7 3.1 3 1.6.4 3.1-.8 3-2.5-.1-1.5-1.3-2.8-2.8-3.4 1.8.3 3.7-.5 4.5-2.1 1-2 .3-4.1-1.7-4.4-2.3-.4-4.7 1.6-6.1 4.4z"/><ellipse cx="12" cy="13" rx="1" ry="4.4"/><path d="M12 8.4C11.6 6.6 10.6 5.2 9.2 4.5M12 8.4c.4-1.8 1.4-3.2 2.8-3.9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></div><h1>わかっていても</h1><div class="ph-rule"></div>
-<p class="src">v173：アバター4点（ジェオン／なお／ビンナ／ソルア）を、証明写真型から実写寄りのスナップ質感で作り直した候補に差し替えました（本人の決定で全点適用）。差し替えは画像ファイルの中身のみで、ファイル名・参照・表示箇所は不変。ビンナの黒髪＋赤インナー＋蝶ネックレス、ソルアのあずき色ウェーブは維持。台詞・物語・数値・分岐は不変。旧 v172：リアル化の続き。画面遷移に実物のナビゲーションの向き（進む・戻る・同階層・着信）を付け、ホームのドックをレイアウト内に戻してアイコンが半分隠れる見え方を解消。カカオのプロフィール写真列がステータスバーに重なる問題と、チャットで名前よりアバターが沈んで見える問題を修正。会話は、選択肢を選んだ直後の彼の返信前に「読んで考えた」間を足し、連続送信時の入力中表示をグループ形に揃えました。台詞・物語・数値・分岐は不変。旧 v171：実機で報告された2件の修正。①「タップしても進まない」対策として、再生ループを例外でも固まらない構造にし、フィードや入力欄のタップからも物語を再開できる経路と、通話の完了待ちだけが残った状態を解く救済を追加しました。②数値の差分チップは、変化した数値の真下に大きく浮かぶ形に変え、数値自体も一瞬光るようにしました（表示のみ。数値・分岐は不変）。旧 v170：各アプリとゲーム本筋のクオリティ底上げ。選択肢の結果が「解明度／心の距離」の差分チップでその場に返るようにし、選んだボタンに一拍の手応えを付けました。エンディングのカードから後日談・彼視点へ直接進める導線を追加。ニュースはコメントプールの反復を解消し、展示開幕・レビュー等の記事に専用コメントと本文の厚みを足しました。フリーチャットは汎用返信の規則的な反復を避け、留学生の日常カテゴリを追加。物語の骨格・数値・解放条件は変えていません。旧 v169：正規留学生の質感、第2弾。言葉が詰まる彼女への周囲の合わせ方――彼は言葉の代わりに手で示し、ビンナは二層感を見抜き、ソルアは「帰る場所」を突き、ドヒョクは「こっちの実家」を差し出す――を、本編・彼視点・後日談・サイドトーク・Instagram・カレンダーに足しました。物語の骨格・数値・解放条件は変えていません。旧 v168：なおの「正規留学生（4年制の学位課程）」の質感を足しました。本編・解剖メモ・カレンダー・サイドトーク・Instagram・ニュースと通知に、在留の手続き、奨学金、言葉の二層感、帰る場所の違いを織り込んでいます。パリへの進路の表記は「交換留学」から「パリ留学」に統一しました。物語の骨格・数値・解放条件は変えていません。</p>
+<p class="src">v174：リアル化・第2ラウンド。作中時刻の空気感を段階化しました（夕方は暖色の薄い色味、夜は従来の色味、深夜は一段深く。境界は滑らかに繋がり、ロック画面の壁紙の明るさも連動）。入力まわりは、送信してもキーボードが閉じない実物の挙動に寄せ、送信ボタンに押下の反応を追加。写真を選ぶシートも他のシートと同じくドラッグで閉じられるようにしました。カップル写真2点（カフェ／観覧車）は実写寄りの候補を作成し、適用は本人の選択待ちです。台詞・物語・数値・分岐は不変。旧 v173：アバター4点（ジェオン／なお／ビンナ／ソルア）を、証明写真型から実写寄りのスナップ質感で作り直した候補に差し替えました（本人の決定で全点適用）。差し替えは画像ファイルの中身のみで、ファイル名・参照・表示箇所は不変。ビンナの黒髪＋赤インナー＋蝶ネックレス、ソルアのあずき色ウェーブは維持。台詞・物語・数値・分岐は不変。旧 v172：リアル化の続き。画面遷移に実物のナビゲーションの向き（進む・戻る・同階層・着信）を付け、ホームのドックをレイアウト内に戻してアイコンが半分隠れる見え方を解消。カカオのプロフィール写真列がステータスバーに重なる問題と、チャットで名前よりアバターが沈んで見える問題を修正。会話は、選択肢を選んだ直後の彼の返信前に「読んで考えた」間を足し、連続送信時の入力中表示をグループ形に揃えました。台詞・物語・数値・分岐は不変。旧 v171：実機で報告された2件の修正。①「タップしても進まない」対策として、再生ループを例外でも固まらない構造にし、フィードや入力欄のタップからも物語を再開できる経路と、通話の完了待ちだけが残った状態を解く救済を追加しました。②数値の差分チップは、変化した数値の真下に大きく浮かぶ形に変え、数値自体も一瞬光るようにしました（表示のみ。数値・分岐は不変）。旧 v170：各アプリとゲーム本筋のクオリティ底上げ。選択肢の結果が「解明度／心の距離」の差分チップでその場に返るようにし、選んだボタンに一拍の手応えを付けました。エンディングのカードから後日談・彼視点へ直接進める導線を追加。ニュースはコメントプールの反復を解消し、展示開幕・レビュー等の記事に専用コメントと本文の厚みを足しました。フリーチャットは汎用返信の規則的な反復を避け、留学生の日常カテゴリを追加。物語の骨格・数値・解放条件は変えていません。旧 v169：正規留学生の質感、第2弾。言葉が詰まる彼女への周囲の合わせ方――彼は言葉の代わりに手で示し、ビンナは二層感を見抜き、ソルアは「帰る場所」を突き、ドヒョクは「こっちの実家」を差し出す――を、本編・彼視点・後日談・サイドトーク・Instagram・カレンダーに足しました。物語の骨格・数値・解放条件は変えていません。旧 v168：なおの「正規留学生（4年制の学位課程）」の質感を足しました。本編・解剖メモ・カレンダー・サイドトーク・Instagram・ニュースと通知に、在留の手続き、奨学金、言葉の二層感、帰る場所の違いを織り込んでいます。パリへの進路の表記は「交換留学」から「パリ留学」に統一しました。物語の骨格・数値・解放条件は変えていません。</p>
 </div>
 <div class="phone"><div class="screen">
 <div class="notch"></div>
@@ -3387,9 +3395,11 @@ function pickFreeReplies(txt){
  return D[di].slice();
 }
 let freeBusy=false;
+let freeBtnFocus=false; /* v174：送信ボタンの pointerdown 時点で入力欄にフォーカスがあったか（送信後もキーボードを開いたままにする判定） */
 async function sendFree(){
  if(freeBusy||!S.done) return;
- const inp=$('#free-in'); const txt=(inp.value||'').trim(); if(!txt) return; inp.value=''; updFreeSend();
+ const inp=$('#free-in'); const txt=(inp.value||'').trim(); if(!txt) return; const keepFocus=(document.activeElement===inp)||freeBtnFocus; freeBtnFocus=false; inp.value=''; updFreeSend();
+ if(keepFocus){ try{ inp.focus({preventScroll:true}); }catch(e){ inp.focus(); } setTimeout(()=>scrollFeed(true),300); } /* v174：実物どおり送信してもキーボードは閉じず、キーボードの開閉が落ち着いた頃に最新メッセージへ寄せる */
  const fq=freeQuote; freeQuote=null; updQuoteBar(); /* v87: 引用返信の取り込み */
  if(S.endId==='nao'){
    curMsgKey='f'+S.free.length; freeAddMe(txt,true,false,fq); S.free.push(fq?{w:'mu',t:txt,q:fq}:{w:'mu',t:txt}); S.freeN++;
@@ -3411,7 +3421,9 @@ async function sendFree(){
  for(const r of reps){ curMsgKey='f'+S.free.length; freeAddJ(r); if(firstRep){ firstRep=false; if(typeof vib==='function') vib(25); if(typeof sfxPlay==='function') sfxPlay('recv'); } S.free.push({w:'j',t:r}); await sleep(Math.round(680*paceMul())); }
  save(); freeBusy=false;
 }
+$('#free-send').addEventListener('pointerdown',()=>{ freeBtnFocus=(document.activeElement===$('#free-in')); }); /* v174 */
 $('#free-send').addEventListener('click',sendFree);
+$('#free-in').addEventListener('focus',()=>{ setTimeout(()=>{ if(S.done) scrollFeed(true); },320); }); /* v174：キーボードが開くアニメーションの後に最新メッセージが見える位置へ寄せる（クリア後のフリーチャット時のみ） */
 $('#free-in').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing){ if(e.shiftKey) return; e.preventDefault(); sendFree(); } }); /* v23：日本語入力の変換確定Enterでは送信しない／v88：Shift+Enterは改行（実物の作法） */
 /* v66：実物どおり、入力があるときだけ送信ボタンがカカオイエローになる */
 function freeGrow(){ const t=$('#free-in'); if(!t) return; t.style.height='auto'; t.style.height=Math.min(t.scrollHeight,118)+'px'; } /* v88：実物どおり、入力欄が改行に合わせて伸びる（上限つき） */
@@ -3516,8 +3528,10 @@ function updClock(){
  const charging=(h>=23||h<5);
  const bf=$('#sb-batt'); if(bf){ bf.setAttribute('width',(17.5*lvl/100).toFixed(1)); bf.setAttribute('fill',charging?'#30d158':'#fff'); }
  const bolt=$('#sb-bolt'); if(bolt) bolt.style.display=charging?'':'none';
- /* 夜の場面は画面の色温度をわずかに落とす */
- const nt=$('#night-tint'); if(nt) nt.classList.toggle('on',(h>=20||h<5));
+ /* v174：夜の色味を段階化（17–19時=夕方 dusk／20–22時=夜 on／23–4時=深夜 late）し、ロック画面の壁紙の明るさも連動させる。境界は opacity の遷移で滑らかに繋ぐ */
+ const amb=(h>=17&&h<20)?'dusk':(h>=23||h<5)?'late':(h>=20)?'night':'day';
+ const nt=$('#night-tint'); if(nt){ nt.classList.toggle('dusk',amb==='dusk'); nt.classList.toggle('on',amb==='night'); nt.classList.toggle('late',amb==='late'); }
+ const scr=document.querySelector('.screen'); if(scr&&scr.dataset.amb!==amb) scr.dataset.amb=amb;
 }
 /* ================= 写真ライブラリ（カカオの写真選択シート専用の素材一覧） =================
    v155：ギャラリー（写真アプリ）は廃止し、表示系は全廃。解放済み写真の素材一覧としてのみ残す */
@@ -3967,6 +3981,7 @@ function openAlbumPick(){
  $('#albumpick').classList.add('on');
 }
 const apClose=$('#ap-close'); if(apClose) apClose.addEventListener('click',()=>$('#albumpick').classList.remove('on'));
+if(typeof sheetDrag==='function') sheetDrag($('#albumpick'),$('#albumpick .ap-sheet'),[$('#albumpick .ap-head')],()=>$('#albumpick').classList.remove('on')); /* v174：写真選択シートも他のシートと同じくヘッダーのドラッグで閉じられるように（従来は✕と写真選択でしか閉じられなかった） */
 const apWrap=$('#albumpick'); if(apWrap) apWrap.addEventListener('click',e=>{ if(e.target===apWrap) apWrap.classList.remove('on'); });
 
 /* ---------- P4: ストーリー 長押し一時停止＋下スワイプ閉じ ---------- */
