@@ -51,6 +51,16 @@ box-shadow:0 0 0 2px #4a4d52,0 0 0 5px #17181c,0 30px 70px rgba(0,0,0,.65);margi
 .sb-r svg{display:block}
 .homebar{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:rgba(255,255,255,.9);z-index:220;cursor:pointer;box-shadow:0 0 3px rgba(0,0,0,.3)}
 .view{position:absolute;inset:0;display:none;flex-direction:column;background:#fff;color:var(--ink);-webkit-user-select:none;user-select:none} /* v72：実物アプリ同様、画面内のテキスト選択・長押しコールアウトを抑止（入力欄は v72 ブロックで個別に許可） */
+/* v172：画面遷移を実物のナビゲーションに寄せる。従来は全画面が瞬時切替（display切替のみ）で、アプリの「押して開く／戻る」感触が無かった。showView が遷移の深さを見て、進む＝右から押し込む／戻る＝左へ引く／同階層＝フェード、通話着信＝下から、を付ける（見た目のみ・遷移先の決定には触れない） */
+.view.on.vin-p{animation:vinP .26s cubic-bezier(.32,.72,.3,1)}
+.view.on.vin-o{animation:vinO .24s cubic-bezier(.32,.72,.3,1)}
+.view.on.vin-f{animation:vinF .17s ease-out}
+.view.on.vin-u{animation:vinU .3s cubic-bezier(.32,.72,.3,1)}
+@keyframes vinP{from{opacity:.3;transform:translateX(30px)}to{opacity:1;transform:none}}
+@keyframes vinO{from{opacity:.3;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@keyframes vinF{from{opacity:0}to{opacity:1}}
+@keyframes vinU{from{opacity:.4;transform:translateY(38px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.view.on.vin-p,.view.on.vin-o,.view.on.vin-f,.view.on.vin-u{animation:none}}
 .view.on{display:flex}
 button{font-family:inherit;border:none;background:none;cursor:pointer;color:inherit}
 /* ===== lock screen : iOS 14 ===== */
@@ -79,7 +89,7 @@ button{font-family:inherit;border:none;background:none;cursor:pointer;color:inhe
 .wall-butterflies{position:absolute;inset:0;font-size:24px;opacity:.4;pointer-events:none}
 .wall-butterflies span{position:absolute;animation:flut 7s ease-in-out infinite}
 @keyframes flut{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(8deg)}}
-.home-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;padding:max(56px,calc(var(--sat) + 12px)) 0 118px;position:relative;z-index:1}
+.home-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;padding:max(56px,calc(var(--sat) + 12px)) 0 16px;position:relative;z-index:1} /* v172：ドックをフロー内に戻したため、下部パディングは通常量に（従来はドック重なり回避の118px） */
 .wid-row{display:flex;gap:12px;padding:2px 20px 0}
 .wid-cal{flex:1;cursor:pointer;background:#fff;color:#111;border-radius:20px;padding:12px 15px;box-shadow:0 4px 14px rgba(0,0,0,.22);min-height:104px}
 .wid-cal .wd{color:#ff3b30;font-size:12.5px;font-weight:600}
@@ -106,7 +116,7 @@ button{font-family:inherit;border:none;background:none;cursor:pointer;color:inhe
 .ic-note .nl{width:70%;height:3px;background:#d9d9de;border-radius:2px;margin-top:7px}
 .ic-tel{background:#35c94a}
 .ic-set{background:#e8e8ed;color:#555}
-.dock{position:absolute;left:11px;right:11px;bottom:9px;height:88px;background:rgba(235,235,240,.34);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border-radius:27px;display:flex;align-items:center;justify-content:space-around;padding:0 12px;z-index:3}
+.dock{position:relative;flex:none;margin:0 11px 9px;height:88px; /* v172：実物iOS同様ドックはレイアウト内の固定領域にし、アイコン行が下に潜り込んで半分隠れる見え方を解消（従来は絶対配置の重なり） */background:rgba(235,235,240,.34);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border-radius:27px;display:flex;align-items:center;justify-content:space-around;padding:0 12px;z-index:3}
 .dock .app{text-shadow:none}
 .dock .app .ic{width:60px;height:60px}
 /* ===== generic app header (iOS 14 nav) ===== */
@@ -168,12 +178,12 @@ button{font-family:inherit;border:none;background:none;cursor:pointer;color:inhe
 .sys{align-self:center;font-size:11px;color:#3e5265;text-align:center;max-width:88%;line-height:1.5;margin:2px 0}
 .scene{align-self:stretch;background:rgba(25,32,44,.88);color:#eef2f7;border-radius:14px;padding:13px 15px;font-size:13.5px;line-height:1.85;margin:4px 0;white-space:pre-wrap}
 .scene .who{color:#9fc2e8;font-size:11px;font-weight:700;letter-spacing:.08em;display:block;margin-bottom:4px}
-.row{display:flex;gap:7px;align-items:flex-end;max-width:90%}
+.row{display:flex;gap:7px;align-items:flex-start;max-width:90%} /* v172：相手の行は実物カカオ同様アバター上端＝名前の上端に揃える（従来は下端揃えでアバターが名前より沈んで見えた）。自分の行は .row.me 側で下端揃えを維持 */
 .row img.av{width:38px;height:38px;border-radius:14px;object-fit:cover;flex:none}
 .row .nm{font-size:11.5px;color:#36485a;margin-bottom:3px}
 .brow2{display:flex;align-items:flex-end;gap:5px}
 .bub{background:#fff;border-radius:14px;border-top-left-radius:3px;padding:7.5px 10.5px;font-size:14px;line-height:1.5;white-space:pre-wrap;box-shadow:0 1px 1px rgba(0,0,0,.07);color:#191919;max-width:252px;overflow-wrap:break-word} /* v92：実物カカオの吹き出し最大幅（画面幅の約65%）に寄せ、長文が横いっぱいに広がらないようにする */ /* v80：カカオ実物の吹き出しは外側の上隅だけ角が小さい */
-.row.me{align-self:flex-end}
+.row.me{align-self:flex-end;align-items:flex-end} /* v172：自分の行だけ時刻・既読を吹き出し下端に揃える（実物の作法） */
 .row.me .bub{background:var(--me);border-top-left-radius:14px;border-top-right-radius:3px}
 .row .tm{font-size:10px;color:#4d5f70;flex:none;padding-bottom:1px}
 .bmeta{display:flex;flex-direction:column;align-items:flex-end;gap:1px;flex:none;padding-bottom:1px;margin-right:1px}
@@ -227,6 +237,7 @@ button{font-family:inherit;border:none;background:none;cursor:pointer;color:inhe
 /* v83：カカオ実物の連続メッセージ表示（同じ相手が続く間はアバター・名前は先頭だけ、間隔も詰まる） */
 .row.grp{margin-left:45px;margin-top:-4px}
 .row.grp .bub{border-top-left-radius:14px}
+.row.grp .typing{border-top-left-radius:14px} /* v172：グループ形の入力中も吹き出しと同じ角丸に揃える */
 /* v83：IGの人の一覧シート（いいねした人／フォロワー／フォロー中） */
 #ppl-sheet{position:absolute;inset:0;z-index:240;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none}
 #ppl-sheet .ppl-bg{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .3s ease}
@@ -1262,7 +1273,7 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 .pk-row .pk-s{display:block;font-size:12px;color:#8e8e93;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pk-row .pk-ic{width:42px;height:42px;border-radius:14px;background:#f0f2f5;color:#5b6b7c;display:flex;align-items:center;justify-content:center;flex:none}
 /* プロフィール写真ストリップ */
-.prof-strip{display:none;gap:6px;padding:0 18px;margin-top:14px;position:relative;z-index:2}
+.prof-strip{display:none;gap:6px;padding:0 18px;margin-top:max(104px,calc(var(--sat) + 60px));position:relative;z-index:2} /* v172：ストリップがステータスバー（時刻・電波表示）と重なって見えたため、✕ボタンの行より下へずらす */
 .prof-strip.on{display:flex}
 .prof-strip button{flex:1;padding:0;border:0;background:none;cursor:pointer;border-radius:12px;overflow:hidden;aspect-ratio:1;max-width:96px}
 .prof-strip img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1428,7 +1439,7 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 <body>
 <div class="page-head">
 <div class="ph-mark"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" style="color:#c9a86a" aria-hidden="true"><path d="M12 9.2C10.6 6.4 8.2 4.4 5.9 4.8 3.9 5.1 3.2 7.2 4.2 9.2c.8 1.6 2.7 2.4 4.5 2.1-1.5.6-2.7 1.9-2.8 3.4-.1 1.7 1.4 2.9 3 2.5 1.4-.3 2.5-1.5 3.1-3v.1c.6 1.5 1.7 2.7 3.1 3 1.6.4 3.1-.8 3-2.5-.1-1.5-1.3-2.8-2.8-3.4 1.8.3 3.7-.5 4.5-2.1 1-2 .3-4.1-1.7-4.4-2.3-.4-4.7 1.6-6.1 4.4z"/><ellipse cx="12" cy="13" rx="1" ry="4.4"/><path d="M12 8.4C11.6 6.6 10.6 5.2 9.2 4.5M12 8.4c.4-1.8 1.4-3.2 2.8-3.9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></div><h1>わかっていても</h1><div class="ph-rule"></div>
-<p class="src">v171：実機で報告された2件の修正。①「タップしても進まない」対策として、再生ループを例外でも固まらない構造にし、フィードや入力欄のタップからも物語を再開できる経路と、通話の完了待ちだけが残った状態を解く救済を追加しました。②数値の差分チップは、変化した数値の真下に大きく浮かぶ形に変え、数値自体も一瞬光るようにしました（表示のみ。数値・分岐は不変）。旧 v170：各アプリとゲーム本筋のクオリティ底上げ。選択肢の結果が「解明度／心の距離」の差分チップでその場に返るようにし、選んだボタンに一拍の手応えを付けました。エンディングのカードから後日談・彼視点へ直接進める導線を追加。ニュースはコメントプールの反復を解消し、展示開幕・レビュー等の記事に専用コメントと本文の厚みを足しました。フリーチャットは汎用返信の規則的な反復を避け、留学生の日常カテゴリを追加。物語の骨格・数値・解放条件は変えていません。旧 v169：正規留学生の質感、第2弾。言葉が詰まる彼女への周囲の合わせ方――彼は言葉の代わりに手で示し、ビンナは二層感を見抜き、ソルアは「帰る場所」を突き、ドヒョクは「こっちの実家」を差し出す――を、本編・彼視点・後日談・サイドトーク・Instagram・カレンダーに足しました。物語の骨格・数値・解放条件は変えていません。旧 v168：なおの「正規留学生（4年制の学位課程）」の質感を足しました。本編・解剖メモ・カレンダー・サイドトーク・Instagram・ニュースと通知に、在留の手続き、奨学金、言葉の二層感、帰る場所の違いを織り込んでいます。パリへの進路の表記は「交換留学」から「パリ留学」に統一しました。物語の骨格・数値・解放条件は変えていません。</p>
+<p class="src">v172：リアル化の続き。画面遷移に実物のナビゲーションの向き（進む・戻る・同階層・着信）を付け、ホームのドックをレイアウト内に戻してアイコンが半分隠れる見え方を解消。カカオのプロフィール写真列がステータスバーに重なる問題と、チャットで名前よりアバターが沈んで見える問題を修正。会話は、選択肢を選んだ直後の彼の返信前に「読んで考えた」間を足し、連続送信時の入力中表示をグループ形に揃えました。台詞・物語・数値・分岐は不変。旧 v171：実機で報告された2件の修正。①「タップしても進まない」対策として、再生ループを例外でも固まらない構造にし、フィードや入力欄のタップからも物語を再開できる経路と、通話の完了待ちだけが残った状態を解く救済を追加しました。②数値の差分チップは、変化した数値の真下に大きく浮かぶ形に変え、数値自体も一瞬光るようにしました（表示のみ。数値・分岐は不変）。旧 v170：各アプリとゲーム本筋のクオリティ底上げ。選択肢の結果が「解明度／心の距離」の差分チップでその場に返るようにし、選んだボタンに一拍の手応えを付けました。エンディングのカードから後日談・彼視点へ直接進める導線を追加。ニュースはコメントプールの反復を解消し、展示開幕・レビュー等の記事に専用コメントと本文の厚みを足しました。フリーチャットは汎用返信の規則的な反復を避け、留学生の日常カテゴリを追加。物語の骨格・数値・解放条件は変えていません。旧 v169：正規留学生の質感、第2弾。言葉が詰まる彼女への周囲の合わせ方――彼は言葉の代わりに手で示し、ビンナは二層感を見抜き、ソルアは「帰る場所」を突き、ドヒョクは「こっちの実家」を差し出す――を、本編・彼視点・後日談・サイドトーク・Instagram・カレンダーに足しました。物語の骨格・数値・解放条件は変えていません。旧 v168：なおの「正規留学生（4年制の学位課程）」の質感を足しました。本編・解剖メモ・カレンダー・サイドトーク・Instagram・ニュースと通知に、在留の手続き、奨学金、言葉の二層感、帰る場所の違いを織り込んでいます。パリへの進路の表記は「交換留学」から「パリ留学」に統一しました。物語の骨格・数値・解放条件は変えていません。</p>
 </div>
 <div class="phone"><div class="screen">
 <div class="notch"></div>
@@ -2130,7 +2141,13 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let toastTimer=null;
 function toast(msg){const t=$('#toast'); t.textContent=msg; t.classList.add('on'); if(toastTimer) clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('on'),2400);} /* v47：連続表示ではタイマーを張り直し、前のタイマーで途中消えしないようにする */
-function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on')); $('#'+id).classList.add('on'); const dk=['v-kakao','v-chat','v-side','v-ig','v-igsearch','v-igact','v-igedit','v-news','v-newsread','v-cal','v-notes','v-note','v-calllog','v-pov','v-povread','v-epi','v-epiread'].includes(id); /* v84：チャットとサイドトークも明るい背景なので、実物 iOS どおりステータスバーを暗色にする */ const sb=document.querySelector('.statusbar'); if(sb) sb.classList.toggle('dark',dk); sb.classList.toggle('off',id==='v-lock'); /* v156：入口（ロック）では作り物のステータスバーを出さない（実機のバーと二重になるため） */ const hb=document.querySelector('.homebar'); if(hb) hb.classList.toggle('dk',dk); if(id!=='v-ig'){ const cs=document.querySelector('#cm-sheet'); if(cs) cs.classList.remove('on'); const ps=document.querySelector('#ppl-sheet'); if(ps) ps.classList.remove('on'); const as=document.querySelector('#act-sheet'); if(as) as.classList.remove('on'); const fs=document.querySelector('#fol-sheet'); if(fs) fs.classList.remove('on'); } }
+const VDEPTH={'v-lock':0,'v-home':1,'v-kakao':2,'v-ig':2,'v-news':2,'v-cal':2,'v-notes':2,'v-calllog':2,'v-pov':2,'v-epi':2,'v-chat':3,'v-side':3,'v-profile':3,'v-fprof':3,'v-igsearch':3,'v-igact':3,'v-igedit':3,'v-newsread':3,'v-note':3,'v-povread':3,'v-epiread':3,'v-call':4,'v-story':4}; /* v172：画面の階層（遷移アニメーションの方向判定用） */
+function showView(id){const _cur=document.querySelector('.view.on'); document.querySelectorAll('.view').forEach(v=>{v.classList.remove('on'); v.classList.remove('vin-p','vin-o','vin-f','vin-u');}); const _tgt=$('#'+id); _tgt.classList.add('on'); try{ /* v172：深さで遷移の向きを変える（見た目のみ） */
+  if(_cur&&_cur!==_tgt){ const cd=VDEPTH[_cur.id], nd=VDEPTH[id];
+   if(id==='v-call') _tgt.classList.add('vin-u');
+   else if((_cur.id==='v-lock'&&id==='v-home')||(_cur.id!=='v-lock'&&id==='v-lock')) _tgt.classList.add('vin-f');
+   else if(nd!=null&&cd!=null) _tgt.classList.add(nd>cd?'vin-p':(nd<cd?'vin-o':'vin-f'));
+  } }catch(e){} const dk=['v-kakao','v-chat','v-side','v-ig','v-igsearch','v-igact','v-igedit','v-news','v-newsread','v-cal','v-notes','v-note','v-calllog','v-pov','v-povread','v-epi','v-epiread'].includes(id); /* v84：チャットとサイドトークも明るい背景なので、実物 iOS どおりステータスバーを暗色にする */ const sb=document.querySelector('.statusbar'); if(sb) sb.classList.toggle('dark',dk); sb.classList.toggle('off',id==='v-lock'); /* v156：入口（ロック）では作り物のステータスバーを出さない（実機のバーと二重になるため） */ const hb=document.querySelector('.homebar'); if(hb) hb.classList.toggle('dk',dk); if(id!=='v-ig'){ const cs=document.querySelector('#cm-sheet'); if(cs) cs.classList.remove('on'); const ps=document.querySelector('#ppl-sheet'); if(ps) ps.classList.remove('on'); const as=document.querySelector('#act-sheet'); if(as) as.classList.remove('on'); const fs=document.querySelector('#fol-sheet'); if(fs) fs.classList.remove('on'); } }
 function markSeen(key,ids){ if(!Array.isArray(S[key])) S[key]=[]; let ch=false; (ids||[]).forEach(id=>{ if(!S[key].includes(id)){ S[key].push(id); ch=true; } }); if(ch){ save(); try{ updParams(); }catch(e){} } } /* v166：一覧を開いた分を既読にする（ホームバッジ＝未見数） */
 let __pk=null,__py=null,__pdT={};
 function paramDelta(dk,dy){ /* v171：差分は「変化した数値の真下」に、その数値と結びつけて出す。数値自体も一瞬光らせる（表示のみ。数値そのものは不変）。旧仕様（行の上端に小さく表示）は実機で判読できなかった */
@@ -2217,17 +2234,19 @@ function applyItem(it,quiet){
    表示後はプレイヤーのタップで次へ進む（設定で自動にも切替可）。
    自分の送信の未読「1」は、相手が読むまで時間差で消える。 */
 let inSeq=false, onTap=null, ffMode=false, readTimer=null;
+let choiceBeat=false; /* v172：選択肢を選んだ直後、彼の最初の返信の前にだけ「読んで、考えた」間を足すための一回きりの旗（セーブしない・表示タイミングのみ） */
 function paceMul(){ return (S.pace==='slow'?1.6:1)*(ffMode?0.1:1); }
 function ambientMul(){ const h=Math.floor(chatMin/60)%24; return (h>=23||h<5)?1.7:1; } /* 深夜は返信が遅い */
 function setHint(on){ const th=$('#tap-hint'); if(th) th.classList.toggle('on',!!on); }
 function fireTap(){ advForce=true; if(onTap){ const f=onTap; onTap=null; setHint(false); f(); } }
 function waitTap(){ return new Promise(res=>{ setHint(true); onTap=()=>{ setHint(false); res(); }; }); }
 function interruptibleSleep(ms){ return new Promise(res=>{ if(ms<=40){ res(); return; } let done=false; const tap=()=>fin(); const fin=()=>{ if(done) return; done=true; clearTimeout(t); if(onTap===tap) onTap=null; res(); }; const t=setTimeout(fin,ms); onTap=tap; }); }
-function typingRow(){ const t=el('<div class="row pop"><img class="av" src="'+cav()+'"><div><div class="nm">パク・ジェオン</div><div class="typing"><i></i><i></i><i></i></div></div></div>'); feed.appendChild(t); scrollFeed(); return t; }
+function typingRow(){ const grp=prevRowIsJ(); const t=el(grp?'<div class="row grp pop"><div><div class="typing"><i></i><i></i><i></i></div></div></div>':'<div class="row pop"><img class="av" src="'+cav()+'"><div><div class="nm">パク・ジェオン</div><div class="typing"><i></i><i></i><i></i></div></div></div>'); feed.appendChild(t); scrollFeed(); return t; } /* v172：連続送信時は実物の作法どおり入力中もグループ形（アバター・名前なし）にし、名前と顔が毎回繰り返される作り物感を消す */
 const KEYLINE=/好きだ|好きです|付き合|別れ|現れないで|さよなら|ごめん|愛して|行かないで|もう会わない|最後に/;
 function isKeyLine(it){ return !!it&&(it.kp||KEYLINE.test(it.v))&&!it.np; }
 async function paceBeforeJ(it){
  const v=it.v;
+ if(choiceBeat){ choiceBeat=false; if(!ffMode) await interruptibleSleep(Math.round((isKeyLine(it)?450:950)*paceMul())); } /* v172：選択直後は入力中を出す前に沈黙を置く（彼が読んで、言葉を選んでいる間）。タップで短縮可・早送り時は無し */
  const base=Math.min(3000,Math.max(800,380+v.length*30));
  const mul=paceMul()*ambientMul();
  if(isKeyLine(it)&&!ffMode){
@@ -2246,6 +2265,7 @@ async function paceBeforeJ(it){
  }
 }
 async function paceStep(it){
+ if(it.k==='date'||it.k==='chap') choiceBeat=false; /* v172：選択への返信が無いまま場面が切り替わったら、間は持ち越さない */
  if(it.b&&!ffMode) await interruptibleSleep(Math.round(it.b*(S.pace==='slow'?1.4:1))); /* v19：山場の直前の一拍（タップで短縮可） */
  if(it.k==='j') await paceBeforeJ(it);
  applyItem(it,false);
@@ -2393,6 +2413,7 @@ function renderChoice(it){
      curMsgKey='s'+S.idx+'a'; addMe(op.t); if(typeof sfxPlay==='function') sfxPlay('send');
      S.kai=clamp(S.kai+(op.kai||0),0,100); S.kyo=clamp(S.kyo+(op.kyo||0),5,95);
      updParams(); S.idx++; save();
+     choiceBeat=true; /* v172：選んだ内容を受けてから返す温度差を、彼の次の台詞の前の間で表す */
      playKeyPfx='s'+S.idx+'b'; playKeyN=0; try{ await playItems(op.then||[],false); }catch(e){ /* v171：分岐後シーンの例外でも本編の再開（run）までは必ず到達させる */ }
      save(); run();
    });
