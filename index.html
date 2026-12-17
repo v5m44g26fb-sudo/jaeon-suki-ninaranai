@@ -1442,12 +1442,36 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 @media (prefers-reduced-motion: reduce){
  .nc-row{animation:none !important}
 }
+/* ===== v176：リアル化・第3ラウンド（閉じる側の対称性／ブラウザ作法の残り／プルリフレッシュ／IGバッジ） ===== */
+/* iOSアラート：従来は開く時だけカードのアニメーションがあり、閉じる時は display 切替で即消えていた。visibility＋opacity＋scale の遷移に変え、開閉を対称にする */
+#ios-alert{display:flex;visibility:hidden;opacity:0;transition:opacity .16s ease,visibility 0s linear .16s}
+#ios-alert.on{visibility:visible;opacity:1;transition:opacity .18s ease,visibility 0s}
+#ios-alert .ia-card{animation:none;transform:scale(.93);opacity:0;transition:transform .19s cubic-bezier(.32,.72,.3,1),opacity .14s ease}
+#ios-alert.on .ia-card{transform:none;opacity:1}
+/* クレジット画面：即切替だった開閉をフェードに。スクロールは .on の間だけ進める（隠れている間に流れ切らないよう既定は停止） */
+#credits{display:flex;visibility:hidden;opacity:0;transition:opacity .22s ease,visibility 0s linear .22s}
+#credits.on{visibility:visible;opacity:1;transition:opacity .25s ease,visibility 0s}
+#credits .cr-scroll{animation-play-state:paused}
+#credits.on .cr-scroll{animation-play-state:running}
+/* ビューの外にあるオーバーレイ（通知シェード／バナー／クレジット／アラート）でも、実物アプリどおりテキスト選択と長押しコールアウトを抑止する */
+#nc-shade,#noise,#credits,#ios-alert{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* IGフィードのプルリフレッシュ：中身を包むラッパを指に追従させ、上部にスピナーを出す */
+.ptr-wrap{will-change:transform}
+#ptr-spin{position:absolute;left:50%;margin-left:-17px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 2px 10px rgba(0,0,0,.22),inset 0 0 0 1px rgba(0,0,0,.05);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;z-index:60}
+#ptr-spin svg{display:block}
+#ptr-spin.spin svg{animation:ptrrot .7s linear infinite}
+@keyframes ptrrot{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){
+ #ios-alert,#ios-alert .ia-card,#credits{transition:none !important}
+ #ios-alert .ia-card{transform:none;opacity:1}
+ #ptr-spin.spin svg{animation:none}
+}
 </style>
 </head>
 <body>
 <div class="page-head">
 <div class="ph-mark"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" style="color:#c9a86a" aria-hidden="true"><path d="M12 9.2C10.6 6.4 8.2 4.4 5.9 4.8 3.9 5.1 3.2 7.2 4.2 9.2c.8 1.6 2.7 2.4 4.5 2.1-1.5.6-2.7 1.9-2.8 3.4-.1 1.7 1.4 2.9 3 2.5 1.4-.3 2.5-1.5 3.1-3v.1c.6 1.5 1.7 2.7 3.1 3 1.6.4 3.1-.8 3-2.5-.1-1.5-1.3-2.8-2.8-3.4 1.8.3 3.7-.5 4.5-2.1 1-2 .3-4.1-1.7-4.4-2.3-.4-4.7 1.6-6.1 4.4z"/><ellipse cx="12" cy="13" rx="1" ry="4.4"/><path d="M12 8.4C11.6 6.6 10.6 5.2 9.2 4.5M12 8.4c.4-1.8 1.4-3.2 2.8-3.9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></div><h1>わかっていても</h1><div class="ph-rule"></div>
-<p class="src">v175：カップル写真2点（展示の帰りのカフェ／合宿の観覧車）を、実写寄りに作り直した候補へ差し替えました（本人の決定で両方適用）。差し替えは画像ファイルの中身のみで、ファイル名・参照・表示箇所は不変。台詞・物語・数値・分岐は不変。旧 v174：リアル化・第2ラウンド。作中時刻の空気感を段階化しました（夕方は暖色の薄い色味、夜は従来の色味、深夜は一段深く。境界は滑らかに繋がり、ロック画面の壁紙の明るさも連動）。入力まわりは、送信してもキーボードが閉じない実物の挙動に寄せ、送信ボタンに押下の反応を追加。写真を選ぶシートも他のシートと同じくドラッグで閉じられるようにしました。カップル写真2点（カフェ／観覧車）は実写寄りの候補を作成し、適用は本人の選択待ちです。台詞・物語・数値・分岐は不変。旧 v173：アバター4点（ジェオン／なお／ビンナ／ソルア）を、証明写真型から実写寄りのスナップ質感で作り直した候補に差し替えました（本人の決定で全点適用）。差し替えは画像ファイルの中身のみで、ファイル名・参照・表示箇所は不変。ビンナの黒髪＋赤インナー＋蝶ネックレス、ソルアのあずき色ウェーブは維持。台詞・物語・数値・分岐は不変。旧 v172：リアル化の続き。画面遷移に実物のナビゲーションの向き（進む・戻る・同階層・着信）を付け、ホームのドックをレイアウト内に戻してアイコンが半分隠れる見え方を解消。カカオのプロフィール写真列がステータスバーに重なる問題と、チャットで名前よりアバターが沈んで見える問題を修正。会話は、選択肢を選んだ直後の彼の返信前に「読んで考えた」間を足し、連続送信時の入力中表示をグループ形に揃えました。台詞・物語・数値・分岐は不変。旧 v171：実機で報告された2件の修正。①「タップしても進まない」対策として、再生ループを例外でも固まらない構造にし、フィードや入力欄のタップからも物語を再開できる経路と、通話の完了待ちだけが残った状態を解く救済を追加しました。②数値の差分チップは、変化した数値の真下に大きく浮かぶ形に変え、数値自体も一瞬光るようにしました（表示のみ。数値・分岐は不変）。旧 v170：各アプリとゲーム本筋のクオリティ底上げ。選択肢の結果が「解明度／心の距離」の差分チップでその場に返るようにし、選んだボタンに一拍の手応えを付けました。エンディングのカードから後日談・彼視点へ直接進める導線を追加。ニュースはコメントプールの反復を解消し、展示開幕・レビュー等の記事に専用コメントと本文の厚みを足しました。フリーチャットは汎用返信の規則的な反復を避け、留学生の日常カテゴリを追加。物語の骨格・数値・解放条件は変えていません。旧 v169：正規留学生の質感、第2弾。言葉が詰まる彼女への周囲の合わせ方――彼は言葉の代わりに手で示し、ビンナは二層感を見抜き、ソルアは「帰る場所」を突き、ドヒョクは「こっちの実家」を差し出す――を、本編・彼視点・後日談・サイドトーク・Instagram・カレンダーに足しました。物語の骨格・数値・解放条件は変えていません。旧 v168：なおの「正規留学生（4年制の学位課程）」の質感を足しました。本編・解剖メモ・カレンダー・サイドトーク・Instagram・ニュースと通知に、在留の手続き、奨学金、言葉の二層感、帰る場所の違いを織り込んでいます。パリへの進路の表記は「交換留学」から「パリ留学」に統一しました。物語の骨格・数値・解放条件は変えていません。</p>
+<p class="src">v176：リアル化・第3ラウンド。閉じる側の作法を揃えました（iOSアラートとクレジット画面が、開く時だけでなく閉じる時もアニメーションで消えるように。画面遷移とシートの退出は実装済みを確認）。Instagram のフィードに引っ張って更新する挙動を追加（指への追従・スピナー・はね返り。描き直しのみで中身は増えません）。フリーチャットで、別アプリを開いている間に彼の返信が届くとカカオのバナーが降りてきて、タップでトークへ戻れるようにしました。Instagram のホームアイコンにも未見の投稿数バッジを追加（フィードを開くと消えます）。ストーリーの下スワイプが指に追従するようにし、右クリックメニュー等のブラウザ作法の残りを抑止しました。台詞・物語・数値・分岐は不変。旧 v175：カップル写真2点（展示の帰りのカフェ／合宿の観覧車）を、実写寄りに作り直した候補へ差し替えました（本人の決定で両方適用）。差し替えは画像ファイルの中身のみで、ファイル名・参照・表示箇所は不変。台詞・物語・数値・分岐は不変。旧 v174：リアル化・第2ラウンド。作中時刻の空気感を段階化しました（夕方は暖色の薄い色味、夜は従来の色味、深夜は一段深く。境界は滑らかに繋がり、ロック画面の壁紙の明るさも連動）。入力まわりは、送信してもキーボードが閉じない実物の挙動に寄せ、送信ボタンに押下の反応を追加。写真を選ぶシートも他のシートと同じくドラッグで閉じられるようにしました。カップル写真2点（カフェ／観覧車）は実写寄りの候補を作成し、適用は本人の選択待ちです。台詞・物語・数値・分岐は不変。旧 v173：アバター4点（ジェオン／なお／ビンナ／ソルア）を、証明写真型から実写寄りのスナップ質感で作り直した候補に差し替えました（本人の決定で全点適用）。差し替えは画像ファイルの中身のみで、ファイル名・参照・表示箇所は不変。ビンナの黒髪＋赤インナー＋蝶ネックレス、ソルアのあずき色ウェーブは維持。台詞・物語・数値・分岐は不変。旧 v172：リアル化の続き。画面遷移に実物のナビゲーションの向き（進む・戻る・同階層・着信）を付け、ホームのドックをレイアウト内に戻してアイコンが半分隠れる見え方を解消。カカオのプロフィール写真列がステータスバーに重なる問題と、チャットで名前よりアバターが沈んで見える問題を修正。会話は、選択肢を選んだ直後の彼の返信前に「読んで考えた」間を足し、連続送信時の入力中表示をグループ形に揃えました。台詞・物語・数値・分岐は不変。旧 v171：実機で報告された2件の修正。①「タップしても進まない」対策として、再生ループを例外でも固まらない構造にし、フィードや入力欄のタップからも物語を再開できる経路と、通話の完了待ちだけが残った状態を解く救済を追加しました。②数値の差分チップは、変化した数値の真下に大きく浮かぶ形に変え、数値自体も一瞬光るようにしました（表示のみ。数値・分岐は不変）。旧 v170：各アプリとゲーム本筋のクオリティ底上げ。選択肢の結果が「解明度／心の距離」の差分チップでその場に返るようにし、選んだボタンに一拍の手応えを付けました。エンディングのカードから後日談・彼視点へ直接進める導線を追加。ニュースはコメントプールの反復を解消し、展示開幕・レビュー等の記事に専用コメントと本文の厚みを足しました。フリーチャットは汎用返信の規則的な反復を避け、留学生の日常カテゴリを追加。物語の骨格・数値・解放条件は変えていません。旧 v169：正規留学生の質感、第2弾。言葉が詰まる彼女への周囲の合わせ方――彼は言葉の代わりに手で示し、ビンナは二層感を見抜き、ソルアは「帰る場所」を突き、ドヒョクは「こっちの実家」を差し出す――を、本編・彼視点・後日談・サイドトーク・Instagram・カレンダーに足しました。物語の骨格・数値・解放条件は変えていません。旧 v168：なおの「正規留学生（4年制の学位課程）」の質感を足しました。本編・解剖メモ・カレンダー・サイドトーク・Instagram・ニュースと通知に、在留の手続き、奨学金、言葉の二層感、帰る場所の違いを織り込んでいます。パリへの進路の表記は「交換留学」から「パリ留学」に統一しました。物語の骨格・数値・解放条件は変えていません。</p>
 </div>
 <div class="phone"><div class="screen">
 <div class="notch"></div>
@@ -1483,7 +1507,7 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 <button class="wid-news" id="wid-news" data-open="news"><span class="wn-tag">뉴스</span><span class="wn-title" id="wn-title">젊은 조각가들의 개인전, 봄 전시 시즌 개막</span><span class="wn-press" id="wn-press">아트인사이트</span></button>
 <div class="apps">
 <button class="app" data-open="kakao"><span class="ic ic-kakao"><svg width="37" height="37" viewBox="0 0 24 24"><path d="M12 3.2C6.4 3.2 1.9 6.8 1.9 11.2c0 2.8 1.8 5.2 4.5 6.6-.2 1.1-.8 2.6-1.7 3.8 0 0 3.1-.9 5-2.3.7.1 1.5.2 2.3.2 5.6 0 10.1-3.6 10.1-8S17.6 3.2 12 3.2z" fill="#3a1d1d"/><text x="12" y="13.4" text-anchor="middle" font-size="4.9" font-weight="800" letter-spacing=".2" fill="#fee500">TALK</text></svg></span>카카오톡<span class="bdg" id="bdg-kakao" style="display:none"></span></button>
-<button class="app" data-open="ig"><span class="ic ic-ig"><svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.35" fill="#fff" stroke="none"/></svg></span>Instagram</button>
+<button class="app" data-open="ig"><span class="ic ic-ig"><svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.35" fill="#fff" stroke="none"/></svg></span>Instagram<span class="bdg" id="bdg-ig" style="display:none">0</span></button>
 <button class="app" data-open="cal"><span class="ic ic-cal"><span class="cwd" id="app-cal-wd">금요일</span><span class="cd2" id="app-cal-d">12</span></span>캘린더</button>
 <button class="app" data-open="notes"><span class="ic ic-note"><span class="nb"></span><span class="nl"></span><span class="nl" style="width:52%"></span></span>解剖メモ<span class="bdg" id="bdg-note" style="display:none">0</span></button>
 <button class="app" data-open="pov"><span class="ic ic-pov"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M12 9.2C10.6 6.4 8.2 4.4 5.9 4.8 3.9 5.1 3.2 7.2 4.2 9.2c.8 1.6 2.7 2.4 4.5 2.1-1.5.6-2.7 1.9-2.8 3.4-.1 1.7 1.4 2.9 3 2.5 1.4-.3 2.5-1.5 3.1-3v.1c.6 1.5 1.7 2.7 3.1 3 1.6.4 3.1-.8 3-2.5-.1-1.5-1.3-2.8-2.8-3.4 1.8.3 3.7-.5 4.5-2.1 1-2 .3-4.1-1.7-4.4-2.3-.4-4.7 1.6-6.1 4.4z"/><ellipse cx="12" cy="13" rx="1" ry="4.4"/><path d="M12 8.4C11.6 6.6 10.6 5.2 9.2 4.5M12 8.4c.4-1.8 1.4-3.2 2.8-3.9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></span>彼視点<span class="bdg" id="bdg-pov" style="display:none">0</span></button>
@@ -1497,7 +1521,7 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 <div class="dock">
 <button class="app" data-open="calllog"><span class="ic ic-tel"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M6.9 3.2h2.9l1.4 4.3-2 1.9a12.6 12.6 0 0 0 5.4 5.4l1.9-2 4.3 1.4v2.9a2.5 2.5 0 0 1-2.6 2.5C10.4 19.1 4.9 13.6 4.4 5.8a2.5 2.5 0 0 1 2.5-2.6z" fill="#fff"/></svg></span></button>
 <button class="app" data-open="kakao"><span class="ic ic-kakao"><svg width="38" height="38" viewBox="0 0 24 24"><path d="M12 3.2C6.4 3.2 1.9 6.8 1.9 11.2c0 2.8 1.8 5.2 4.5 6.6-.2 1.1-.8 2.6-1.7 3.8 0 0 3.1-.9 5-2.3.7.1 1.5.2 2.3.2 5.6 0 10.1-3.6 10.1-8S17.6 3.2 12 3.2z" fill="#3a1d1d"/><text x="12" y="13.4" text-anchor="middle" font-size="4.9" font-weight="800" letter-spacing=".2" fill="#fee500">TALK</text></svg></span><span class="bdg" id="bdg-kakao-d" style="display:none"></span></button>
-<button class="app" data-open="ig"><span class="ic ic-ig"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.35" fill="#fff" stroke="none"/></svg></span></button>
+<button class="app" data-open="ig"><span class="ic ic-ig"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.35" fill="#fff" stroke="none"/></svg></span><span class="bdg" id="bdg-ig-d" style="display:none">0</span></button>
 <button class="app" data-open="notes"><span class="ic ic-note"><span class="nb"></span><span class="nl"></span><span class="nl" style="width:52%"></span></span><span class="bdg" id="bdg-note-d" style="display:none">0</span></button>
 </div>
 </div>
@@ -2095,7 +2119,7 @@ const STORY=[
 /* ================= ENGINE ================= */
 const $=s=>document.querySelector(s);
 const LSKEY='jaeon-suki-ninaranai-v1';
-let S={idx:0,kai:0,kyo:62,chap:0,calU:0,memos:[],seenMemo:[],igs:[],picks:{},done:false,callSeen:false,ver:0,ends:[],endId:null,call1:false,call2:false,pov:[],free:[],freeN:0,freeClosed:false,sndOn:true,sndVol:70,igLikes:[],igSaves:[],reactions:{},igMyCmts:{},igCmLikes:[],storySeen:[],igFolJ:true,igFolB:true,igFolS:true,storyLikes:[],igRecent:[],chatBg:'def',nwLikes:[],kkPin:[],kkMute:[],seenMemo:[],seenPov:[],seenEpi:[]} /* v166：seenMemo／seenPov／seenEpi はホームバッジの既読管理（未見数表示用）。既定値リテラル＋Object.assign マージで旧セーブ互換 */ /* v74：reactions はメッセージ反応（キー→絵文字）。既定値をリテラルに持つため旧セーブは Object.assign でそのまま移行 */; /* v67：igLikes／igSaves はIGのいいね・保存（投稿IDの配列）。既定値（空配列）をこのリテラルに持つため、旧セーブは Object.assign のマージでそのまま読み込める */
+let S={idx:0,kai:0,kyo:62,chap:0,calU:0,memos:[],seenMemo:[],igs:[],picks:{},done:false,callSeen:false,ver:0,ends:[],endId:null,call1:false,call2:false,pov:[],free:[],freeN:0,freeClosed:false,sndOn:true,sndVol:70,igLikes:[],igSaves:[],reactions:{},igMyCmts:{},igCmLikes:[],storySeen:[],igFolJ:true,igFolB:true,igFolS:true,storyLikes:[],igRecent:[],chatBg:'def',nwLikes:[],kkPin:[],kkMute:[],seenMemo:[],seenPov:[],seenEpi:[],seenIgs:null} /* v166：seenMemo／seenPov／seenEpi はホームバッジの既読管理（未見数表示用）。既定値リテラル＋Object.assign マージで旧セーブ互換 */ /* v176：seenIgs は IG の未見投稿管理。null＝未初期化（旧セーブ）として、初回起動時に「その時点で見えている投稿」を既読として取り込む */ /* v74：reactions はメッセージ反応（キー→絵文字）。既定値をリテラルに持つため旧セーブは Object.assign でそのまま移行 */; /* v67：igLikes／igSaves はIGのいいね・保存（投稿IDの配列）。既定値（空配列）をこのリテラルに持つため、旧セーブは Object.assign のマージでそのまま読み込める */
 /* v31：壊れたセーブ（JSON破損・非オブジェクト）は LSKEY+'.bak' へ退避し、初期状態で起動する */
 try{const raw=localStorage.getItem(LSKEY); if(raw){ try{const p=JSON.parse(raw); if(p&&typeof p==='object'&&!Array.isArray(p)) S=Object.assign(S,p); else try{localStorage.setItem(LSKEY+'.bak',raw);}catch(e){} }catch(pe){ try{localStorage.setItem(LSKEY+'.bak',raw);}catch(e){} } }}catch(e){}
 /* v1セーブ移行：第1部完(done)は「完結」ではなく第2部開始地点として扱う */
@@ -2188,6 +2212,7 @@ function updParams(){
  const nb=$('#bdg-note'); const nbd=$('#bdg-note-d'); const nUn=S.memos.filter(id=>!(Array.isArray(S.seenMemo)&&S.seenMemo.includes(id))).length; [nb,nbd].forEach(b=>{ if(!b) return; if(nUn){b.style.display='flex'; b.textContent=nUn;} else b.style.display='none'; }); /* v69：ドック側にも同じバッジを出す */ /* v166：総数ではなく未見数（実物の未読バッジの意味。一覧を開くと markSeen で消える） */
  const pb=$('#bdg-pov'); if(pb){ const pc=POVS.filter(p=>p.unlock()&&!(Array.isArray(S.seenPov)&&S.seenPov.includes(p.id))).length; if(pc){pb.style.display='flex'; pb.textContent=pc;} else pb.style.display='none'; }
  const eb=$('#bdg-epi'); if(eb){ try{ const ec=EPIS.filter(x=>x.unlock()&&!(Array.isArray(S.seenEpi)&&S.seenEpi.includes(x.id))).length; if(ec){eb.style.display='flex'; eb.textContent=ec;} else eb.style.display='none'; }catch(e){} } /* v69：後日談の解放数バッジ（導出のみ）。EPIS は第3ブロックで定義されるため初回呼び出しでは try/catch で飛ばし、第3ブロック末尾の再呼び出しで確定させる */ /* v166：彼視点／後日談も未見数に統一 */
+ const ib=$('#bdg-ig'); const ibd=$('#bdg-ig-d'); if(ib||ibd){ try{ if(Array.isArray(S.seenIgs)&&typeof igPostVis==='function'){ const un=IG_J.concat(IG_N,IG_B,IG_S).filter(p=>igPostVis(p)&&!S.seenIgs.includes(p.id)).length; [ib,ibd].forEach(b=>{ if(!b) return; if(un){ b.style.display='flex'; b.textContent=un; } else b.style.display='none'; }); } }catch(e){} } /* v176：Instagram アイコンにも未見投稿数バッジ（他のアプリと意味を統一。フィードを開くと markSeen で消える） */
  syncMusic();
  if(typeof updClock==='function') updClock();
  if(typeof updProfile==='function') updProfile();
@@ -2737,7 +2762,8 @@ function renderIGFeed(){
  let h=igStoriesRowHTML();
  const posts=IG_J.map(p=>({p:p,o:'j'})).concat(IG_N.map(p=>({p:p,o:'n'})),IG_B.map(p=>({p:p,o:'b'})),IG_S.map(p=>({p:p,o:'s'}))).filter(x=>igPostVis(x.p)).sort((a,b)=>igAgeMin(a.p)-igAgeMin(b.p));
  h+='<div class="ig-feed">'+posts.map(x=>igPostHTML(x.p,x.o)).join('')+'</div>';
- body.innerHTML=h; if(window.__casc)__casc(body,'igfeed',body.querySelectorAll('.ig-post')); igFeedHold=true; body.scrollTop=igFeedY; requestAnimationFrame(()=>{ body.scrollTop=igFeedY; igFeedHold=false; }); /* v88：スクロール位置を復元 */
+ body.innerHTML='<div class="ptr-wrap">'+h+'</div>'; if(window.__casc)__casc(body,'igfeed',body.querySelectorAll('.ig-post')); igFeedHold=true; body.scrollTop=igFeedY; requestAnimationFrame(()=>{ body.scrollTop=igFeedY; igFeedHold=false; }); /* v88：スクロール位置を復元 */ /* v176：フィードの中身を .ptr-wrap で包む（プルリフレッシュの追従対象） */
+ try{ if(typeof markSeen==='function') markSeen('seenIgs',posts.map(x=>x.p.id)); }catch(e){} /* v176：フィードを開いた＝表示中の投稿は既読（ホームの IG バッジが消える） */
  wireStoriesRow(body);
  body.querySelectorAll('.ig-feed .ig-post').forEach(dp=>{ const pool=igPool(dp.dataset.owner); const p=pool.find(x=>x.id===dp.dataset.pid); if(p) igWireCard(dp,p,dp.dataset.owner,true); });
 }
@@ -3440,7 +3466,7 @@ function noiseEntries(cal){ const n=NOISE[cal]; if(!n) return []; return Array.i
 let noiseQ=[], noiseBusy=false;
 function pumpNoise(){
  if(noiseBusy) return; const n=noiseQ.shift(); if(!n) return; noiseBusy=true;
- window.noiseGo=({chat:'kakao',book:'cal',cap:'cal',rain:'news',cloud:'news',ig:'ig',memo:'notes'})[n[0]]||null; /* v126：天気アイコン cloud もニュースへ */ /* v90：バナーの遷移先 */ /* v166：解放バナー（ig／memo）の遷移先を追加 */
+ window.noiseGo=(n[3]||({chat:'kakao',book:'cal',cap:'cal',rain:'news',cloud:'news',ig:'ig',memo:'notes'})[n[0]]||null); /* v126：天気アイコン cloud もニュースへ */ /* v90：バナーの遷移先 */ /* v166：解放バナー（ig／memo）の遷移先を追加 */ /* v176：エントリの4要素目で遷移先を明示できるように（フリーチャットの着信バナーはトーク本体へ 'chat'） */
  const b=$('#noise'); if(!b){ noiseBusy=false; return; }
  b.dataset.t=n[0]; /* v163：バナーの見出しを アプリ名／タイトル／本文 に分ける（文面そのものは不変。区切りは既存の表記「アプリ ― 相手 ・ 時刻」から導出） */
  const _p=String(n[1]).split('―'); const _app=(_p[0]||'').trim(); let _rest=(_p.slice(1).join('―')||'').trim(); let _when='';
@@ -3484,7 +3510,7 @@ function renderNP(){ const L=$('#np-list'); if(!L) return; L.innerHTML=''; Objec
 function openNP(){ renderNP(); $('#np-sheet').classList.add('on'); if(npTimer) clearInterval(npTimer); npTimer=setInterval(updNPProg,400); }
 (function(){ const mn=$('#mus-now'); if(mn){ mn.style.cursor='pointer'; mn.addEventListener('click',openNP); } })();
 /* ================= v160 : スタッフロール（入口はフィンカードのみ。v161：演出設定カード撤去に伴い設定側の入口とセーブデータ表示は廃止） ================= */
-function openCredits(){ const c=$('#cr-scroll'); if(!c) return; c.innerHTML='<div class="fc-t">わかっていても</div><div class="fc-l">パク・ジェオンと、なおの物語</div><div class="cr-sec">CREDIT</div>'+musicCreditHTML()+'<div class="fc-l" style="margin-top:26px">遊んでくれて、ありがとう</div>'; const ov=$('#credits'); ov.classList.remove('on'); void ov.offsetWidth; ov.classList.add('on'); }
+function openCredits(){ const c=$('#cr-scroll'); if(!c) return; c.innerHTML='<div class="fc-t">わかっていても</div><div class="fc-l">パク・ジェオンと、なおの物語</div><div class="cr-sec">CREDIT</div>'+musicCreditHTML()+'<div class="fc-l" style="margin-top:26px">遊んでくれて、ありがとう</div>'; const ov=$('#credits'); ov.classList.remove('on'); void ov.offsetWidth; ov.classList.add('on'); c.style.animation='none'; void c.offsetWidth; c.style.animation=''; } /* v176：visibility 方式に変えたため、スクロールアニメーションは明示的に先頭から再生し直す */
 function closeCredits(){ const ov=$('#credits'); if(ov) ov.classList.remove('on'); }
 (function(){ const cx=$('#cr-x'); if(cx) cx.addEventListener('click',closeCredits); })();
 
@@ -3991,9 +4017,18 @@ function storyResume(){ const st=storyState; if(!st.paused) return; st.paused=fa
  const v=$('#v-story'); if(!v) return;
  let holdT=null, sy=0, suppress=false;
  v.addEventListener('pointerdown',e=>{ sy=e.clientY; if(holdT) clearTimeout(holdT); holdT=setTimeout(()=>{ storyPause(); suppress=true; },320); });
- const release=()=>{ if(holdT){ clearTimeout(holdT); holdT=null; } if(storyState.paused) storyResume(); };
+ const release=()=>{ if(holdT){ clearTimeout(holdT); holdT=null; } if(dragOn) return; /* v176：下スワイプの終了処理は touchend 側が行う */ if(storyState.paused) storyResume(); };
  v.addEventListener('pointerup',release); v.addEventListener('pointercancel',release);
- v.addEventListener('touchmove',e=>{ if(e.touches&&e.touches.length){ const dy=e.touches[0].clientY-sy; if(dy>72){ if(holdT){ clearTimeout(holdT); holdT=null; } storyResume(); closeStory(); } } },{passive:true});
+ /* v176：下スワイプを指に追従させる（従来は 72px を超えた瞬間に突然閉じていた）。引き下げ中は一時停止し、離した位置で「閉じる／戻る」を決める */
+ let dragOn=false, dragDy=0;
+ v.addEventListener('touchmove',e=>{ if(!e.touches||!e.touches.length) return; if(e.target&&e.target.closest&&e.target.closest('.story-foot')) return; const dy=e.touches[0].clientY-sy;
+  if(dy>6){ if(!dragOn){ dragOn=true; suppress=true; if(holdT){ clearTimeout(holdT); holdT=null; } storyPause(); } dragDy=dy; const d=Math.min(dy,190); v.style.transform='translateY('+(d*0.92)+'px)'; v.style.opacity=String(1-Math.min(.32,d/560)); }
+  else if(dragOn&&dy<=6){ dragDy=dy; v.style.transform=''; v.style.opacity=''; }
+ },{passive:true});
+ v.addEventListener('touchend',()=>{ if(!dragOn) return; dragOn=false; const dy=dragDy; dragDy=0;
+  if(dy>72){ v.style.transition='transform .19s ease-in,opacity .19s ease-in'; v.style.transform='translateY(96px)'; v.style.opacity='0'; setTimeout(()=>{ v.style.transition=''; v.style.transform=''; v.style.opacity=''; closeStory(); },185); }
+  else{ v.style.transition='transform .24s cubic-bezier(.32,.72,0,1),opacity .24s ease'; v.style.transform=''; v.style.opacity=''; setTimeout(()=>{ v.style.transition=''; if(storyState.paused) storyResume(); },245); }
+ });
  v.addEventListener('click',e=>{ if(suppress){ suppress=false; e.stopPropagation(); e.preventDefault(); } },true);
 })();
 
@@ -4811,6 +4846,61 @@ function closeMediaView(){ const v=$('#media-view'); if(v) v.classList.remove('o
  const bc=$('#mv-big-close'); if(bc) bc.addEventListener('click',()=>{ const bg=$('#mv-big'); if(bg) bg.classList.remove('on'); });
  const sv=showView;
  showView=function(id){ if(id!=='v-chat') closeMediaView(); sv(id); };
+})();
+</script>
+<script>
+/* ================= v176 : REALISM ROUND 3 =================
+   ① IG 未見バッジの初期化（旧セーブ移行） ② フリーチャットの着信を別アプリ滞在中はバナーで知らせる
+   ③ ブラウザ作法の残り（右クリックメニュー） ④ IG フィードのプルリフレッシュ
+   本編の台詞・数値・解放条件・LSKEY は不変。seenIgs は既定値 null＋初回移行で旧セーブ互換 */
+/* ① 旧セーブでは seenIgs が null（未初期化）。その時点で見えている投稿を既読として取り込み、以後は新規解放分だけがバッジに出る */
+try{ if(!Array.isArray(S.seenIgs)&&typeof igPostVis==='function'){ S.seenIgs=IG_J.concat(IG_N,IG_B,IG_S).filter(p=>igPostVis(p)).map(p=>p.id); save(); if(typeof updParams==='function') updParams(); } }catch(e){}
+/* ② フリーチャット：彼の返信が届いた時にトーク画面を開いていないと、実物ならプッシュバナーが来る。
+      freeAddJ を包み、復元再生中（freeRestoring）とトーク表示中は従来どおり無音、離席中だけ NOISE バナーへ流す（本文は実物の台詞そのもの） */
+(function(){ if(typeof freeAddJ!=='function') return; const _fj=freeAddJ; let lastBn=0;
+ freeAddJ=function(t){ _fj(t);
+  try{ if(freeRestoring||!S.done) return; if(typeof curViewId==='function'&&curViewId()==='v-chat') return;
+   const now=Date.now(); if(now-lastBn<5000) return; lastBn=now; /* 連続送信は最初の1通だけバナーにする */
+   const pv=String(t||''); noiseQ.push(['chat','카카오톡 ― パク・ジェオン ・ 지금',pv.length>42?pv.slice(0,42)+'…':pv,'chat']); if(typeof pumpNoise==='function') pumpNoise();
+  }catch(e){}
+ };
+})();
+/* ③ 右クリック／長押しメニュー：入力欄以外では実物アプリ同様に出さない（バブル内は従来から抑止済み、その他へ拡張） */
+document.addEventListener('contextmenu',e=>{ const t=e.target; if(t&&t.closest&&t.closest('input,textarea')) return; e.preventDefault(); });
+/* ④ プルリフレッシュ（IG フィード）：先頭で下に引くと中身が指に追従し、離すとスピナーが回ってフィードを描き直す。中身は増えない（実物でも新着が無い時は同じ） */
+(function(){
+ const body=$('#ig-body'); const vig=$('#v-ig'); if(!body||!vig) return;
+ const spin=document.createElement('div'); spin.id='ptr-spin'; spin.setAttribute('aria-hidden','true');
+ spin.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3v4h-4"/></svg>';
+ vig.appendChild(spin);
+ let mode=null, active=false, refreshing=false, startY=0, startX=0, pull=0, suppressClick=false;
+ const wrap=()=>body.querySelector('.ptr-wrap');
+ const sheetOpen=()=>!!document.querySelector('#cm-sheet.on,#act-sheet.on,#fol-sheet.on,#shr-sheet.on,#bg-sheet.on');
+ const eligible=()=>igTab==='feed'&&!!wrap()&&body.scrollTop<=0&&!refreshing&&!sheetOpen();
+ function posSpin(){ try{ const sr=document.querySelector('.screen').getBoundingClientRect(); const br=body.getBoundingClientRect(); spin.style.top=(br.top-sr.top+8)+'px'; }catch(e){} }
+ function setPull(p){ pull=p; const w=wrap(); if(!w) return; w.style.transition='none'; w.style.transform=p>0?('translateY('+p+'px)'):''; spin.style.opacity=String(Math.min(1,p/50)); const svg=spin.querySelector('svg'); if(svg&&!refreshing) svg.style.transform='rotate('+(p*2.4)+'deg)'; }
+ function endPull(){ if(!active) return; active=false; if(pull>=10) suppressClick=true;
+  const w=wrap();
+  if(pull>=54&&w){ refreshing=true; spin.classList.add('spin'); spin.style.opacity='1'; w.style.transition='transform .25s cubic-bezier(.32,.72,0,1)'; w.style.transform='translateY(48px)';
+   setTimeout(()=>{ try{ renderIGFeed(); }catch(e){}
+    const nw=wrap(); if(nw){ nw.style.transition='none'; nw.style.transform='translateY(48px)'; void nw.offsetWidth; nw.style.transition='transform .3s cubic-bezier(.32,.72,0,1)'; nw.style.transform=''; }
+    setTimeout(()=>{ refreshing=false; spin.classList.remove('spin'); spin.style.opacity='0'; pull=0; },330);
+   },640);
+  } else { if(w){ w.style.transition='transform .28s cubic-bezier(.32,.72,0,1)'; w.style.transform=''; } spin.style.opacity='0'; pull=0; }
+ }
+ function cancelPull(){ if(!active) return; active=false; const w=wrap(); if(w){ w.style.transition='transform .28s cubic-bezier(.32,.72,0,1)'; w.style.transform=''; } spin.style.opacity='0'; pull=0; }
+ body.addEventListener('click',e=>{ if(suppressClick){ suppressClick=false; e.stopPropagation(); e.preventDefault(); } },true);
+ body.addEventListener('touchstart',e=>{ if(!eligible()) return; const t=e.touches[0]; startY=t.clientY; startX=t.clientX; active=true; mode='touch'; posSpin(); },{passive:true});
+ body.addEventListener('touchmove',e=>{ if(!active||mode!=='touch') return; const t=e.touches[0]; const dy=t.clientY-startY, dx=Math.abs(t.clientX-startX);
+  if(body.scrollTop>0){ cancelPull(); return; }
+  if(dy>4&&dy>dx){ e.preventDefault(); setPull(Math.min(76,dy*0.42)); } else if(dy<=0&&pull>0){ setPull(0); }
+ },{passive:false});
+ body.addEventListener('touchend',()=>{ if(mode==='touch') endPull(); });
+ body.addEventListener('touchcancel',()=>{ if(mode==='touch') cancelPull(); });
+ body.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse'||e.button!==0) return; if(!eligible()) return; startY=e.clientY; startX=e.clientX; active=true; mode='mouse'; posSpin(); });
+ body.addEventListener('pointermove',e=>{ if(!active||mode!=='mouse') return; const dy=e.clientY-startY, dx=Math.abs(e.clientX-startX); if(dy>4&&dy>dx) setPull(Math.min(76,dy*0.42)); else if(dy<=0&&pull>0) setPull(0); });
+ body.addEventListener('pointerup',()=>{ if(mode==='mouse') endPull(); });
+ body.addEventListener('pointercancel',()=>{ if(mode==='mouse') cancelPull(); });
 })();
 </script>
 </body>
