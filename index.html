@@ -497,6 +497,10 @@ button.cal-d{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .story-zone.l{left:0}.story-zone.r{right:0}
 .story .ring.seen{background:#c7c7cc}
 .story .ring.none{background:transparent}
+.ig-post .ph .phring.seen{background:#c7c7cc} /* v177：投稿ヘッダーのリングもストーリーの既読状態に連動（実物IGの作法。従来は常時グラデーションだった） */
+.ig-post .ph .phring.none{background:transparent}
+.ig-prof .pring.seen{background:#c7c7cc} /* v177：プロフィールヘッダーのリングも同様に連動 */
+.ig-prof .pring.none{background:transparent}
 .mus-credit{margin:12px 14px;border:1px solid var(--line);border-radius:16px;padding:13px 15px;background:#fff;font-size:12px;line-height:1.8;color:#444}
 .mus-credit b{font-size:12.5px;color:#111}
 
@@ -1471,7 +1475,7 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 <body>
 <div class="page-head">
 <div class="ph-mark"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" style="color:#c9a86a" aria-hidden="true"><path d="M12 9.2C10.6 6.4 8.2 4.4 5.9 4.8 3.9 5.1 3.2 7.2 4.2 9.2c.8 1.6 2.7 2.4 4.5 2.1-1.5.6-2.7 1.9-2.8 3.4-.1 1.7 1.4 2.9 3 2.5 1.4-.3 2.5-1.5 3.1-3v.1c.6 1.5 1.7 2.7 3.1 3 1.6.4 3.1-.8 3-2.5-.1-1.5-1.3-2.8-2.8-3.4 1.8.3 3.7-.5 4.5-2.1 1-2 .3-4.1-1.7-4.4-2.3-.4-4.7 1.6-6.1 4.4z"/><ellipse cx="12" cy="13" rx="1" ry="4.4"/><path d="M12 8.4C11.6 6.6 10.6 5.2 9.2 4.5M12 8.4c.4-1.8 1.4-3.2 2.8-3.9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></div><h1>わかっていても</h1><div class="ph-rule"></div>
-<p class="src">v176：リアル化・第3ラウンド。閉じる側の作法を揃えました（iOSアラートとクレジット画面が、開く時だけでなく閉じる時もアニメーションで消えるように。画面遷移とシートの退出は実装済みを確認）。Instagram のフィードに引っ張って更新する挙動を追加（指への追従・スピナー・はね返り。描き直しのみで中身は増えません）。フリーチャットで、別アプリを開いている間に彼の返信が届くとカカオのバナーが降りてきて、タップでトークへ戻れるようにしました。Instagram のホームアイコンにも未見の投稿数バッジを追加（フィードを開くと消えます）。ストーリーの下スワイプが指に追従するようにし、右クリックメニュー等のブラウザ作法の残りを抑止しました。台詞・物語・数値・分岐は不変。旧 v175：カップル写真2点（展示の帰りのカフェ／合宿の観覧車）を、実写寄りに作り直した候補へ差し替えました（本人の決定で両方適用）。差し替えは画像ファイルの中身のみで、ファイル名・参照・表示箇所は不変。台詞・物語・数値・分岐は不変。旧 v174：リアル化・第2ラウンド。作中時刻の空気感を段階化しました（夕方は暖色の薄い色味、夜は従来の色味、深夜は一段深く。境界は滑らかに繋がり、ロック画面の壁紙の明るさも連動）。入力まわりは、送信してもキーボードが閉じない実物の挙動に寄せ、送信ボタンに押下の反応を追加。写真を選ぶシートも他のシートと同じくドラッグで閉じられるようにしました。カップル写真2点（カフェ／観覧車）は実写寄りの候補を作成し、適用は本人の選択待ちです。台詞・物語・数値・分岐は不変。旧 v173：アバター4点（ジェオン／なお／ビンナ／ソルア）を、証明写真型から実写寄りのスナップ質感で作り直した候補に差し替えました（本人の決定で全点適用）。差し替えは画像ファイルの中身のみで、ファイル名・参照・表示箇所は不変。ビンナの黒髪＋赤インナー＋蝶ネックレス、ソルアのあずき色ウェーブは維持。台詞・物語・数値・分岐は不変。旧 v172：リアル化の続き。画面遷移に実物のナビゲーションの向き（進む・戻る・同階層・着信）を付け、ホームのドックをレイアウト内に戻してアイコンが半分隠れる見え方を解消。カカオのプロフィール写真列がステータスバーに重なる問題と、チャットで名前よりアバターが沈んで見える問題を修正。会話は、選択肢を選んだ直後の彼の返信前に「読んで考えた」間を足し、連続送信時の入力中表示をグループ形に揃えました。台詞・物語・数値・分岐は不変。旧 v171：実機で報告された2件の修正。①「タップしても進まない」対策として、再生ループを例外でも固まらない構造にし、フィードや入力欄のタップからも物語を再開できる経路と、通話の完了待ちだけが残った状態を解く救済を追加しました。②数値の差分チップは、変化した数値の真下に大きく浮かぶ形に変え、数値自体も一瞬光るようにしました（表示のみ。数値・分岐は不変）。旧 v170：各アプリとゲーム本筋のクオリティ底上げ。選択肢の結果が「解明度／心の距離」の差分チップでその場に返るようにし、選んだボタンに一拍の手応えを付けました。エンディングのカードから後日談・彼視点へ直接進める導線を追加。ニュースはコメントプールの反復を解消し、展示開幕・レビュー等の記事に専用コメントと本文の厚みを足しました。フリーチャットは汎用返信の規則的な反復を避け、留学生の日常カテゴリを追加。物語の骨格・数値・解放条件は変えていません。旧 v169：正規留学生の質感、第2弾。言葉が詰まる彼女への周囲の合わせ方――彼は言葉の代わりに手で示し、ビンナは二層感を見抜き、ソルアは「帰る場所」を突き、ドヒョクは「こっちの実家」を差し出す――を、本編・彼視点・後日談・サイドトーク・Instagram・カレンダーに足しました。物語の骨格・数値・解放条件は変えていません。旧 v168：なおの「正規留学生（4年制の学位課程）」の質感を足しました。本編・解剖メモ・カレンダー・サイドトーク・Instagram・ニュースと通知に、在留の手続き、奨学金、言葉の二層感、帰る場所の違いを織り込んでいます。パリへの進路の表記は「交換留学」から「パリ留学」に統一しました。物語の骨格・数値・解放条件は変えていません。</p>
+<p class="src">v177：リアル化・第4ラウンド。左端からのスワイプで前の画面へ戻れるようにしました（戻るボタンのある画面のみ。指に追従し、離した位置で戻る／戻らないが決まります）。Instagram の投稿ヘッダーとプロフィールのリングが、ストーリーの既読状態に連動するようにしました（見終わると灰色に、ストーリーが無い人はリングなし。従来は常時グラデーションでした）。ホームのカレンダーウィジェットは、章タイトルではなく作中当日の予定を表示するようにしました。ダブルタップいいね・メッセージの入り方・効果音の鳴る場面は実走で確認し、実物の水準だったため変更していません。台詞・物語・数値・分岐は不変。旧 v176：リアル化・第3ラウンド。閉じる側の作法を揃えました（iOSアラートとクレジット画面が、開く時だけでなく閉じる時もアニメーションで消えるように。画面遷移とシートの退出は実装済みを確認）。Instagram のフィードに引っ張って更新する挙動を追加（指への追従・スピナー・はね返り。描き直しのみで中身は増えません）。フリーチャットで、別アプリを開いている間に彼の返信が届くとカカオのバナーが降りてきて、タップでトークへ戻れるようにしました。Instagram のホームアイコンにも未見の投稿数バッジを追加（フィードを開くと消えます）。ストーリーの下スワイプが指に追従するようにし、右クリックメニュー等のブラウザ作法の残りを抑止しました。台詞・物語・数値・分岐は不変。旧 v175：カップル写真2点（展示の帰りのカフェ／合宿の観覧車）を、実写寄りに作り直した候補へ差し替えました（本人の決定で両方適用）。差し替えは画像ファイルの中身のみで、ファイル名・参照・表示箇所は不変。台詞・物語・数値・分岐は不変。旧 v174：リアル化・第2ラウンド。作中時刻の空気感を段階化しました（夕方は暖色の薄い色味、夜は従来の色味、深夜は一段深く。境界は滑らかに繋がり、ロック画面の壁紙の明るさも連動）。入力まわりは、送信してもキーボードが閉じない実物の挙動に寄せ、送信ボタンに押下の反応を追加。写真を選ぶシートも他のシートと同じくドラッグで閉じられるようにしました。カップル写真2点（カフェ／観覧車）は実写寄りの候補を作成し、適用は本人の選択待ちです。台詞・物語・数値・分岐は不変。旧 v173：アバター4点（ジェオン／なお／ビンナ／ソルア）を、証明写真型から実写寄りのスナップ質感で作り直した候補に差し替えました（本人の決定で全点適用）。差し替えは画像ファイルの中身のみで、ファイル名・参照・表示箇所は不変。ビンナの黒髪＋赤インナー＋蝶ネックレス、ソルアのあずき色ウェーブは維持。台詞・物語・数値・分岐は不変。旧 v172：リアル化の続き。画面遷移に実物のナビゲーションの向き（進む・戻る・同階層・着信）を付け、ホームのドックをレイアウト内に戻してアイコンが半分隠れる見え方を解消。カカオのプロフィール写真列がステータスバーに重なる問題と、チャットで名前よりアバターが沈んで見える問題を修正。会話は、選択肢を選んだ直後の彼の返信前に「読んで考えた」間を足し、連続送信時の入力中表示をグループ形に揃えました。台詞・物語・数値・分岐は不変。旧 v171：実機で報告された2件の修正。①「タップしても進まない」対策として、再生ループを例外でも固まらない構造にし、フィードや入力欄のタップからも物語を再開できる経路と、通話の完了待ちだけが残った状態を解く救済を追加しました。②数値の差分チップは、変化した数値の真下に大きく浮かぶ形に変え、数値自体も一瞬光るようにしました（表示のみ。数値・分岐は不変）。旧 v170：各アプリとゲーム本筋のクオリティ底上げ。選択肢の結果が「解明度／心の距離」の差分チップでその場に返るようにし、選んだボタンに一拍の手応えを付けました。エンディングのカードから後日談・彼視点へ直接進める導線を追加。ニュースはコメントプールの反復を解消し、展示開幕・レビュー等の記事に専用コメントと本文の厚みを足しました。フリーチャットは汎用返信の規則的な反復を避け、留学生の日常カテゴリを追加。物語の骨格・数値・解放条件は変えていません。旧 v169：正規留学生の質感、第2弾。言葉が詰まる彼女への周囲の合わせ方――彼は言葉の代わりに手で示し、ビンナは二層感を見抜き、ソルアは「帰る場所」を突き、ドヒョクは「こっちの実家」を差し出す――を、本編・彼視点・後日談・サイドトーク・Instagram・カレンダーに足しました。物語の骨格・数値・解放条件は変えていません。旧 v168：なおの「正規留学生（4年制の学位課程）」の質感を足しました。本編・解剖メモ・カレンダー・サイドトーク・Instagram・ニュースと通知に、在留の手続き、奨学金、言葉の二層感、帰る場所の違いを織り込んでいます。パリへの進路の表記は「交換留学」から「パリ留学」に統一しました。物語の骨格・数値・解放条件は変えていません。</p>
 </div>
 <div class="phone"><div class="screen">
 <div class="notch"></div>
@@ -2207,7 +2211,7 @@ function updParams(){
  const progs=['プロローグ','第1章 バーでの出会い','第2章 再会と作業室','第3章 曖昧な関係','第3章 一度目の別れ','第4章 助手として戻る','第5章 合宿','第6章 付き合おう','最終章 壊れたもの'];
  $('#w-prog').textContent=S.done?'完結（END到達）':progs[S.chap]||'';
  const CD=[5,12,26,16,25,7,19,28,18,25,9,16,16], CW=['금요일','금요일','금요일','금요일','일요일','금요일','수요일','금요일','금요일','금요일','금요일','금요일','금요일'];
- const wdEl=$('#wid-day'); if(wdEl){wdEl.textContent=CD[S.calU]||12; $('#wid-wd').textContent=CW[S.calU]||'금요일'; $('#wid-ev').textContent=progs[S.chap]||''; const acd=$('#app-cal-d'); if(acd) acd.textContent=CD[S.calU]||12; const acw=$('#app-cal-wd'); if(acw) acw.textContent=CW[S.calU]||'금요일';}
+ const wdEl=$('#wid-day'); if(wdEl){wdEl.textContent=CD[S.calU]||12; $('#wid-wd').textContent=CW[S.calU]||'금요일'; $('#wid-ev').textContent=(typeof widTodayEv==='function'?widTodayEv(CD[S.calU]||12):null)||progs[S.chap]||''; /* v177：カレンダーウィジェットは章タイトルでなく作中当日の予定（CAL・カレンダー画面と同じ解放条件で導出）を出す */ const acd=$('#app-cal-d'); if(acd) acd.textContent=CD[S.calU]||12; const acw=$('#app-cal-wd'); if(acw) acw.textContent=CW[S.calU]||'금요일';}
  if(typeof updKkBadge==='function') updKkBadge(); /* v106：ホーム表示の更新のたびにカカオアイコンバッジも実未読へ同期する */
  const nb=$('#bdg-note'); const nbd=$('#bdg-note-d'); const nUn=S.memos.filter(id=>!(Array.isArray(S.seenMemo)&&S.seenMemo.includes(id))).length; [nb,nbd].forEach(b=>{ if(!b) return; if(nUn){b.style.display='flex'; b.textContent=nUn;} else b.style.display='none'; }); /* v69：ドック側にも同じバッジを出す */ /* v166：総数ではなく未見数（実物の未読バッジの意味。一覧を開くと markSeen で消える） */
  const pb=$('#bdg-pov'); if(pb){ const pc=POVS.filter(p=>p.unlock()&&!(Array.isArray(S.seenPov)&&S.seenPov.includes(p.id))).length; if(pc){pb.style.display='flex'; pb.textContent=pc;} else pb.style.display='none'; }
@@ -2724,7 +2728,7 @@ function igPostHTML(p,owner){
  const prev=allCm.slice(0,2).map(c=>'<div class="cm"><b>'+esc(c[0])+'</b> '+esc(c[1])+'</div>').join('');
  const cimgs=(Array.isArray(p.imgs)&&p.imgs.length>1)?p.imgs:null; /* v93：複数枚投稿は実物作法のカルーセル */
  const media= cimgs ? '<div class="ig-imgwrap car ig-carousel"><div class="ig-car-track">'+cimgs.map(s=>'<img src="'+s+'" draggable="false" alt="">').join('')+'</div><span class="ig-car-count">1/'+cimgs.length+'</span><div class="ig-car-dots">'+cimgs.map((s,i)=>'<i class="'+(i===0?'on':'')+'"></i>').join('')+'</div><button class="ig-car-nav prev" aria-label="前の写真">‹</button><button class="ig-car-nav next" aria-label="次の写真">›</button><span class="ig-bigheart">'+IG_IC.heartBig+'</span></div>' : '<div class="ig-imgwrap"><img src="'+p.img+'"><span class="ig-bigheart">'+IG_IC.heartBig+'</span></div>';
- return '<div class="ig-post" data-pid="'+p.id+'" data-owner="'+owner+'"><div class="ph"><span class="phring"><img src="'+pr.img+'"></span><span class="ph-name">'+pr.name+'</span><span class="dots"><svg viewBox="0 0 24 24" width="22" height="22" fill="#262626"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></span></div>'+media+'<div class="ig-actions"><button class="ig-like'+(liked0?' liked':'')+'" aria-label="いいね">'+IG_IC.heart+'</button><button class="ig-cmtb" aria-label="コメント">'+IG_IC.cmt+'</button><button class="ig-shrb" aria-label="共有">'+IG_IC.shr+'</button><span class="ig-save"><button class="ig-savebtn'+(saved0?' saved':'')+'" aria-label="保存">'+IG_IC.bmk+'</button></span></div><div class="pc"><div class="lk2">いいね！'+(base+(liked0?1:0)).toLocaleString('en-US')+'件</div><b>'+pr.name+'</b> '+esc(p.cap)+(allCm.length?'<div class="allcm" data-cmpid="'+p.id+'">コメント'+allCm.length+'件をすべて見る</div>':'')+prev+'</div><div class="ig-cmtadd"><img src="assets/nao-avatar-gen.jpg"><span>コメントを追加…</span></div><div class="ig-time">'+igAgoDisp(p)+'</div></div>';
+ return '<div class="ig-post" data-pid="'+p.id+'" data-owner="'+owner+'"><div class="ph"><span class="phring'+storyRingCls(owner==='j'?'park_jaeon':owner==='b'?'b1nna_':owner==='s'?'s0l_a':'nao_sculpt')+'"><img src="'+pr.img+'"></span><span class="ph-name">'+pr.name+'</span><span class="dots"><svg viewBox="0 0 24 24" width="22" height="22" fill="#262626"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></span></div>'+media+'<div class="ig-actions"><button class="ig-like'+(liked0?' liked':'')+'" aria-label="いいね">'+IG_IC.heart+'</button><button class="ig-cmtb" aria-label="コメント">'+IG_IC.cmt+'</button><button class="ig-shrb" aria-label="共有">'+IG_IC.shr+'</button><span class="ig-save"><button class="ig-savebtn'+(saved0?' saved':'')+'" aria-label="保存">'+IG_IC.bmk+'</button></span></div><div class="pc"><div class="lk2">いいね！'+(base+(liked0?1:0)).toLocaleString('en-US')+'件</div><b>'+pr.name+'</b> '+esc(p.cap)+(allCm.length?'<div class="allcm" data-cmpid="'+p.id+'">コメント'+allCm.length+'件をすべて見る</div>':'')+prev+'</div><div class="ig-cmtadd"><img src="assets/nao-avatar-gen.jpg"><span>コメントを追加…</span></div><div class="ig-time">'+igAgoDisp(p)+'</div></div>';
 }
 function igWireCard(dp,p,owner,inFeed){
  const likeBtn=dp.querySelector('.ig-like'), saveBtn=dp.querySelector('.ig-savebtn'), lkEl=dp.querySelector('.lk2'), imgW=dp.querySelector('.ig-imgwrap'), big=dp.querySelector('.ig-bigheart');
@@ -2856,7 +2860,7 @@ function renderIG(){
   bmk:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.7"><path d="M6.5 3.5h11V21L12 16.8 6.5 21z" stroke-linejoin="round"/></svg>',
   grid:'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7.6" height="7.6"/><rect x="13.4" y="3" width="7.6" height="7.6"/><rect x="3" y="13.4" width="7.6" height="7.6"/><rect x="13.4" y="13.4" width="7.6" height="7.6"/></svg>'};
  let h=''; /* v82：プロフィールにフィードのストーリートレイは出さない（実物のプロフィール構成に合わせる。トレイと再生機構はフィード側に存置） */
- h+='<div class="ig-prof"><span class="pring"><img src="'+prof.img+'"></span><div class="ig-stats"><span data-stat="posts"><b>'+unlocked.length+'</b>投稿</span><span data-stat="fol"><b>'+prof.fol+'</b>フォロワー</span><span data-stat="ing"><b>'+prof.ing+'</b>フォロー中</span></div></div><div class="ig-bio"><b>'+(isN?esc(profN().name):prof.name)+'</b>'+(prof.cat?'<br><span class="ig-cat">'+prof.cat+'</span>':'')+'<br>'+(isN?esc(profN().bio):prof.bio).replace(/\n/g,'<br>')+'</div>'; /* v95：自分のプロフィールは編集内容（名前・自己紹介）を表示 */
+ h+='<div class="ig-prof"><span class="pring'+storyRingCls(igWho==='j'?'park_jaeon':igWho==='b'?'b1nna_':igWho==='s'?'s0l_a':'nao_sculpt')+'"><img src="'+prof.img+'"></span><div class="ig-stats"><span data-stat="posts"><b>'+unlocked.length+'</b>投稿</span><span data-stat="fol"><b>'+prof.fol+'</b>フォロワー</span><span data-stat="ing"><b>'+prof.ing+'</b>フォロー中</span></div></div><div class="ig-bio"><b>'+(isN?esc(profN().name):prof.name)+'</b>'+(prof.cat?'<br><span class="ig-cat">'+prof.cat+'</span>':'')+'<br>'+(isN?esc(profN().bio):prof.bio).replace(/\n/g,'<br>')+'</div>'; /* v95：自分のプロフィールは編集内容（名前・自己紹介）を表示 */
  h+= folKey ? '<div class="ig-folbtn"><span class="'+(S[folKey]===false?'':'ghost')+'" data-gf="follow">'+(S[folKey]===false?'フォローする':'フォロー中')+'</span><span class="ghost" data-gf="dm">メッセージ</span></div>' : '<div class="ig-folbtn"><span class="ghost" data-gf="edit">プロフィールを編集</span></div>';
  const hls=(typeof igHighlights==='function')?igHighlights(igWho==='j'?'park_jaeon':(IG_UNAME[igWho]||'nao_sculpt')):[]; /* v93：ハイライト行（解放済みストーリーから構成） */
  if(hls.length) h+='<div class="ig-hls">'+hls.map((g,i)=>'<button class="ig-hl" data-hl="'+i+'"><span class="hl-ring'+(g.allSeen?' seen':'')+'"><img src="'+g.cover+'" alt=""></span><span class="hl-t">'+esc(g.t)+'</span></button>').join('')+'</div>';
@@ -4901,6 +4905,106 @@ document.addEventListener('contextmenu',e=>{ const t=e.target; if(t&&t.closest&&
  body.addEventListener('pointermove',e=>{ if(!active||mode!=='mouse') return; const dy=e.clientY-startY, dx=Math.abs(e.clientX-startX); if(dy>4&&dy>dx) setPull(Math.min(76,dy*0.42)); else if(dy<=0&&pull>0) setPull(0); });
  body.addEventListener('pointerup',()=>{ if(mode==='mouse') endPull(); });
  body.addEventListener('pointercancel',()=>{ if(mode==='mouse') cancelPull(); });
+})();
+</script>
+
+<script>
+/* ================= v177 : REALISM ROUND 4 — 左端スワイプで戻る／IGリングの既読連動（描画側）／カレンダーウィジェットの当日予定 =================
+   台詞・物語・数値・分岐・解放条件・LSKEY は不変。新規セーブ項目なし（全て既存データからの導出）。 */
+
+/* --- ホームのカレンダーウィジェット：作中当日の予定を CAL から導出する ---
+   解放条件はカレンダー画面（renderCal）と同じ：e.u>S.calU は未解放（cond 付きは cond() で解放）。
+   月は calU に対応する作中月（KDATE と同じ並び）、日はウィジェットに表示している CD[S.calU] を使う。
+   当日に一致する予定 → 同じ旬の予定 → 次の予定 → 直近の予定、の順に1件を返す。無ければ null（呼び出し側で従来表示に落とす） */
+function widTodayEv(day){
+ try{
+  if(typeof CAL==='undefined'||typeof S==='undefined') return null;
+  var WMON=[3,3,3,4,4,5,5,5,6,6,7,7,7];
+  var mon=WMON[Math.max(0,Math.min(12,S.calU))]; if(!mon) return null;
+  var mb=null; for(var i=0;i<CAL.length;i++){ if(parseInt(CAL[i].m,10)===mon){ mb=CAL[i]; break; } }
+  if(!mb) return null;
+  var vis=mb.e.filter(function(e){ return !(e.u>S.calU&&!(e.cond&&e.cond())); });
+  if(!vis.length) return null;
+  var bkt=day<=10?'上旬':(day<=20?'中旬':'下旬');
+  var exact=vis.filter(function(e){ return e.day===day; });
+  if(exact.length) return exact[0].t+(exact.length>1?' ほか'+(exact.length-1)+'件':'');
+  var inB=vis.filter(function(e){ return !e.day&&e.d===bkt; });
+  if(inB.length) return inB[0].t;
+  var up=vis.filter(function(e){ return e.day&&e.day>day; }).sort(function(a,b){ return a.day-b.day; });
+  if(up.length) return up[0].t;
+  var upB=vis.filter(function(e){ return !e.day&&e.d!==bkt&&!(bkt==='下旬'); });
+  if(upB.length) return upB[0].t;
+  var past=vis.filter(function(e){ return e.day&&e.day<day; }).sort(function(a,b){ return b.day-a.day; });
+  if(past.length) return past[0].t;
+  return vis[vis.length-1].t;
+ }catch(e){ return null; }
+}
+
+/* 起動直後のホーム表示でも当日予定が入るよう、定義後に1回だけ全体更新を呼ぶ
+   （updParams の初回呼び出しは本ブロックのパース前に起きるため、その時点では widTodayEv が未定義で従来表示に落ちる） */
+try{ if(typeof updParams==='function') updParams(); }catch(e){}
+
+/* --- 左端スワイプで戻る（iOS のエッジジェスチャ） ---
+   戻るボタン（.back）を持つ画面でのみ有効。指に追従して画面を引き、離した位置が閾値を超えたら
+   そのまま .back のクリックとして既存の戻る遷移（v153：現在値駆動の退出）へ引き継ぐ。
+   足りなければバネで戻る。シート等のオーバーレイ表示中・入力欄・ロック／ホーム／ストーリー／通話では無効。
+   reduced-motion では無効（従来の RM 方針に合わせる） */
+(function(){
+ var EDGE=24, TH=82, suppressUntil=0, drag=null;
+ function isRM(){ try{ return typeof RM!=='undefined'&&RM; }catch(e){ return false; } }
+ function overlayOpen(){
+   return document.querySelector('[id$="-sheet"].on,#albumpick.on,#media-view.on,#chat-drawer.on,#ios-alert.on,#credits.on'); /* #noise（バナー）はモーダルではないので対象外：実物でもバナー表示中にエッジ操作は効く。バナーの上から始まるドラッグは touchstart 側で除外する */
+ }
+ document.addEventListener('touchstart',function(e){
+   drag=null;
+   if(isRM()||e.touches.length!==1) return;
+   var t=e.target;
+   if(!t||(t.closest&&t.closest('input,textarea,select,[contenteditable="true"],#noise'))) return;
+   if(overlayOpen()) return;
+   var view=document.querySelector('.view.on');
+   if(!view||view.id==='v-lock'||view.id==='v-home'||view.id==='v-story'||view.id==='v-call') return;
+   var back=view.querySelector('.back');
+   if(!back||!back.getClientRects().length) return;
+   var r=view.getBoundingClientRect();
+   var x=e.touches[0].clientX, y=e.touches[0].clientY;
+   if(x<r.left||x-r.left>EDGE) return;
+   drag={view:view,back:back,sx:x,sy:y,dx:0,active:false,w:r.width||390};
+ },{passive:true});
+ document.addEventListener('touchmove',function(e){
+   if(!drag) return;
+   var t=e.touches[0]; if(!t){ drag=null; return; }
+   var dx=t.clientX-drag.sx, dy=t.clientY-drag.sy;
+   if(!drag.active){
+     if(dx>10&&dx>Math.abs(dy)*1.35) drag.active=true;
+     else if(Math.abs(dy)>10||dx<-6){ drag=null; return; }
+     else return;
+   }
+   if(dx<0) dx=0;
+   drag.dx=dx;
+   e.preventDefault();
+   var v=drag.view;
+   v.style.transition='none';
+   v.style.transform='translateX('+dx+'px)';
+   v.style.opacity=String(1-0.45*Math.min(1,dx/drag.w));
+ },{passive:false});
+ function endDrag(commit){
+   if(!drag) return;
+   var d=drag; drag=null;
+   var v=d.view;
+   if(commit&&d.active&&d.dx>TH){
+     d.back.click(); /* 表示値（transform／opacity）は liveOf が読んで退出アニメーションへ引き継ぐ */
+     if(d.dx>10) suppressUntil=Date.now()+380; /* タッチ由来の後続クリック（信頼済み）だけを食う。.back のプログラムクリックは isTrusted=false で素通り */
+     setTimeout(function(){ v.style.transform=''; v.style.opacity=''; v.style.transition=''; },560);
+   } else if(d.active){
+     if(d.dx>10) suppressUntil=Date.now()+380;
+     v.style.transition='transform .26s cubic-bezier(.32,.72,0,1),opacity .26s ease';
+     v.style.transform=''; v.style.opacity='';
+     setTimeout(function(){ v.style.transition=''; },320);
+   }
+ }
+ document.addEventListener('touchend',function(){ endDrag(true); });
+ document.addEventListener('touchcancel',function(){ endDrag(false); });
+ document.addEventListener('click',function(e){ if(e.isTrusted&&Date.now()<suppressUntil){ e.stopPropagation(); e.preventDefault(); suppressUntil=0; } },true);
 })();
 </script>
 </body>
