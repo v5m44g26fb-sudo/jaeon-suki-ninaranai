@@ -1616,7 +1616,7 @@ img.av,.igs-acct img,.iga-row img.th,.nwr-rel-it img{background:#e9e9ee}
 <body>
 <div class="page-head">
 <div class="ph-mark"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" style="color:#c9a86a" aria-hidden="true"><path d="M12 9.2C10.6 6.4 8.2 4.4 5.9 4.8 3.9 5.1 3.2 7.2 4.2 9.2c.8 1.6 2.7 2.4 4.5 2.1-1.5.6-2.7 1.9-2.8 3.4-.1 1.7 1.4 2.9 3 2.5 1.4-.3 2.5-1.5 3.1-3v.1c.6 1.5 1.7 2.7 3.1 3 1.6.4 3.1-.8 3-2.5-.1-1.5-1.3-2.8-2.8-3.4 1.8.3 3.7-.5 4.5-2.1 1-2 .3-4.1-1.7-4.4-2.3-.4-4.7 1.6-6.1 4.4z"/><ellipse cx="12" cy="13" rx="1" ry="4.4"/><path d="M12 8.4C11.6 6.6 10.6 5.2 9.2 4.5M12 8.4c.4-1.8 1.4-3.2 2.8-3.9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg></div><h1>わかっていても</h1><div class="ph-rule"></div>
-<p class="src">v184：大改修フェーズ3。Instagram を開いている間、画面に見えている投稿のいいね数が少しずつ増えていく「ライブ感」を足しました（表示だけの動きで、保存される数値・物語の進行・解放条件には影響しません）。画像は全64点を目視で棚卸しし、解像度・顔の同一性・色味のいずれも水準内だったため、差し替えはしていません（入隊期の短髪は物語に沿った姿です）。効果音も全操作を棚卸しし、鳴る所／鳴らない所が実物の作法と合っていたため変更していません。台詞・物語・数値・分岐・セーブ形式は不変。旧 v183：大改修フェーズ2（各画面の中身の作り込み）。カレンダー詳細シートは、タイトルが白文字で見えていなかった不具合（CSS 注入の先頭の余分な記号で、タイトル用の指定だけが壊れて無効になっていた）を根本から直し、二重になっていた掴みバーを1本にし、日時のラベルと値をきちんと揃え、メモは行の中に浮いた灰色の箱から、見出しの下に置く独立した面に変えました。カレンダー一覧の予定チップは、日付の文字が小さすぎて読めなかったのを実物の大きさに直しています。ニュース記事は、全幅で画面を埋めていた写真を、余白の中に角丸で置く実物の形に変え（従来は写真だけで画面の高さの8割を占め、本文が画面の外でした）、見出しも一段大きくしました。解剖メモの読み面は、蛍光の黄色だったタグを金の淡色に変え、本文は段落ごとのまとまりで読めるようにしました。彼視点／後日談の一覧は、紫に浮いていたカードを白い面＋淡い円アイコンに変え、ゲームの画面ではなく読み物の一覧として見えるようにしました。カカオの吹き出しは文字と余白を実物の密度に寄せ、フィード冒頭の詰まりも直しました。Instagram のプロフィールのボタンは、枠線だけの旧式から、灰色で塗る現在の形に変えました。ホームの BGM スライダーのつまみは大きすぎたのを実物大に。カカオのトーク一覧・通話履歴・Instagram のコメント欄と投稿詳細・彼視点の本文の読み面は、実測でも実物の水準だったため変更していません。台詞・物語・数値・分岐・セーブ形式は不変。旧 v182：大改修（デザイン体系の統一）。全画面をスクリーンショットで棚卸しし、computed style の実測で体系から外れていた箇所を、文字／角丸／余白／ガラス／影／動きの基準値（トークン）に寄せました。全ボトムシートの角丸を 14px から 22px に統一し、カレンダー詳細シートだけ別だった遷移（.3s／別のイージング）も全シート共通の .38s に揃えました。コンテンツカードの角丸は 18px スケールに統一。本編の SCENE カードは文字を 13.5px から 14.5px に上げ、行間と余白を広げて読み味を一段上げ、章の区切りには金のダイヤを置きました。彼視点／後日談／解剖メモ／ニュース記事のリーダー面は本文を 15px／行間1.95 に統一（従来は行間 1.95 と 2.05、見出し 16px と 19px が混在）。画面遷移のイージングも基準値に統一。通知バナーのガラスはロック画面／通知センターと同一の濃さ・角丸に寄せました。ロック画面の小ウィジェットは3つ並ぶと3つ目が2行目に落ちていたのを、1行に収まる組みに直しました。Instagram の「…」メニューには「リンクをコピー」を追加（実際にクリップボードへ入ります）。スケルトンローディングは、データが端末内で即時描画される作りのため、わざと遅らせる作り物感の方が大きいと判断して入れていません。台詞・物語・数値・分岐・セーブ形式は不変。旧 v181：リアル化・第8ラウンド。Instagram の一部の投稿（観覧車とカフェのカップル写真、彼の夕景・雨・観覧車）に LIVE バッジを付け、写真を長押ししている間だけ、ゆっくり寄っていく Live Photos 風の動きを付けました（離すと止まって元に戻ります。ダブルタップのいいねとは競合しません）。カカオのトーク背景は、ジェオンのトークで選んだ色が読み取り専用のサイドトークへ漏れていたのを直し、実物どおりルームごとに分かれるようにしました。背景を選ぶ画面には、選択中の色の上で吹き出しがどう見えるかのプレビューを足しました。システム全体のダークモードは、面ごとの色指定が白基調で固定されている箇所が多く（反転では写真とカカオの黄色が壊れるため）、今回は見送りました。台詞・物語・数値・分岐は不変。旧 v180：リアル化・第7ラウンド。コントロールセンターを追加しました（画面上部の右側を下へ引くと開く。機内モードは通知バナーの抑止とステータスバーの飛行機表示に連動し、明るさスライダーは画面全体の明るさ、懐中電灯はロック画面のボタンと状態連動、音楽コントロールは再生中の表示と一致します。通知センターは時計タップのまま、開き方を左右で分けました）。アプリの起動と終了に、アイコンの位置からズームする動きを付けました。通知は、同じアプリが3件以上ある場合に通知センターとロック画面でグループにまとまり、タップで展開できるようにしました（件数全体を畳む従来のスタックとは別の仕組みです）。ホームの長押しメニューには、アプリごとのクイックアクション（カカオ＝ジェオンのトーク、Instagram＝彼のプロフィール、ニュース＝最新の記事、解剖メモ＝最新のメモ、カレンダー＝今日の予定、彼視点／後日談＝最新の解放分）を足しました。電話はアプリ自体が通話履歴のため、重複する項目は入れていません。ロック画面を長押しすると壁紙のカスタマイズが開き、3つの壁紙（アトリエの夜／温室の夕暮れ／粘土をこねる手）から選んで保存できます（初期設定は従来の壁紙）。ホーム画面の下部に実物 iOS の「検索」ピルを足し、タップとホームの下へ引く操作でスポットライト風の検索が開きます。検索はアプリだけでなく、登場人物・トーク・解剖メモ・曲名・投稿のキャプションまで作中横断で探せて、結果タップでその画面へ飛べます（解放済みの内容だけが対象）。ホーム左上の小ウィジェットはスタックになり、上下スワイプでカレンダーと天気（作中の天気・気温に連動）が切り替わります。カレンダーは、作中の「今日」に赤い丸が付き、月を送ると切り替わった側からスライドして入ります。ニュース記事は、写真のある記事に本文の先頭へ写真とキャプションが入りました。カカオの長押し反応は、開いた時に押した吹き出し以外が薄暗くなる実物の見え方に寄せました。通話画面は実走で確認し、実物の水準だったため変更していません。台詞・物語・数値・分岐は不変。旧 v179：リアル化・第6ラウンド。BGM が流れている間は、画面上部の中央に「再生中」のピル（曲名とイコライザ）が出て、タップで再生中シートに戻れるようにしました。ロック画面の時計の下には、作中当日の予定・再生中の曲・バッテリー残量の小ウィジェットが並びます。カカオの写真ビューアでは、ダブルタップとピンチで写真を拡大して見られるようにしました。山場の場面画像（雨の夜／展示当日の告白）は候補を作成し、本編への適用は選択待ちです。Instagram のカルーセル投稿は実装済みを実走で確認したため、変更していません。台詞・物語・数値・分岐は不変。旧 v178：リアル化・第5ラウンド。「開いた瞬間に分かる」変更を厚めに入れました。ロック画面は、タップで開く前に Face ID の認証アニメーション（顔の枠が走査され、成功するとチェックに変わる）が入るようになり、ドラッグ中も認証の試行が見えます。BGM が始まっている時はロック画面に再生中カードが出て、その場で一時停止・前後の曲へ操作できます。ロック画面の通知は、3件以上ある時は「あとN件」のスタックに畳まれ、タップで全件に展開します。ホーム画面は、アイコン長押しで実物風のメニュー（ブラー背景＋大きなアイコンプレビュー＋「開く／ホーム画面を編集」）が出て、壁紙の長押しでも編集モード（アイコンの揺れ）に入ります。左端スワイプで戻る操作を、プロフィール画面（✕で閉じる画面）とプロフィール編集にも広げました。フリーチャットでは、彼の返信が一瞬届いてから「削除されたメッセージ」に変わる送信取消のビートが、稀に入ります（保存・復元でも同じ表示になります）。台詞・物語・数値・分岐は不変。旧 v177：リアル化・第4ラウンド。左端からのスワイプで前の画面へ戻れるようにしました（戻るボタンのある画面のみ。指に追従し、離した位置で戻る／戻らないが決まります）。Instagram の投稿ヘッダーとプロフィールのリングが、ストーリーの既読状態に連動するようにしました（見終わると灰色に、ストーリーが無い人はリングなし。従来は常時グラデーションでした）。ホームのカレンダーウィジェットは、章タイトルではなく作中当日の予定を表示するようにしました。ダブルタップいいね・メッセージの入り方・効果音の鳴る場面は実走で確認し、実物の水準だったため変更していません。台詞・物語・数値・分岐は不変。旧 v176：リアル化・第3ラウンド。閉じる側の作法を揃えました（iOSアラートとクレジット画面が、開く時だけでなく閉じる時もアニメーションで消えるように。画面遷移とシートの退出は実装済みを確認）。Instagram のフィードに引っ張って更新する挙動を追加（指への追従・スピナー・はね返り。描き直しのみで中身は増えません）。フリーチャットで、別アプリを開いている間に彼の返信が届くとカカオのバナーが降りてきて、タップでトークへ戻れるようにしました。Instagram のホームアイコンにも未見の投稿数バッジを追加（フィードを開くと消えます）。ストーリーの下スワイプが指に追従するようにし、右クリックメニュー等のブラウザ作法の残りを抑止しました。台詞・物語・数値・分岐は不変。旧 v175：カップル写真2点（展示の帰りのカフェ／合宿の観覧車）を、実写寄りに作り直した候補へ差し替えました（本人の決定で両方適用）。差し替えは画像ファイルの中身のみで、ファイル名・参照・表示箇所は不変。台詞・物語・数値・分岐は不変。旧 v174：リアル化・第2ラウンド。作中時刻の空気感を段階化しました（夕方は暖色の薄い色味、夜は従来の色味、深夜は一段深く。境界は滑らかに繋がり、ロック画面の壁紙の明るさも連動）。入力まわりは、送信してもキーボードが閉じない実物の挙動に寄せ、送信ボタンに押下の反応を追加。写真を選ぶシートも他のシートと同じくドラッグで閉じられるようにしました。カップル写真2点（カフェ／観覧車）は実写寄りの候補を作成し、適用は本人の選択待ちです。台詞・物語・数値・分岐は不変。旧 v173：アバター4点（ジェオン／なお／ビンナ／ソルア）を、証明写真型から実写寄りのスナップ質感で作り直した候補に差し替えました（本人の決定で全点適用）。差し替えは画像ファイルの中身のみで、ファイル名・参照・表示箇所は不変。ビンナの黒髪＋赤インナー＋蝶ネックレス、ソルアのあずき色ウェーブは維持。台詞・物語・数値・分岐は不変。旧 v172：リアル化の続き。画面遷移に実物のナビゲーションの向き（進む・戻る・同階層・着信）を付け、ホームのドックをレイアウト内に戻してアイコンが半分隠れる見え方を解消。カカオのプロフィール写真列がステータスバーに重なる問題と、チャットで名前よりアバターが沈んで見える問題を修正。会話は、選択肢を選んだ直後の彼の返信前に「読んで考えた」間を足し、連続送信時の入力中表示をグループ形に揃えました。台詞・物語・数値・分岐は不変。旧 v171：実機で報告された2件の修正。①「タップしても進まない」対策として、再生ループを例外でも固まらない構造にし、フィードや入力欄のタップからも物語を再開できる経路と、通話の完了待ちだけが残った状態を解く救済を追加しました。②数値の差分チップは、変化した数値の真下に大きく浮かぶ形に変え、数値自体も一瞬光るようにしました（表示のみ。数値・分岐は不変）。旧 v170：各アプリとゲーム本筋のクオリティ底上げ。選択肢の結果が「解明度／心の距離」の差分チップでその場に返るようにし、選んだボタンに一拍の手応えを付けました。エンディングのカードから後日談・彼視点へ直接進める導線を追加。ニュースはコメントプールの反復を解消し、展示開幕・レビュー等の記事に専用コメントと本文の厚みを足しました。フリーチャットは汎用返信の規則的な反復を避け、留学生の日常カテゴリを追加。物語の骨格・数値・解放条件は変えていません。旧 v169：正規留学生の質感、第2弾。言葉が詰まる彼女への周囲の合わせ方――彼は言葉の代わりに手で示し、ビンナは二層感を見抜き、ソルアは「帰る場所」を突き、ドヒョクは「こっちの実家」を差し出す――を、本編・彼視点・後日談・サイドトーク・Instagram・カレンダーに足しました。物語の骨格・数値・解放条件は変えていません。旧 v168：なおの「正規留学生（4年制の学位課程）」の質感を足しました。本編・解剖メモ・カレンダー・サイドトーク・Instagram・ニュースと通知に、在留の手続き、奨学金、言葉の二層感、帰る場所の違いを織り込んでいます。パリへの進路の表記は「交換留学」から「パリ留学」に統一しました。物語の骨格・数値・解放条件は変えていません。</p>
+<p class="src">v185：大改修フェーズ4。初回の読み込みを軽くしました。選んでいない壁紙（候補B・C）は、ロック画面のカスタマイズを初めて開く時まで読み込まないようにし（初回から約347KB削減）、Instagram のフィード写真は画面に近づいてから読み込む形にして、開いた瞬間に約7MBを一気に落とす挙動を止めました。スポットライト検索の結果から投稿・メモへ飛んだ時は、着地した箇所が一瞬光って、どこに着いたか分かるようにしました。あわせて、使われていない CSS 2件と、どこからも読まれていない窓口変数2件を掃除しました（どちらも実測で参照ゼロを確認した分だけです）。音楽はお気に入り（ハート）と再生回数がセーブに残り、再生中シートの一覧に「・ N回再生」と出るようになりました。解剖メモはピン留めしたものが一覧の一番上に浮くようになりました（詳細画面のピンと、一覧の長押しで付け外しできます）。通知センターは、届いている通知のアプリ別チップ（件数つき）で絞れるようになりました。台詞・物語・数値・分岐・セーブ形式は不変。旧 v184：大改修フェーズ3。Instagram を開いている間、画面に見えている投稿のいいね数が少しずつ増えていく「ライブ感」を足しました（表示だけの動きで、保存される数値・物語の進行・解放条件には影響しません）。画像は全64点を目視で棚卸しし、解像度・顔の同一性・色味のいずれも水準内だったため、差し替えはしていません（入隊期の短髪は物語に沿った姿です）。効果音も全操作を棚卸しし、鳴る所／鳴らない所が実物の作法と合っていたため変更していません。台詞・物語・数値・分岐・セーブ形式は不変。旧 v183：大改修フェーズ2（各画面の中身の作り込み）。カレンダー詳細シートは、タイトルが白文字で見えていなかった不具合（CSS 注入の先頭の余分な記号で、タイトル用の指定だけが壊れて無効になっていた）を根本から直し、二重になっていた掴みバーを1本にし、日時のラベルと値をきちんと揃え、メモは行の中に浮いた灰色の箱から、見出しの下に置く独立した面に変えました。カレンダー一覧の予定チップは、日付の文字が小さすぎて読めなかったのを実物の大きさに直しています。ニュース記事は、全幅で画面を埋めていた写真を、余白の中に角丸で置く実物の形に変え（従来は写真だけで画面の高さの8割を占め、本文が画面の外でした）、見出しも一段大きくしました。解剖メモの読み面は、蛍光の黄色だったタグを金の淡色に変え、本文は段落ごとのまとまりで読めるようにしました。彼視点／後日談の一覧は、紫に浮いていたカードを白い面＋淡い円アイコンに変え、ゲームの画面ではなく読み物の一覧として見えるようにしました。カカオの吹き出しは文字と余白を実物の密度に寄せ、フィード冒頭の詰まりも直しました。Instagram のプロフィールのボタンは、枠線だけの旧式から、灰色で塗る現在の形に変えました。ホームの BGM スライダーのつまみは大きすぎたのを実物大に。カカオのトーク一覧・通話履歴・Instagram のコメント欄と投稿詳細・彼視点の本文の読み面は、実測でも実物の水準だったため変更していません。台詞・物語・数値・分岐・セーブ形式は不変。旧 v182：大改修（デザイン体系の統一）。全画面をスクリーンショットで棚卸しし、computed style の実測で体系から外れていた箇所を、文字／角丸／余白／ガラス／影／動きの基準値（トークン）に寄せました。全ボトムシートの角丸を 14px から 22px に統一し、カレンダー詳細シートだけ別だった遷移（.3s／別のイージング）も全シート共通の .38s に揃えました。コンテンツカードの角丸は 18px スケールに統一。本編の SCENE カードは文字を 13.5px から 14.5px に上げ、行間と余白を広げて読み味を一段上げ、章の区切りには金のダイヤを置きました。彼視点／後日談／解剖メモ／ニュース記事のリーダー面は本文を 15px／行間1.95 に統一（従来は行間 1.95 と 2.05、見出し 16px と 19px が混在）。画面遷移のイージングも基準値に統一。通知バナーのガラスはロック画面／通知センターと同一の濃さ・角丸に寄せました。ロック画面の小ウィジェットは3つ並ぶと3つ目が2行目に落ちていたのを、1行に収まる組みに直しました。Instagram の「…」メニューには「リンクをコピー」を追加（実際にクリップボードへ入ります）。スケルトンローディングは、データが端末内で即時描画される作りのため、わざと遅らせる作り物感の方が大きいと判断して入れていません。台詞・物語・数値・分岐・セーブ形式は不変。旧 v181：リアル化・第8ラウンド。Instagram の一部の投稿（観覧車とカフェのカップル写真、彼の夕景・雨・観覧車）に LIVE バッジを付け、写真を長押ししている間だけ、ゆっくり寄っていく Live Photos 風の動きを付けました（離すと止まって元に戻ります。ダブルタップのいいねとは競合しません）。カカオのトーク背景は、ジェオンのトークで選んだ色が読み取り専用のサイドトークへ漏れていたのを直し、実物どおりルームごとに分かれるようにしました。背景を選ぶ画面には、選択中の色の上で吹き出しがどう見えるかのプレビューを足しました。システム全体のダークモードは、面ごとの色指定が白基調で固定されている箇所が多く（反転では写真とカカオの黄色が壊れるため）、今回は見送りました。台詞・物語・数値・分岐は不変。旧 v180：リアル化・第7ラウンド。コントロールセンターを追加しました（画面上部の右側を下へ引くと開く。機内モードは通知バナーの抑止とステータスバーの飛行機表示に連動し、明るさスライダーは画面全体の明るさ、懐中電灯はロック画面のボタンと状態連動、音楽コントロールは再生中の表示と一致します。通知センターは時計タップのまま、開き方を左右で分けました）。アプリの起動と終了に、アイコンの位置からズームする動きを付けました。通知は、同じアプリが3件以上ある場合に通知センターとロック画面でグループにまとまり、タップで展開できるようにしました（件数全体を畳む従来のスタックとは別の仕組みです）。ホームの長押しメニューには、アプリごとのクイックアクション（カカオ＝ジェオンのトーク、Instagram＝彼のプロフィール、ニュース＝最新の記事、解剖メモ＝最新のメモ、カレンダー＝今日の予定、彼視点／後日談＝最新の解放分）を足しました。電話はアプリ自体が通話履歴のため、重複する項目は入れていません。ロック画面を長押しすると壁紙のカスタマイズが開き、3つの壁紙（アトリエの夜／温室の夕暮れ／粘土をこねる手）から選んで保存できます（初期設定は従来の壁紙）。ホーム画面の下部に実物 iOS の「検索」ピルを足し、タップとホームの下へ引く操作でスポットライト風の検索が開きます。検索はアプリだけでなく、登場人物・トーク・解剖メモ・曲名・投稿のキャプションまで作中横断で探せて、結果タップでその画面へ飛べます（解放済みの内容だけが対象）。ホーム左上の小ウィジェットはスタックになり、上下スワイプでカレンダーと天気（作中の天気・気温に連動）が切り替わります。カレンダーは、作中の「今日」に赤い丸が付き、月を送ると切り替わった側からスライドして入ります。ニュース記事は、写真のある記事に本文の先頭へ写真とキャプションが入りました。カカオの長押し反応は、開いた時に押した吹き出し以外が薄暗くなる実物の見え方に寄せました。通話画面は実走で確認し、実物の水準だったため変更していません。台詞・物語・数値・分岐は不変。旧 v179：リアル化・第6ラウンド。BGM が流れている間は、画面上部の中央に「再生中」のピル（曲名とイコライザ）が出て、タップで再生中シートに戻れるようにしました。ロック画面の時計の下には、作中当日の予定・再生中の曲・バッテリー残量の小ウィジェットが並びます。カカオの写真ビューアでは、ダブルタップとピンチで写真を拡大して見られるようにしました。山場の場面画像（雨の夜／展示当日の告白）は候補を作成し、本編への適用は選択待ちです。Instagram のカルーセル投稿は実装済みを実走で確認したため、変更していません。台詞・物語・数値・分岐は不変。旧 v178：リアル化・第5ラウンド。「開いた瞬間に分かる」変更を厚めに入れました。ロック画面は、タップで開く前に Face ID の認証アニメーション（顔の枠が走査され、成功するとチェックに変わる）が入るようになり、ドラッグ中も認証の試行が見えます。BGM が始まっている時はロック画面に再生中カードが出て、その場で一時停止・前後の曲へ操作できます。ロック画面の通知は、3件以上ある時は「あとN件」のスタックに畳まれ、タップで全件に展開します。ホーム画面は、アイコン長押しで実物風のメニュー（ブラー背景＋大きなアイコンプレビュー＋「開く／ホーム画面を編集」）が出て、壁紙の長押しでも編集モード（アイコンの揺れ）に入ります。左端スワイプで戻る操作を、プロフィール画面（✕で閉じる画面）とプロフィール編集にも広げました。フリーチャットでは、彼の返信が一瞬届いてから「削除されたメッセージ」に変わる送信取消のビートが、稀に入ります（保存・復元でも同じ表示になります）。台詞・物語・数値・分岐は不変。旧 v177：リアル化・第4ラウンド。左端からのスワイプで前の画面へ戻れるようにしました（戻るボタンのある画面のみ。指に追従し、離した位置で戻る／戻らないが決まります）。Instagram の投稿ヘッダーとプロフィールのリングが、ストーリーの既読状態に連動するようにしました（見終わると灰色に、ストーリーが無い人はリングなし。従来は常時グラデーションでした）。ホームのカレンダーウィジェットは、章タイトルではなく作中当日の予定を表示するようにしました。ダブルタップいいね・メッセージの入り方・効果音の鳴る場面は実走で確認し、実物の水準だったため変更していません。台詞・物語・数値・分岐は不変。旧 v176：リアル化・第3ラウンド。閉じる側の作法を揃えました（iOSアラートとクレジット画面が、開く時だけでなく閉じる時もアニメーションで消えるように。画面遷移とシートの退出は実装済みを確認）。Instagram のフィードに引っ張って更新する挙動を追加（指への追従・スピナー・はね返り。描き直しのみで中身は増えません）。フリーチャットで、別アプリを開いている間に彼の返信が届くとカカオのバナーが降りてきて、タップでトークへ戻れるようにしました。Instagram のホームアイコンにも未見の投稿数バッジを追加（フィードを開くと消えます）。ストーリーの下スワイプが指に追従するようにし、右クリックメニュー等のブラウザ作法の残りを抑止しました。台詞・物語・数値・分岐は不変。旧 v175：カップル写真2点（展示の帰りのカフェ／合宿の観覧車）を、実写寄りに作り直した候補へ差し替えました（本人の決定で両方適用）。差し替えは画像ファイルの中身のみで、ファイル名・参照・表示箇所は不変。台詞・物語・数値・分岐は不変。旧 v174：リアル化・第2ラウンド。作中時刻の空気感を段階化しました（夕方は暖色の薄い色味、夜は従来の色味、深夜は一段深く。境界は滑らかに繋がり、ロック画面の壁紙の明るさも連動）。入力まわりは、送信してもキーボードが閉じない実物の挙動に寄せ、送信ボタンに押下の反応を追加。写真を選ぶシートも他のシートと同じくドラッグで閉じられるようにしました。カップル写真2点（カフェ／観覧車）は実写寄りの候補を作成し、適用は本人の選択待ちです。台詞・物語・数値・分岐は不変。旧 v173：アバター4点（ジェオン／なお／ビンナ／ソルア）を、証明写真型から実写寄りのスナップ質感で作り直した候補に差し替えました（本人の決定で全点適用）。差し替えは画像ファイルの中身のみで、ファイル名・参照・表示箇所は不変。ビンナの黒髪＋赤インナー＋蝶ネックレス、ソルアのあずき色ウェーブは維持。台詞・物語・数値・分岐は不変。旧 v172：リアル化の続き。画面遷移に実物のナビゲーションの向き（進む・戻る・同階層・着信）を付け、ホームのドックをレイアウト内に戻してアイコンが半分隠れる見え方を解消。カカオのプロフィール写真列がステータスバーに重なる問題と、チャットで名前よりアバターが沈んで見える問題を修正。会話は、選択肢を選んだ直後の彼の返信前に「読んで考えた」間を足し、連続送信時の入力中表示をグループ形に揃えました。台詞・物語・数値・分岐は不変。旧 v171：実機で報告された2件の修正。①「タップしても進まない」対策として、再生ループを例外でも固まらない構造にし、フィードや入力欄のタップからも物語を再開できる経路と、通話の完了待ちだけが残った状態を解く救済を追加しました。②数値の差分チップは、変化した数値の真下に大きく浮かぶ形に変え、数値自体も一瞬光るようにしました（表示のみ。数値・分岐は不変）。旧 v170：各アプリとゲーム本筋のクオリティ底上げ。選択肢の結果が「解明度／心の距離」の差分チップでその場に返るようにし、選んだボタンに一拍の手応えを付けました。エンディングのカードから後日談・彼視点へ直接進める導線を追加。ニュースはコメントプールの反復を解消し、展示開幕・レビュー等の記事に専用コメントと本文の厚みを足しました。フリーチャットは汎用返信の規則的な反復を避け、留学生の日常カテゴリを追加。物語の骨格・数値・解放条件は変えていません。旧 v169：正規留学生の質感、第2弾。言葉が詰まる彼女への周囲の合わせ方――彼は言葉の代わりに手で示し、ビンナは二層感を見抜き、ソルアは「帰る場所」を突き、ドヒョクは「こっちの実家」を差し出す――を、本編・彼視点・後日談・サイドトーク・Instagram・カレンダーに足しました。物語の骨格・数値・解放条件は変えていません。旧 v168：なおの「正規留学生（4年制の学位課程）」の質感を足しました。本編・解剖メモ・カレンダー・サイドトーク・Instagram・ニュースと通知に、在留の手続き、奨学金、言葉の二層感、帰る場所の違いを織り込んでいます。パリへの進路の表記は「交換留学」から「パリ留学」に統一しました。物語の骨格・数値・解放条件は変えていません。</p>
 </div>
 <div class="phone"><div class="screen">
 <div class="notch"></div>
@@ -2306,7 +2306,7 @@ const STORY=[
 /* ================= ENGINE ================= */
 const $=s=>document.querySelector(s);
 const LSKEY='jaeon-suki-ninaranai-v1';
-let S={idx:0,kai:0,kyo:62,chap:0,calU:0,memos:[],seenMemo:[],igs:[],picks:{},done:false,callSeen:false,ver:0,ends:[],endId:null,call1:false,call2:false,pov:[],free:[],freeN:0,freeClosed:false,sndOn:true,sndVol:70,igLikes:[],igSaves:[],reactions:{},igMyCmts:{},igCmLikes:[],storySeen:[],igFolJ:true,igFolB:true,igFolS:true,storyLikes:[],igRecent:[],chatBg:'def',nwLikes:[],kkPin:[],kkMute:[],seenMemo:[],seenPov:[],seenEpi:[],seenIgs:null} /* v166：seenMemo／seenPov／seenEpi はホームバッジの既読管理（未見数表示用）。既定値リテラル＋Object.assign マージで旧セーブ互換 */ /* v176：seenIgs は IG の未見投稿管理。null＝未初期化（旧セーブ）として、初回起動時に「その時点で見えている投稿」を既読として取り込む */ /* v74：reactions はメッセージ反応（キー→絵文字）。既定値をリテラルに持つため旧セーブは Object.assign でそのまま移行 */; /* v67：igLikes／igSaves はIGのいいね・保存（投稿IDの配列）。既定値（空配列）をこのリテラルに持つため、旧セーブは Object.assign のマージでそのまま読み込める */
+let S={idx:0,kai:0,kyo:62,chap:0,calU:0,memos:[],seenMemo:[],igs:[],picks:{},done:false,callSeen:false,ver:0,ends:[],endId:null,call1:false,call2:false,pov:[],free:[],freeN:0,freeClosed:false,sndOn:true,sndVol:70,igLikes:[],igSaves:[],reactions:{},igMyCmts:{},igCmLikes:[],storySeen:[],igFolJ:true,igFolB:true,igFolS:true,storyLikes:[],igRecent:[],chatBg:'def',nwLikes:[],kkPin:[],kkMute:[],seenMemo:[],seenPov:[],seenEpi:[],seenIgs:null,musFav:[],musPlays:{},notePin:[]} /* v166：seenMemo／seenPov／seenEpi はホームバッジの既読管理（未見数表示用）。既定値リテラル＋Object.assign マージで旧セーブ互換 */ /* v176：seenIgs は IG の未見投稿管理。null＝未初期化（旧セーブ）として、初回起動時に「その時点で見えている投稿」を既読として取り込む */ /* v74：reactions はメッセージ反応（キー→絵文字）。既定値をリテラルに持つため旧セーブは Object.assign でそのまま移行 */; /* v67：igLikes／igSaves はIGのいいね・保存（投稿IDの配列）。既定値（空配列）をこのリテラルに持つため、旧セーブは Object.assign のマージでそのまま読み込める */
 /* v31：壊れたセーブ（JSON破損・非オブジェクト）は LSKEY+'.bak' へ退避し、初期状態で起動する */
 try{const raw=localStorage.getItem(LSKEY); if(raw){ try{const p=JSON.parse(raw); if(p&&typeof p==='object'&&!Array.isArray(p)) S=Object.assign(S,p); else try{localStorage.setItem(LSKEY+'.bak',raw);}catch(e){} }catch(pe){ try{localStorage.setItem(LSKEY+'.bak',raw);}catch(e){} } }}catch(e){}
 /* v1セーブ移行：第1部完(done)は「完結」ではなく第2部開始地点として扱う */
@@ -2931,7 +2931,7 @@ function igPostHTML(p,owner){
  const liked0=S.igLikes.includes(p.id), saved0=S.igSaves.includes(p.id);
  const prev=allCm.slice(0,2).map(c=>'<div class="cm"><b>'+esc(c[0])+'</b> '+esc(c[1])+'</div>').join('');
  const cimgs=(Array.isArray(p.imgs)&&p.imgs.length>1)?p.imgs:null; /* v93：複数枚投稿は実物作法のカルーセル */
- const media= cimgs ? '<div class="ig-imgwrap car ig-carousel"><div class="ig-car-track">'+cimgs.map(s=>'<img src="'+s+'" draggable="false" alt="">').join('')+'</div><span class="ig-car-count">1/'+cimgs.length+'</span><div class="ig-car-dots">'+cimgs.map((s,i)=>'<i class="'+(i===0?'on':'')+'"></i>').join('')+'</div><button class="ig-car-nav prev" aria-label="前の写真">‹</button><button class="ig-car-nav next" aria-label="次の写真">›</button><span class="ig-bigheart">'+IG_IC.heartBig+'</span></div>' : '<div class="ig-imgwrap'+(IG_LIVE_IDS.includes(p.id)?' live':'')+'"><img src="'+p.img+'"'+(IG_LIVE_IDS.includes(p.id)?' draggable="false"':'')+'>'+(IG_LIVE_IDS.includes(p.id)?'<span class="ig-live-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="7.6" stroke-dasharray="3.6 2.7"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg>LIVE</span>':'')+'<span class="ig-bigheart">'+IG_IC.heartBig+'</span></div>';
+ const media= cimgs ? '<div class="ig-imgwrap car ig-carousel"><div class="ig-car-track">'+cimgs.map(s=>'<img loading="lazy" decoding="async" src="'+s+'" draggable="false" alt="">').join('')+'</div><span class="ig-car-count">1/'+cimgs.length+'</span><div class="ig-car-dots">'+cimgs.map((s,i)=>'<i class="'+(i===0?'on':'')+'"></i>').join('')+'</div><button class="ig-car-nav prev" aria-label="前の写真">‹</button><button class="ig-car-nav next" aria-label="次の写真">›</button><span class="ig-bigheart">'+IG_IC.heartBig+'</span></div>' : '<div class="ig-imgwrap'+(IG_LIVE_IDS.includes(p.id)?' live':'')+'"><img loading="lazy" decoding="async" src="'+p.img+'"'+(IG_LIVE_IDS.includes(p.id)?' draggable="false"':'')+'>'+(IG_LIVE_IDS.includes(p.id)?'<span class="ig-live-badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="7.6" stroke-dasharray="3.6 2.7"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg>LIVE</span>':'')+'<span class="ig-bigheart">'+IG_IC.heartBig+'</span></div>';
  return '<div class="ig-post" data-pid="'+p.id+'" data-owner="'+owner+'"><div class="ph"><span class="phring'+storyRingCls(owner==='j'?'park_jaeon':owner==='b'?'b1nna_':owner==='s'?'s0l_a':'nao_sculpt')+'"><img src="'+pr.img+'"></span><span class="ph-name">'+pr.name+'</span><span class="dots"><svg viewBox="0 0 24 24" width="22" height="22" fill="#262626"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></span></div>'+media+'<div class="ig-actions"><button class="ig-like'+(liked0?' liked':'')+'" aria-label="いいね">'+IG_IC.heart+'</button><button class="ig-cmtb" aria-label="コメント">'+IG_IC.cmt+'</button><button class="ig-shrb" aria-label="共有">'+IG_IC.shr+'</button><span class="ig-save"><button class="ig-savebtn'+(saved0?' saved':'')+'" aria-label="保存">'+IG_IC.bmk+'</button></span></div><div class="pc"><div class="lk2">いいね！'+(base+(liked0?1:0)).toLocaleString('en-US')+'件</div><b>'+pr.name+'</b> '+esc(p.cap)+(allCm.length?'<div class="allcm" data-cmpid="'+p.id+'">コメント'+allCm.length+'件をすべて見る</div>':'')+prev+'</div><div class="ig-cmtadd"><img src="assets/nao-avatar-gen.jpg"><span>コメントを追加…</span></div><div class="ig-time">'+igAgoDisp(p)+'</div></div>';
 }
 function igWireCard(dp,p,owner,inFeed){
@@ -3154,11 +3154,11 @@ function renderNotes(){
  MEMOS.forEach(m=>{ if(m.unlock&&m.unlock()&&!S.memos.includes(m.id)){ unlockMemo(m.id); v59sync=true; } });
  if(v59sync) save();
  const b=$('#notes-body'); const ntq=(typeof ntQuery==='string'?ntQuery:'').trim().toLowerCase(); const ntHit=m=>{ if(!ntq) return true; if(!S.memos.includes(m.id)) return false; return m.title.toLowerCase().includes(ntq)||m.body.toLowerCase().includes(ntq); };
- b.innerHTML='<div class="nt-list">'+MEMOS.map(m=>{
+ b.innerHTML='<div class="nt-list">'+orderedNotes().map(m=>{
    if(!ntHit(m)) return '';
    const un=S.memos.includes(m.id);
    if(!un) return '<div class="nt-row lock"><span class="nt-main"><b>？？？</b><span class="nt-sub">未解放 ― 物語のキー場面を読み進めると解放されます</span></span></div>';
-   return '<button class="nt-row" data-note="'+m.id+'"><span class="nt-main"><b>'+esc(m.title)+'</b><span class="nt-sub">'+(MEMO_DATES[m.id]?MEMO_DATES[m.id]+'　':'')+esc(m.body.split('\n')[0]||'')+'</span></span><span class="nt-chev">›</span></button>';
+   return '<button class="nt-row'+(pinsOn(m.id)?' pinned':'')+'" data-note="'+m.id+'"><span class="nt-main"><b>'+(pinsOn(m.id)?NT_PIN_SVG:'')+esc(m.title)+'</b><span class="nt-sub">'+(MEMO_DATES[m.id]?MEMO_DATES[m.id]+'　':'')+esc(m.body.split('\n')[0]||'')+'</span></span><span class="nt-chev">›</span></button>';
   }).join('')+'</div>'+ /* v96：iOSメモ風に一覧→詳細へ階層化（未解放は行のみ・中身は出さない） */(ntq?('<p class="notes-count">'+MEMOS.filter(ntHit).length+'件ヒット</p>'+(MEMOS.some(ntHit)?'':'<p class="locknote">「'+esc((typeof ntQuery==='string'?ntQuery:'').trim())+'」に一致するメモはありません</p>')):(endsHTML()+musicCreditHTML()+'<p class="locknote">メモは「彼の言葉」ではなく「行動」を元に書かれています</p>'+'<p class="notes-count">'+MEMOS.length+'件のメモ</p>')); /* v70：iOSメモ風の日付行と件数フッタ（未解放分に日付は出さない） */
  if(window.__casc)__casc(b,'notes',b.querySelectorAll('.nt-row'));
  markSeen('seenMemo',S.memos.slice()); /* v166：メモ一覧を開いたら既読（ホームバッジの未見数が消える） */
@@ -3480,9 +3480,10 @@ function rampBgmTo(target,ms,done){
  },40);
 }
 function updMusicUI(){ const np=$('#mus-now'); if(np) np.innerHTML=curTrack?(IC.note+' '+esc(TRACKS[curTrack].t+' ― '+TRACKS[curTrack].a)):''; const tg=$('#mus-toggle'); if(tg){ tg.innerHTML=S.sndOn?(IC.speaker+' ON'):(IC.mute+' OFF'); tg.classList.toggle('on',!!S.sndOn); } /* v70：実物トグルスイッチの状態表示（表示のみ） */ const vr=$('#mus-vol'); if(vr&&document.activeElement!==vr) vr.value=S.sndVol; }
-function syncMusic(){ const want=CHAP_TRACK[S.chap]||'butterfly'; const a=ensureBgm(); if(!a) return; if(want!==curTrack){ curTrack=want; if(musicStarted&&S.sndOn&&!a.paused){ /* 再生中の曲替わりはクロスフェード（フェードアウト→差し替え→フェードイン） */ rampBgmTo(0,450,()=>{ a.src=TRACKS[want].f; a.play().catch(()=>{}); rampBgmTo(effVol(),750); }); } else { stopBgmFade(); if(musicStarted){ a.src=TRACKS[want].f; a.volume=effVol(); if(S.sndOn) a.play().catch(()=>{}); } } } updMusicUI(); }
+function syncMusic(){ const want=CHAP_TRACK[S.chap]||'butterfly'; const a=ensureBgm(); if(!a) return; if(want!==curTrack){ curTrack=want; if(musicStarted&&S.sndOn&&!S.mute) countPlay(want); if(musicStarted&&S.sndOn&&!a.paused){ /* 再生中の曲替わりはクロスフェード（フェードアウト→差し替え→フェードイン） */ rampBgmTo(0,450,()=>{ a.src=TRACKS[want].f; a.play().catch(()=>{}); rampBgmTo(effVol(),750); }); } else { stopBgmFade(); if(musicStarted){ a.src=TRACKS[want].f; a.volume=effVol(); if(S.sndOn) a.play().catch(()=>{}); } } } updMusicUI(); }
 /* v140：任意トラックの即時再生（プロフィールミュージックの試聴用。章トラックへは次の syncMusic で自然に戻る） */
-function playTrack(key){ if(!TRACKS[key]) return false; const a=ensureBgm(); if(!a) return false; musicStarted=true; stopBgmFade(); if(curTrack!==key){ curTrack=key; a.src=TRACKS[key].f; } a.volume=effVol(); if(S.sndOn&&!S.mute) a.play().catch(()=>{}); updMusicUI(); return true; }
+function countPlay(k){ if(!k||!TRACKS[k]) return; if(!S.musPlays||typeof S.musPlays!=='object'||Array.isArray(S.musPlays)) S.musPlays={}; S.musPlays[k]=(S.musPlays[k]||0)+1; save(); } /* v185：再生回数の蓄積（お気に入りと並ぶ保存項目） */
+function playTrack(key){ if(!TRACKS[key]) return false; const a=ensureBgm(); if(!a) return false; musicStarted=true; stopBgmFade(); const _chg=curTrack!==key, _wasPaused=a.paused; if(_chg){ curTrack=key; a.src=TRACKS[key].f; } a.volume=effVol(); if(S.sndOn&&!S.mute) a.play().catch(()=>{}); if((_chg||_wasPaused)&&S.sndOn&&!S.mute) countPlay(key); updMusicUI(); return true; }
 function startMusic(){ musicStarted=true; const a=ensureBgm(); if(!a) return; if(!curTrack) syncMusic(); else if(a.getAttribute('src')!==TRACKS[curTrack].f) a.src=TRACKS[curTrack].f; stopBgmFade(); if(S.sndOn&&a.paused){ a.volume=0; a.play().catch(()=>{}); rampBgmTo(effVol(),800); } else { a.volume=effVol(); if(S.sndOn) a.play().catch(()=>{}); } }
 function duckMusic(on){ ducked=on; const a=ensureBgm(); if(a) rampBgmTo(effVol(),on?350:600); }
 document.addEventListener('pointerdown',function h(){ document.removeEventListener('pointerdown',h); startMusic(); });
@@ -3726,7 +3727,10 @@ function closeNC(){ const sh=$('#nc-shade'); if(sh) sh.classList.remove('on'); }
 /* ================= v160 : BGM Now Playing シート ================= */
 let npTimer=null;
 function updNPProg(){ const bar=$('#np-bar'); const a=ensureBgm(); if(bar){ const d=a&&a.duration?a.duration:0, c=a?a.currentTime:0; bar.style.width=(d?Math.min(100,c/d*100):0)+'%'; } document.querySelectorAll('#np-list .np-eq i').forEach(i=>{ i.style.animationPlayState=(a&&!a.paused)?'running':'paused'; }); }
-function renderNP(){ const L=$('#np-list'); if(!L) return; L.innerHTML=''; Object.keys(TRACKS).forEach(k=>{ const t=TRACKS[k]; const b=document.createElement('button'); b.type='button'; b.className='np-row'+(curTrack===k?' cur':''); b.innerHTML='<span class="np-tx"><span class="np-t">'+esc(t.t)+'</span><span class="np-a">'+esc(t.a)+'</span></span><span class="np-eq"><i></i><i></i><i></i></span>'; b.addEventListener('click',()=>{ playTrack(k); renderNP(); }); L.appendChild(b); }); updNPProg(); }
+const NP_HEART_F='<svg viewBox="0 0 24 24" width="19" height="19" fill="#e0245e" aria-hidden="true"><path d="M12 20.7C6 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3 7-9 10.8z"/></svg>';
+const NP_HEART_O='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#b9b9be" stroke-width="1.8" aria-hidden="true"><path d="M12 20.7C6 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3 7-9 10.8z"/></svg>';
+function toggleMusFav(k){ if(!Array.isArray(S.musFav)) S.musFav=[]; const i=S.musFav.indexOf(k); if(i>=0) S.musFav.splice(i,1); else S.musFav.push(k); save(); if(typeof vib==='function') vib(8); } /* v185：お気に入りの蓄積 */
+function renderNP(){ const L=$('#np-list'); if(!L) return; L.innerHTML=''; const favs=Array.isArray(S.musFav)?S.musFav:[], plays=(S.musPlays&&typeof S.musPlays==='object'&&!Array.isArray(S.musPlays))?S.musPlays:{}; Object.keys(TRACKS).forEach(k=>{ const t=TRACKS[k]; const b=document.createElement('button'); b.type='button'; b.className='np-row'+(curTrack===k?' cur':''); const pc=plays[k]||0, fv=favs.includes(k); b.innerHTML='<span class="np-tx"><span class="np-t">'+esc(t.t)+'</span><span class="np-a">'+esc(t.a)+(pc?' ・ '+pc+'回再生':'')+'</span></span><span class="np-fav'+(fv?' on':'')+'" role="button" aria-label="お気に入り">'+(fv?NP_HEART_F:NP_HEART_O)+'</span><span class="np-eq"><i></i><i></i><i></i></span>'; b.querySelector('.np-fav').addEventListener('click',e=>{ e.stopPropagation(); toggleMusFav(k); renderNP(); }); b.addEventListener('click',()=>{ playTrack(k); renderNP(); }); L.appendChild(b); }); updNPProg(); }
 function openNP(){ renderNP(); $('#np-sheet').classList.add('on'); if(npTimer) clearInterval(npTimer); npTimer=setInterval(updNPProg,400); }
 (function(){ const mn=$('#mus-now'); if(mn){ mn.style.cursor='pointer'; mn.addEventListener('click',openNP); } })();
 /* ================= v160 : スタッフロール（入口はフィンカードのみ。v161：演出設定カード撤去に伴い設定側の入口とセーブデータ表示は廃止） ================= */
@@ -3915,7 +3919,6 @@ function playVoiceLine(li){
    voiceEl.src='assets/voice/'+name+'.mp3';
    voiceEl.volume=(S.sfxVol/100)*1.0;
    voiceEl.play().catch(()=>{});
-   window._voiceEl=voiceEl;
  }catch(e){}
 }
 function stopVoice(){ try{ if(voiceEl){ voiceEl.pause(); try{ voiceEl.currentTime=0; }catch(e){} } }catch(e){} }
@@ -4722,7 +4725,6 @@ function openStoryHL(list){
  +'.iga-row .iga-tx{flex:1;min-width:0;font-size:13.5px;line-height:1.5;color:#262626}'
  +'.iga-row .iga-tx .ago{color:#8e8e8e;font-size:12.5px;white-space:nowrap}'
  +'.iga-row img.th{width:44px;height:44px;object-fit:cover;flex:none}'
- +'.iga-empty{padding:52px 30px;text-align:center;color:#8e8e8e;font-size:13.5px;line-height:1.8}'
  +'#mk-sheet{position:absolute;inset:0;z-index:246;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none}'
  +'#mk-sheet .act-bg{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .3s ease}'
  +'#mk-sheet .act-panel{position:relative;margin:0 8px calc(10px + var(--sab));transform:translateY(110%);transition:transform .26s cubic-bezier(.4,0,1,1)}'
@@ -5917,7 +5919,6 @@ try{ if(typeof updParams==='function') updParams(); }catch(e){}
  }
  function ccShow(){ ccOpen=true; cc.classList.add('on'); panel.style.transform=''; panel.style.visibility=''; ccSync(); if(ccTimer) clearInterval(ccTimer); ccTimer=setInterval(ccSync,600); }
  function ccHide(){ ccOpen=false; cc.classList.remove('on'); panel.style.transform=''; if(ccTimer){ clearInterval(ccTimer); ccTimer=null; } }
- window.__ccHide=ccHide;
  $('#cc-bg').addEventListener('click',ccHide);
  (function(){ let sy=null; panel.addEventListener('pointerdown',e=>{ if(e.target.closest&&e.target.closest('#cc-br-track')){ sy=null; return; } sy=e.clientY; },{passive:true});
    panel.addEventListener('pointermove',e=>{ if(sy===null) return; if(e.clientY-sy<-52){ sy=null; ccHide(); } },{passive:true});
@@ -6008,6 +6009,7 @@ try{ if(typeof updParams==='function') updParams(); }catch(e){}
    memo:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M9 12h7M9 16h5"/></svg>',
    music:'<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 18.5A3.5 3.5 0 1 1 5.5 15c.5 0 1 .1 1.4.3V5.8c0-.6.4-1.1 1-1.3l9.5-2.3A1.2 1.2 0 0 1 19 3.4v12.1a3.5 3.5 0 1 1-2-3.2V6.1L9 8z"/></svg>',
    post:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg>' };
+ function spotFlash(el){ if(!el||RM||!el.animate) return; try{ el.animate([{backgroundColor:'rgba(255,204,0,.34)'},{backgroundColor:'rgba(255,204,0,0)'}],{duration:1150,easing:'ease-out'}); }catch(e){} } /* v185：検索から着地した箇所を一瞬光らせる（実物の検索の到達感） */
  function spotData(q){
    const out=[]; const has=s=>{ s=String(s||''); return !q||s.toLowerCase().includes(q); };
    const ALIAS2={kakao:'カカオ かかお 톡 トーク',ig:'インスタ instagram インスタグラム',cal:'カレンダー 予定 よてい',notes:'メモ 解剖 かいぼう',pov:'彼視点 かれ',epi:'後日談 ごじつだん',calllog:'電話 でんわ',news:'ニュース'};
@@ -6022,9 +6024,9 @@ try{ if(typeof updParams==='function') updParams(); }catch(e){}
      ['ヤン・ドヒョク','サイドトーク',S.chap>=4,()=>{ showView('v-kakao'); openSide('ヤン・ドヒョク','assets/av-dohyuk-gen.jpg',DOHYUK[si(DOHYUK)],si(DOHYUK)); }],
      ['ユン・ソルア','サイドトーク',S.chap>=5,()=>openSideByKey('s')]];
    TALKS.forEach(t=>{ if(!t[2]) return; if(has(t[0])) out.push({sec:'トーク',make:()=>row('トーク',ICN.talk,t[0],t[1],t[3])}); });
-   if(typeof MEMOS!=='undefined'&&Array.isArray(S.memos)) MEMOS.forEach(m=>{ if(!S.memos.includes(m.id)) return; if(has(m.title)||has(m.body)) out.push({sec:'メモ',make:()=>row('メモ',ICN.memo,m.title,'解剖メモ',()=>openNoteDetail(m.id))}); });
+   if(typeof MEMOS!=='undefined'&&Array.isArray(S.memos)) MEMOS.forEach(m=>{ if(!S.memos.includes(m.id)) return; if(has(m.title)||has(m.body)) out.push({sec:'メモ',make:()=>row('メモ',ICN.memo,m.title,'解剖メモ',()=>{ openNoteDetail(m.id); setTimeout(()=>spotFlash(document.querySelector('#note-body .note-d')),200); })}); });
    if(typeof TRACKS!=='undefined') Object.keys(TRACKS).forEach(k=>{ const t=TRACKS[k]; if(has(t.t)||has(t.a)) out.push({sec:'曲',make:()=>row('曲',ICN.music,t.t,t.a,()=>{ playTrack(k); openNP(); })}); });
-   if(typeof igPool==='function'&&typeof igPostVis==='function'){ ['j','n','b','s'].forEach(o=>{ igPool(o).forEach(p=>{ if(!igPostVis(p)) return; if(p.cap&&has(p.cap)) out.push({sec:'投稿',make:()=>row('投稿',ICN.post,(typeof IG_UNAME!=='undefined'?IG_UNAME[o]:o),p.cap.length>34?p.cap.slice(0,34)+'…':p.cap,()=>{ if(typeof igOpenPost==='function') igOpenPost(o,p.id); })}); }); }); }
+   if(typeof igPool==='function'&&typeof igPostVis==='function'){ ['j','n','b','s'].forEach(o=>{ igPool(o).forEach(p=>{ if(!igPostVis(p)) return; if(p.cap&&has(p.cap)) out.push({sec:'投稿',make:()=>row('投稿',ICN.post,(typeof IG_UNAME!=='undefined'?IG_UNAME[o]:o),p.cap.length>34?p.cap.slice(0,34)+'…':p.cap,()=>{ if(typeof igOpenPost==='function') igOpenPost(o,p.id); setTimeout(()=>spotFlash(document.querySelector('#ig-detail .ig-post')),480); })}); }); }); }
    return out;
  }
  window.__spotRender=function(q){
@@ -6151,12 +6153,13 @@ try{ if(typeof updParams==='function') updParams(); }catch(e){}
  applyWall();
  const cust=document.createElement('div'); cust.id='lk-custom'; cust.setAttribute('role','dialog'); cust.setAttribute('aria-label','壁紙のカスタマイズ');
  cust.innerHTML='<div class="lkc-top"><button type="button" class="lkc-x" id="lkc-cancel">キャンセル</button><button type="button" class="lkc-done" id="lkc-done">完了</button></div>'
-  +'<div class="lkc-bottom"><div class="lkc-cards">'+Object.keys(WALLS).map(k=>'<button type="button" class="lkc-card" data-wall="'+k+'"><span class="lkc-thumb" style="background-image:url(\''+WALLS[k]+'\')"></span><span class="lkc-name">'+WNAMES[k]+'</span></button>').join('')+'</div>'
+  +'<div class="lkc-bottom"><div class="lkc-cards">'+Object.keys(WALLS).map(k=>'<button type="button" class="lkc-card" data-wall="'+k+'"><span class="lkc-thumb" data-wthumb="'+k+'"></span><span class="lkc-name">'+WNAMES[k]+'</span></button>').join('')+'</div>'
   +'<div class="lkc-hint">タップでプレビュー、完了で決定</div></div>';
  scr.appendChild(cust);
  let custOpen=false, custSel=wallKey(), custOpenedAt=0;
  function custRender(){ cust.querySelectorAll('.lkc-card').forEach(c=>c.classList.toggle('sel',c.dataset.wall===custSel)); }
- function custShow(){ custOpen=true; custSel=wallKey(); custRender(); cust.classList.add('on'); custOpenedAt=Date.now(); }
+ let custThumbs=false;
+ function custShow(){ custOpen=true; custSel=wallKey(); if(!custThumbs){ custThumbs=true; cust.querySelectorAll('[data-wthumb]').forEach(t=>{ t.style.backgroundImage='url("'+WALLS[t.dataset.wthumb]+'")'; }); } custRender(); cust.classList.add('on'); custOpenedAt=Date.now(); } /* v185：壁紙候補のサムネイルは初回オープン時に初めて読み込む（未選択壁紙の先読み 347KB を初回表示から外す） */
  function custHide(restore){ custOpen=false; cust.classList.remove('on'); custOpenedAt=0; if(restore) applyWall(); }
  cust.querySelectorAll('.lkc-card').forEach(c=>c.addEventListener('click',()=>{ custSel=c.dataset.wall; custRender(); if(kv) kv.style.backgroundImage='url("'+WALLS[custSel]+'")'; if(typeof vib==='function') vib(6); }));
  cust.querySelector('#lkc-done').addEventListener('click',()=>{ if(typeof S!=='undefined'&&S){ S.wall=custSel; if(typeof save==='function') save(); } applyWall(); custHide(false); if(typeof vib==='function') vib(10); });
@@ -6181,7 +6184,6 @@ try{ if(typeof updParams==='function') updParams(); }catch(e){}
  '#lk-custom{position:absolute;inset:0;z-index:130;background:linear-gradient(180deg,rgba(10,10,16,.58),rgba(10,10,16,.30) 34%,rgba(10,10,16,.66));-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s linear .3s;display:flex;flex-direction:column;justify-content:space-between}'
  +'#lk-custom.on{opacity:1;visibility:visible;transition:opacity .3s}'
  +'.lkc-top{display:flex;align-items:center;justify-content:space-between;padding:max(54px,calc(var(--sat) + 14px)) 18px 0}'
- +'.lkc-t{color:#fff;font-size:16px;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.45)}'
  +'.lkc-x,.lkc-done{border:0;cursor:pointer;font-size:14.5px;padding:9px 16px;border-radius:999px;background:rgba(28,28,34,.55);color:#fff;font-family:inherit}'
  +'.lkc-done{background:#fff;color:#111;font-weight:700}'
  +'.lkc-bottom{padding:0 18px max(22px,env(safe-area-inset-bottom))}'
@@ -6326,6 +6328,98 @@ try{ if(typeof updParams==='function') updParams(); }catch(e){}
  +'.spot-empty{color:rgba(255,255,255,.65);font-size:13.5px;padding:14px 6px}'
  +'.spot-row .spot-ic{flex:none;width:38px;height:38px;border-radius:9px;overflow:hidden;display:flex;align-items:center;justify-content:center}' /* v180 part4：人物行のアバターが原寸で広がる問題の是正（固定寸法＋切り抜き） */
  +'.spot-row .spot-ic .ic{width:100%;height:100%;display:flex;align-items:center;justify-content:center;border-radius:9px}'
+ ;
+ document.head.appendChild(st);
+})();
+</script>
+
+<script>
+/* ================= v185 part2：蓄積と到達性（音楽のお気に入り／再生回数、メモのピン留め、通知センターのアプリ別フィルタ） =================
+   新規セーブ項目は musFav[]／musPlays{}／notePin[]（既定値は S リテラル側にあり、読み込みは Object.assign マージ。
+   ここでは型の正規化だけを行う）。物語・数値設計・分岐・解放条件には触れない。通知フィルタの状態はセッション内のみ。 */
+(function(){
+ 'use strict';
+ const $=s=>document.querySelector(s);
+ /* ---------- 型の正規化（壊れた型で入っていた場合の保険） ---------- */
+ try{
+   if(typeof S!=='undefined'&&S){
+     if(!Array.isArray(S.musFav)) S.musFav=[];
+     if(!S.musPlays||typeof S.musPlays!=='object'||Array.isArray(S.musPlays)) S.musPlays={};
+     if(!Array.isArray(S.notePin)) S.notePin=[];
+   }
+ }catch(e){}
+
+ /* ---------- 解剖メモ：ピン留めの土台（renderNotes から使う） ---------- */
+ window.NT_PIN_SVG='<svg class="nt-pin" viewBox="0 0 24 24" width="13" height="13" fill="#b8860b" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+ window.pinsOn=function(id){ return Array.isArray(S.notePin)&&S.notePin.includes(id); };
+ window.orderedNotes=function(){ const pins=Array.isArray(S.notePin)?S.notePin:[]; const key=m=>((pins.includes(m.id)&&S.memos.includes(m.id))?0:1); return MEMOS.slice().sort((a,b)=>key(a)-key(b)); };
+ window.toggleNotePin=function(id){ if(!Array.isArray(S.notePin)) S.notePin=[]; const i=S.notePin.indexOf(id); if(i>=0){ S.notePin.splice(i,1); if(typeof toast==='function') toast('ピン留めを外しました'); } else { S.notePin.push(id); if(typeof toast==='function') toast('ピン留めしました'); } if(typeof save==='function') save(); if(typeof vib==='function') vib(8); };
+
+ /* ---------- 解剖メモ：詳細画面のピンボタン＋一覧の長押し ---------- */
+ let curNoteId=null;
+ const noteHead=$('#v-note .ahead');
+ let pinBtn=null;
+ if(noteHead){
+   pinBtn=document.createElement('button'); pinBtn.type='button'; pinBtn.id='note-pin'; pinBtn.setAttribute('aria-label','ピン留め');
+   noteHead.appendChild(pinBtn);
+   pinBtn.addEventListener('click',()=>{ if(curNoteId==null) return; toggleNotePin(curNoteId); syncPinBtn(); if(typeof renderNotes==='function') renderNotes(); });
+ }
+ function syncPinBtn(){ if(!pinBtn) return; const on=curNoteId!=null&&window.pinsOn(curNoteId); pinBtn.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" fill="'+(on?'#b8860b':'none')+'" stroke="'+(on?'#b8860b':'#8e8e93')+'" stroke-width="1.8" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'; pinBtn.classList.toggle('on',!!on); }
+ if(typeof openNoteDetail==='function'){ const _ond=openNoteDetail; openNoteDetail=function(id){ _ond(id); curNoteId=id; syncPinBtn(); }; }
+ const nb=$('#notes-body');
+ if(nb){
+   let lpT=null, lpId=null, suppressUntil=0;
+   nb.addEventListener('pointerdown',e=>{ const r=e.target&&e.target.closest?e.target.closest('[data-note]'):null; if(!r) return; lpId=+r.dataset.note; if(lpT) clearTimeout(lpT); lpT=setTimeout(()=>{ lpT=null; if(lpId!=null){ toggleNotePin(lpId); suppressUntil=Date.now()+450; if(typeof renderNotes==='function') renderNotes(); } },550); },{passive:true});
+   ['pointerup','pointercancel','pointermove'].forEach(ev=>nb.addEventListener(ev,()=>{ if(lpT){ clearTimeout(lpT); lpT=null; } },{passive:true}));
+   nb.addEventListener('click',e=>{ if(Date.now()<suppressUntil){ e.stopPropagation(); e.preventDefault(); } },true);
+ }
+
+ /* ---------- 通知センター：アプリ別フィルタチップ ---------- */
+ const shade=$('#nc-shade'), ncList=$('#nc-list');
+ let ncFilter='';
+ let chips=null;
+ if(shade&&ncList){
+   chips=document.createElement('div'); chips.id='nc-chips';
+   shade.insertBefore(chips,ncList);
+ }
+ function ncRowApp(r){ const a=r.querySelector('.nc-app'); return a?a.textContent:''; }
+ function ncBarApp(bar){ let n=bar.previousElementSibling; while(n){ if(n.classList&&n.classList.contains('nc-row')) return ncRowApp(n); n=n.previousElementSibling; } return ''; }
+ function applyNcFilter(){
+   if(!ncList) return;
+   const collapsed={};
+   ncList.querySelectorAll('.nc-grpbar').forEach(bar=>{ const app=ncBarApp(bar); collapsed[app]=bar.textContent.indexOf('あと')>=0; bar.style.display=(!ncFilter||ncFilter===app)?'':'none'; });
+   ncList.querySelectorAll('.nc-row').forEach(r=>{ const a=ncRowApp(r);
+     if(ncFilter&&a!==ncFilter){ r.style.display='none'; return; }
+     if(r.classList.contains('nc-grp-item')&&collapsed[a]){ r.style.display='none'; return; }
+     r.style.display=''; });
+ }
+ function buildNcChips(){
+   if(!chips||!ncList) return;
+   const rows=[...ncList.querySelectorAll('.nc-row')];
+   const counts={}; rows.forEach(r=>{ const a=ncRowApp(r); if(a) counts[a]=(counts[a]||0)+1; });
+   const apps=Object.keys(counts);
+   if(ncFilter&&!counts[ncFilter]) ncFilter='';
+   chips.innerHTML='';
+   if(apps.length<2){ chips.style.display='none'; return; }
+   chips.style.display='';
+   const mk=(label,val,n)=>{ const b=document.createElement('button'); b.type='button'; b.className='nc-chip'+(ncFilter===val?' on':''); b.textContent=label+' '+n; b.addEventListener('click',()=>{ ncFilter=val; buildNcChips(); applyNcFilter(); }); chips.appendChild(b); };
+   mk('すべて','',rows.length);
+   apps.forEach(a=>mk(a,a,counts[a]));
+ }
+ if(typeof openNC==='function'){ const _onc2=openNC; openNC=function(){ _onc2(); buildNcChips(); applyNcFilter(); }; }
+
+ /* ---------- 見た目 ---------- */
+ const st=document.createElement('style'); st.textContent=
+ '.np-fav{flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;transition:transform .15s}'
+ +'.np-fav:active{transform:scale(.85)}'
+ +'.nt-pin{width:13px;height:13px;vertical-align:-2px;margin-right:4px}'
+ +'.nt-row.pinned{background:rgba(184,134,11,.08)}'
+ +'#note-pin{margin-left:auto;background:none;border:0;cursor:pointer;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;flex:none}'
+ +'#note-pin:active{transform:scale(.9)}'
+ +'#nc-chips{display:flex;gap:7px;overflow-x:auto;padding:10px 14px 4px;scrollbar-width:none;flex:none}'
+ +'#nc-chips::-webkit-scrollbar{display:none}'
+ +'.nc-chip{flex:none;border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.13);color:#fff;font-size:12.5px;padding:5px 11px;border-radius:999px;font-family:inherit;cursor:pointer}'
+ +'.nc-chip.on{background:#fff;color:#141419;border-color:#fff;font-weight:700}'
  ;
  document.head.appendChild(st);
 })();
