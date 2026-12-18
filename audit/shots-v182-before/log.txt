@@ -1,0 +1,36 @@
+shot 01-lock view=v-lock
+shot 02-home view=v-home
+shot 03-kakao-chats view=v-kakao
+shot 04-kakao-friends view=v-kakao
+shot 05-kakao-more view=v-kakao
+shot 06-chat-free view=v-chat
+shot 07-profile-jaeon view=v-profile
+shot 08-ig-feed view=v-ig
+shot 09-ig-profile view=v-ig
+shot 10-ig-search view=v-igsearch
+shot 11-ig-activity view=v-igact
+shot 12-story view=v-story
+shot 13-ig-comments view=v-ig
+shot 14-share-sheet view=v-ig
+shot 15-news-list view=v-home
+shot 16-news-read view=v-newsread
+shot 17-cal view=v-cal
+shot 18-notes view=v-notes
+shot 19-note-read view=v-note
+shot 20-calllog view=v-calllog
+shot 21-keypad view=v-calllog
+shot 22-pov-list view=v-pov
+shot 23-pov-read view=v-povread
+shot 24-epi-list view=v-epi
+shot 25-epi-read view=v-chat
+shot 26-side-bitna view=v-side
+shot 27-credits view=v-home
+shot 28-spotlight view=v-home
+shot 29-nc view=v-home
+shot 30-nowplaying view=v-home
+shot 31-cc view=v-home
+shot 32-call view=v-profile
+JS errors A: 0 []
+shot 33-chat-story-bottom view=v-chat
+shot 34-chat-story-scene view=v-chat
+JS errors total: 0 []
